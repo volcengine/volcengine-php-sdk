@@ -378,7 +378,7 @@ $config = \Volcengine\Common\Configuration::getDefaultConfiguration()
 Supported profile modes:
 
 - `ak` or empty (also accepts `session-token` for static STS credentials)
-- `ramrolearn` (delegates to `StsProvider`; supports `access-key`, `secret-key`, `role-name`, `account-id`, and optional `region`)
+- `iamrole` (delegates to `StsProvider`; supports `access-key`, `secret-key`, `role-name`, `account-id`, and optional `region`)
 - `oidc` (delegates to `OidcCredentialProvider`)
 - `ecsrole` (delegates to `EcsRoleCredentialProvider`)
 - `sso` (reads STS credentials from the CLI sso cache; refreshes the access token via OAuth in memory when expired, `refreshCliCredentials()` can refresh and write back the cache; delegates to `SsoCredentialProvider`)

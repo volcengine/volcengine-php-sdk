@@ -383,7 +383,7 @@ $config = \Volcengine\Common\Configuration::getDefaultConfiguration()
 支持的 profile mode：
 
 - `ak` 或空（同时支持 `session-token` 字段以承载静态 STS 凭证）
-- `ramrolearn`，内部委托给 `StsProvider`；支持 `access-key`、`secret-key`、`role-name`、`account-id`，可选 `region`
+- `iamrole`，内部委托给 `StsProvider`；支持 `access-key`、`secret-key`、`role-name`、`account-id`，可选 `region`
 - `oidc`，内部委托给 `OidcCredentialProvider`
 - `ecsrole`，内部委托给 `EcsRoleCredentialProvider`
 - `sso`，从 CLI sso 缓存读取 STS 凭证；access token 过期时 SDK 默认通过 OAuth 在内存中续期（`refreshCliCredentials()` 可刷新并写回缓存），内部委托给 `SsoCredentialProvider`

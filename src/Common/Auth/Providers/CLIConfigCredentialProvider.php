@@ -187,6 +187,7 @@ class CLIConfigCredentialProvider extends Provider
                 ];
 
             case 'ramrolearn':
+            case 'iamrole':
                 $ak = isset($profileData['access-key']) ? trim($profileData['access-key']) : '';
                 $sk = isset($profileData['secret-key']) ? trim($profileData['secret-key']) : '';
                 $roleName = isset($profileData['role-name']) ? trim($profileData['role-name']) : '';
@@ -198,7 +199,7 @@ class CLIConfigCredentialProvider extends Provider
 
                 if (empty($ak) || empty($sk) || empty($roleName) || empty($accountId)) {
                     throw new ApiException(
-                        self::PROVIDER_NAME . ": access-key, secret-key, role-name, and account-id are all required for RamRoleArn mode in profile '{$profile}'"
+                        self::PROVIDER_NAME . ": access-key, secret-key, role-name, and account-id are all required for iamrole mode in profile '{$profile}'"
                     );
                 }
 
