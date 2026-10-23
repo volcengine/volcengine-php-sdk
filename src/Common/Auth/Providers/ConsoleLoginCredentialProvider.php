@@ -11,29 +11,35 @@ use Volcengine\Common\ApiException;
  *
  * Internal delegate for CLI config profile mode `console-login`.
  *
- * Contract (matches the cross-SDK plan, adapted to PHP's process model):
- *   - PHP processes are short-lived; tokens must survive across requests via the
- *     disk cache file. SDK and `ve login` are co-writers of that file. Both use
- *     atomic rename writes to avoid torn reads.
- *   - On expiry, the SDK silently refreshes by POSTing
- *     {endpoint_url}/authorize/oauth/token with grant_type=refresh_token, then
- *     writes the refreshed cache back via atomic rename.
- *   - If the signin service rejects the in-memory refresh_token with HTTP 400
- *     invalid_grant, the SDK reloads the cache file once. If a concurrent
- *     `ve login` (or another SDK process) refreshed the file under us, retry
- *     with the disk state. Otherwise surface an actionable "please run
- *     've login'" error.
+ * Contract (shared cache protocol, see {@see CliTokenCacheStore}):
+ *   - Every retrieval reads the login cache from disk; the refresh_token is
+ *     never reused from memory, so a cache removed by `ve logout` produces an
+ *     error instead of a silent renewal.
+ *   - A cached access_token outside the 60-second expiry window is used as is
+ *     (possibly written back by ve or another process).
+ *   - Otherwise the SDK POSTs {endpoint_url}/authorize/oauth/token with
+ *     grant_type=refresh_token. By default the result is kept in memory only
+ *     and no file is written; with $persist (explicit refresh) it is written
+ *     back per the shared cache protocol. Write-back failures never affect the
+ *     returned credentials.
  *   - Per-object {@code $cachedCredentials + $expirationTime} fields avoid
- *     re-doing the work within a single request; cross-request sharing is the
- *     disk file's job.
+ *     re-doing the work within a single request.
  */
 class ConsoleLoginCredentialProvider extends Provider
 {
+    use CliTokenCachePersistTrait;
+
     const PROVIDER_NAME = 'ConsoleLoginCredentialProvider';
     const EXPIRE_BUFFER_SECONDS = 60;
     const DEFAULT_ENDPOINT = 'https://signin.volcengine.com';
     const TOKEN_PATH = '/authorize/oauth/token';
     const DEFAULT_HTTP_TIMEOUT = 30;
+
+    /** Fields that must be unchanged on disk before writing a refresh back. */
+    private static $baselineKeys = [
+        'login_session', 'client_id', 'endpoint_url',
+        'access_token', 'refresh_token', 'issued_at', 'expires_in',
+    ];
 
     private $profileData;
     private $profileName;
@@ -42,11 +48,15 @@ class ConsoleLoginCredentialProvider extends Provider
     private $expirationTime = 0;
     private $rejectedAccessToken;
 
-    public function __construct($profileData, $profileName, $cacheDir)
+    /**
+     * @param bool $persist write refreshed tokens back to the cache
+     */
+    public function __construct($profileData, $profileName, $cacheDir, $persist = false)
     {
         $this->profileData = $profileData;
         $this->profileName = $profileName;
         $this->cacheDir = $cacheDir;
+        $this->persist = (bool) $persist;
     }
 
     public function invalidateCredentials()
@@ -77,8 +87,9 @@ class ConsoleLoginCredentialProvider extends Provider
             );
         }
 
+        $this->resetRefreshOutcome();
         $tokenPath = $this->resolveTokenCachePath($loginSession);
-        $tokenCache = $this->loadTokenCache($tokenPath);
+        list($tokenCache, $baselineJson) = $this->loadTokenCache($tokenPath);
 
         // Fast path: cached access_token still within TTL.
         $applied = $this->tryApplyCache($tokenCache, $tokenPath);
@@ -86,46 +97,20 @@ class ConsoleLoginCredentialProvider extends Provider
             return $applied;
         }
 
-        // Slow path: refresh via OAuth.
+        // Slow path: refresh via OAuth with the refresh_token just read from disk.
         try {
-            $refreshed = $this->refreshAccessToken($tokenCache, $tokenPath);
+            return $this->refreshAccessToken($tokenCache, $tokenPath, $baselineJson);
         } catch (InvalidGrantApiException $e) {
-            // Fallback: another process (typically `ve login` or a sibling
-            // SDK request) may have rotated the cache under us. Reload disk
-            // once; if disk RT differs, retry the OAuth call exactly once
-            // with the disk state.
-            $diskCache = $this->loadTokenCache($tokenPath);
-            $diskRT = isset($diskCache['refresh_token']) && is_string($diskCache['refresh_token'])
-                ? trim($diskCache['refresh_token']) : '';
-            $memRT = isset($tokenCache['refresh_token']) && is_string($tokenCache['refresh_token'])
-                ? trim($tokenCache['refresh_token']) : '';
-            if ($diskRT === '' || $diskRT === $memRT) {
-                throw new ApiException(
-                    self::PROVIDER_NAME . ": console-login refresh token was rejected and the disk cache holds no fresher token; please run 've login' to re-authenticate. underlying error: "
-                        . $e->getMessage()
-                );
-            }
-            $applied = $this->tryApplyCache($diskCache, $tokenPath);
-            if ($applied !== null) {
-                return $applied;
-            }
-            try {
-                $refreshed = $this->refreshAccessToken($diskCache, $tokenPath);
-            } catch (InvalidGrantApiException $e2) {
-                throw new ApiException(
-                    self::PROVIDER_NAME . ": console-login refresh token rejected; reloaded disk cache but the new refresh token was also rejected; please run 've login' to re-authenticate. underlying error: "
-                        . $e2->getMessage()
-                );
-            }
+            throw new ApiException(
+                self::PROVIDER_NAME . ": console-login refresh token was rejected by signin service; please run 've login' to re-authenticate. underlying error: "
+                    . $e->getMessage()
+            );
         }
-
-        return $refreshed;
     }
 
     /**
      * tryApplyCache returns the credential array if the cached access_token is
-     * still within TTL and parseable as STS; otherwise null. This lets both the
-     * fast path and the disk-reload fallback share a single check.
+     * still within TTL and parseable as STS; otherwise null.
      */
     private function tryApplyCache($tokenCache, $tokenPath)
     {
@@ -151,14 +136,13 @@ class ConsoleLoginCredentialProvider extends Provider
 
     /**
      * refreshAccessToken POSTs the refresh_token grant to the signin OAuth
-     * endpoint, persists the refreshed cache (atomic rename) so other PHP
-     * processes can reuse it, and returns the new credential array.
+     * endpoint and returns the new credential array. When $persist is set the
+     * result is written back to the cache (never throws on write-back).
      *
-     * Throws {@see InvalidGrantApiException} on HTTP 400 invalid_grant so the
-     * caller can run the disk-reload fallback. All other failures throw
-     * {@see ApiException} with an actionable hint.
+     * Throws {@see InvalidGrantApiException} on HTTP 400 invalid_grant. All
+     * other failures throw {@see ApiException} with an actionable hint.
      */
-    private function refreshAccessToken(&$tokenCache, $tokenPath)
+    private function refreshAccessToken($tokenCache, $tokenPath, $baselineJson)
     {
         $refreshToken = isset($tokenCache['refresh_token']) && is_string($tokenCache['refresh_token'])
             ? trim($tokenCache['refresh_token']) : '';
@@ -192,6 +176,7 @@ class ConsoleLoginCredentialProvider extends Provider
             $form['scope'] = $scope;
         }
 
+        $issuedAt = gmdate('Y-m-d\TH:i:s\Z');
         $client = new Client([
             'timeout' => self::DEFAULT_HTTP_TIMEOUT,
             'connect_timeout' => 5,
@@ -247,30 +232,33 @@ class ConsoleLoginCredentialProvider extends Provider
             );
         }
 
-        // Mutate the cache in place: access_token is always replaced;
-        // refresh_token / id_token / token_type only when the server returned
-        // a non-empty value (mirrors ve cli's EnsureValidLoginToken).
         $tokenCache['access_token'] = $newAccess;
-        if (isset($payload['refresh_token']) && is_string($payload['refresh_token']) && trim($payload['refresh_token']) !== '') {
-            $tokenCache['refresh_token'] = $payload['refresh_token'];
-        }
-        if (isset($payload['id_token']) && is_string($payload['id_token']) && trim($payload['id_token']) !== '') {
-            $tokenCache['id_token'] = $payload['id_token'];
-        }
-        if (isset($payload['token_type']) && is_string($payload['token_type']) && trim($payload['token_type']) !== '') {
-            $tokenCache['token_type'] = $payload['token_type'];
-        }
-        $tokenCache['issued_at'] = gmdate('Y-m-d\TH:i:s\Z');
+        $tokenCache['issued_at'] = $issuedAt;
         $tokenCache['expires_in'] = $newExpiresIn;
-
-        // Persist atomically so other PHP processes can reuse this refresh.
-        $this->saveTokenCache($tokenPath, $tokenCache);
-
         $applied = $this->tryApplyCache($tokenCache, $tokenPath);
         if ($applied === null) {
             throw new ApiException(
                 self::PROVIDER_NAME . ": console-login refresh succeeded but the new access_token could not be parsed into STS credentials; please run 've login' to re-authenticate"
             );
+        }
+        $this->lastRefreshed = true;
+
+        if ($this->persist) {
+            // access_token is stored as raw JSON when it is JSON, otherwise as
+            // a string (same as ve). refresh_token / token_type / id_token /
+            // scope are only updated when the server returned a non-empty value.
+            $patch = [
+                'access_token' => CliTokenCacheStore::isValidJson($newAccess)
+                    ? $newAccess : CliTokenCacheStore::encode($newAccess),
+                'issued_at' => CliTokenCacheStore::encode($issuedAt),
+                'expires_in' => CliTokenCacheStore::encode($newExpiresIn),
+            ];
+            foreach (['refresh_token', 'token_type', 'id_token', 'scope'] as $key) {
+                if (isset($payload[$key]) && is_string($payload[$key]) && trim($payload[$key]) !== '') {
+                    $patch[$key] = CliTokenCacheStore::encode($payload[$key]);
+                }
+            }
+            $this->persistRefreshedToken($tokenPath, $baselineJson, self::$baselineKeys, $patch);
         }
         return $applied;
     }
@@ -283,7 +271,7 @@ class ConsoleLoginCredentialProvider extends Provider
             );
         }
 
-        $tokenPath = $this->cacheDir . DIRECTORY_SEPARATOR . sha1($loginSession) . '.json';
+        $tokenPath = CliTokenCacheStore::loginTokenCachePath($this->cacheDir, $loginSession);
         if (!file_exists($tokenPath)) {
             throw new ApiException(
                 self::PROVIDER_NAME . ": console-login token cache file {$tokenPath} does not exist; please run 've login' to re-authenticate"
@@ -293,6 +281,9 @@ class ConsoleLoginCredentialProvider extends Provider
         return $tokenPath;
     }
 
+    /**
+     * @return array [decoded cache, raw file content]
+     */
     private function loadTokenCache($tokenPath)
     {
         $content = @file_get_contents($tokenPath);
@@ -315,7 +306,7 @@ class ConsoleLoginCredentialProvider extends Provider
             );
         }
 
-        return $data;
+        return [$data, $content];
     }
 
     private function consoleLoginExpiration($tokenCache, $tokenPath)
@@ -386,34 +377,5 @@ class ConsoleLoginCredentialProvider extends Provider
             'secret_access_key' => $sk,
             'session_token' => $sessionToken,
         ];
-    }
-
-    /**
-     * saveTokenCache writes the refreshed cache atomically (tmp file + rename)
-     * so concurrent readers always see a valid file. Failures are non-fatal
-     * (in-memory credentials are already valid); the next process will fall
-     * back to refreshing again.
-     */
-    private function saveTokenCache($tokenPath, $tokenCache)
-    {
-        $dir = dirname($tokenPath);
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0700, true);
-        }
-        $json = json_encode($tokenCache, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-        if ($json === false) {
-            // Sharpen the no-corrupt-write guarantee: never call file_put_contents
-            // with a false payload. Refresh is still applied in-memory; the next
-            // process will fall back to refreshing again.
-            return;
-        }
-        $tmpFile = $tokenPath . '.tmp.' . getmypid();
-        if (@file_put_contents($tmpFile, $json) === false) {
-            return;
-        }
-        @chmod($tmpFile, 0600);
-        if (!@rename($tmpFile, $tokenPath)) {
-            @unlink($tmpFile);
-        }
     }
 }

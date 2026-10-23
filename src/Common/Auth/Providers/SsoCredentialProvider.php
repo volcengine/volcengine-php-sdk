@@ -14,15 +14,34 @@ use Volcengine\Common\Endpoint\EndpointProvider;
  * when the CLI config profile `mode` is `sso`. It is not part of the public credential
  * provider API and its constructor signature, behavior, and stability are subject to
  * change without notice. Do not instantiate this class directly.
+ *
+ * Contract (shared cache protocol, see {@see CliTokenCacheStore}):
+ *   - Every retrieval reads the SSO token cache from disk; a cache removed by
+ *     `ve sso logout` produces an error instead of a silent renewal.
+ *   - A cached access_token outside the 60-second expiry window is used as is;
+ *     otherwise it is refreshed via OAuth. By default the new token is kept in
+ *     memory only; with $persist (explicit refresh) it is written back to the
+ *     cache before Portal GetRoleCredentials is called. Write-back failures
+ *     never affect the returned credentials. Role STS credentials are kept in
+ *     memory only and config.json is never written.
  */
 class SsoCredentialProvider extends Provider
 {
+    use CliTokenCachePersistTrait;
+
     const PROVIDER_NAME = 'SsoCredentialProvider';
     const DEFAULT_REGION = 'cn-beijing';
     const DEFAULT_HTTP_TIMEOUT = 30;
     const OAUTH_BASE_URL_TEMPLATE = 'https://cloudidentity-oauth.%s.volces.com';
     const PORTAL_BASE_URL_TEMPLATE = 'https://cloudidentity-portal.%s.volces.com';
     const PORTAL_ACCESS_TOKEN_HEADER = 'x-bd-cloudidentity-bearer-token';
+    const EXPIRE_BUFFER_SECONDS = 60;
+
+    /** Fields that must be unchanged on disk before writing a refresh back. */
+    private static $baselineKeys = [
+        'start_url', 'session_name', 'client_id', 'client_secret',
+        'access_token', 'refresh_token', 'expires_at',
+    ];
 
     private $profileData;
     private $profileName;
@@ -31,12 +50,16 @@ class SsoCredentialProvider extends Provider
     private $cachedCredentials;
     private $expirationTime = 0;
 
-    public function __construct($profileData, $profileName, $config, $cacheDir)
+    /**
+     * @param bool $persist write refreshed tokens back to the cache
+     */
+    public function __construct($profileData, $profileName, $config, $cacheDir, $persist = false)
     {
         $this->profileData = $profileData;
         $this->profileName = $profileName;
         $this->config = $config;
         $this->cacheDir = $cacheDir;
+        $this->persist = (bool) $persist;
     }
 
     public function invalidateCredentials()
@@ -59,6 +82,8 @@ class SsoCredentialProvider extends Provider
 
     private function retrieve()
     {
+        $this->resetRefreshOutcome();
+
         // Fast path: use cached STS credentials from the CLI profile if still valid.
         $fastResult = $this->useStsCredentialsIfValid();
         if ($fastResult !== null) {
@@ -67,7 +92,7 @@ class SsoCredentialProvider extends Provider
 
         list($sessionName, $startURL, $region) = $this->resolveSsoSession();
         $tokenPath = $this->resolveTokenCachePath($startURL, $sessionName);
-        $tokenCache = $this->loadTokenCache($tokenPath);
+        list($tokenCache, $baselineJson) = $this->loadTokenCache($tokenPath);
 
         $accessToken = isset($tokenCache['access_token']) && is_string($tokenCache['access_token'])
             ? trim($tokenCache['access_token']) : '';
@@ -82,36 +107,24 @@ class SsoCredentialProvider extends Provider
         }
 
         try {
-            $refreshedToken = $this->refreshAccessToken($tokenCache, $tokenPath, $region);
+            list($refreshedToken, $expiresAt, $newRefreshToken) = $this->refreshAccessToken($tokenCache, $tokenPath, $region);
         } catch (InvalidGrantApiException $e) {
-            // Fallback: a concurrent `ve sso login` or another SDK process may
-            // have rotated the cache under us. Reload the disk file once; if
-            // the disk refresh_token differs, retry the OAuth call exactly
-            // once with the disk state. Otherwise surface an actionable error.
-            $diskCache = $this->loadTokenCache($tokenPath);
-            $diskRT = isset($diskCache['refresh_token']) && is_string($diskCache['refresh_token'])
-                ? trim($diskCache['refresh_token']) : '';
-            $memRT = isset($tokenCache['refresh_token']) && is_string($tokenCache['refresh_token'])
-                ? trim($tokenCache['refresh_token']) : '';
-            if ($diskRT === '' || $diskRT === $memRT) {
-                throw new ApiException(
-                    self::PROVIDER_NAME . ": sso refresh token was rejected and the disk cache holds no fresher token; please run 've sso login' to re-authenticate. underlying error: "
-                        . $e->getMessage()
-                );
+            throw new ApiException(
+                self::PROVIDER_NAME . ": sso refresh token was rejected by the authorization server; please run 've sso login' to re-authenticate. underlying error: "
+                    . $e->getMessage()
+            );
+        }
+        $this->lastRefreshed = true;
+
+        if ($this->persist) {
+            $patch = [
+                'access_token' => CliTokenCacheStore::encode($refreshedToken),
+                'expires_at' => CliTokenCacheStore::encode($expiresAt),
+            ];
+            if ($newRefreshToken !== '') {
+                $patch['refresh_token'] = CliTokenCacheStore::encode($newRefreshToken);
             }
-            $diskAccessToken = isset($diskCache['access_token']) && is_string($diskCache['access_token'])
-                ? trim($diskCache['access_token']) : '';
-            if ($diskAccessToken !== '' && !$this->isTokenExpired($diskCache)) {
-                return $this->getRoleCredentials($diskAccessToken, $region);
-            }
-            try {
-                $refreshedToken = $this->refreshAccessToken($diskCache, $tokenPath, $region);
-            } catch (InvalidGrantApiException $e2) {
-                throw new ApiException(
-                    self::PROVIDER_NAME . ": sso refresh token rejected; reloaded disk cache but the new refresh token was also rejected; please run 've sso login' to re-authenticate. underlying error: "
-                        . $e2->getMessage()
-                );
-            }
+            $this->persistRefreshedToken($tokenPath, $baselineJson, self::$baselineKeys, $patch);
         }
 
         return $this->getRoleCredentials($refreshedToken, $region);
@@ -195,8 +208,7 @@ class SsoCredentialProvider extends Provider
             );
         }
 
-        $fileName = $this->tokenCacheFileName($startURL, $sessionName);
-        $tokenPath = $this->cacheDir . DIRECTORY_SEPARATOR . $fileName;
+        $tokenPath = CliTokenCacheStore::ssoTokenCachePath($this->cacheDir, $startURL, $sessionName);
 
         if (!file_exists($tokenPath)) {
             throw new ApiException(
@@ -207,15 +219,9 @@ class SsoCredentialProvider extends Provider
         return $tokenPath;
     }
 
-    private function tokenCacheFileName($startURL, $sessionName)
-    {
-        $payload = json_encode([
-            'start_url' => $startURL,
-            'session_name' => $sessionName,
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        return sha1($payload) . '.json';
-    }
-
+    /**
+     * @return array [decoded cache, raw file content]
+     */
     private function loadTokenCache($tokenPath)
     {
         $content = @file_get_contents($tokenPath);
@@ -238,7 +244,7 @@ class SsoCredentialProvider extends Provider
             );
         }
 
-        return $data;
+        return [$data, $content];
     }
 
     private function isTokenExpired($tokenCache)
@@ -256,9 +262,16 @@ class SsoCredentialProvider extends Provider
             );
         }
 
-        return time() >= $ts;
+        // Apply the 60-second safety buffer, matching console-login.
+        return time() >= $ts - self::EXPIRE_BUFFER_SECONDS;
     }
 
+    /**
+     * refreshAccessToken calls OAuth /token with the refresh_token read from
+     * disk. Nothing is written here.
+     *
+     * @return array [access_token, expires_at (UTC RFC 3339), new refresh_token or '']
+     */
     private function refreshAccessToken($tokenCache, $tokenPath, $region)
     {
         $refreshToken = isset($tokenCache['refresh_token']) && is_string($tokenCache['refresh_token'])
@@ -324,16 +337,10 @@ class SsoCredentialProvider extends Provider
             );
         }
 
-        // Update token cache
-        $tokenCache['access_token'] = $newAccessToken;
-        if (isset($response['refresh_token']) && is_string($response['refresh_token']) && trim($response['refresh_token']) !== '') {
-            $tokenCache['refresh_token'] = $response['refresh_token'];
-        }
-        $tokenCache['expires_at'] = gmdate('Y-m-d\TH:i:s\Z', time() + $expiresIn);
+        $newRefreshToken = isset($response['refresh_token']) && is_string($response['refresh_token']) && trim($response['refresh_token']) !== ''
+            ? $response['refresh_token'] : '';
 
-        $this->saveTokenCache($tokenPath, $tokenCache);
-
-        return $newAccessToken;
+        return [$newAccessToken, gmdate('Y-m-d\TH:i:s\Z', time() + $expiresIn), $newRefreshToken];
     }
 
     private function getRoleCredentials($accessToken, $region)
@@ -395,7 +402,10 @@ class SsoCredentialProvider extends Provider
         ];
     }
 
-    private function doPost($url, $body)
+    /**
+     * @internal protected only so tests can stub the HTTP call.
+     */
+    protected function doPost($url, $body)
     {
         $client = new Client([
             'timeout' => self::DEFAULT_HTTP_TIMEOUT,
@@ -447,7 +457,10 @@ class SsoCredentialProvider extends Provider
         return $responseBody;
     }
 
-    private function doGet($url, $accessToken)
+    /**
+     * @internal protected only so tests can stub the HTTP call.
+     */
+    protected function doGet($url, $accessToken)
     {
         $client = new Client([
             'timeout' => self::DEFAULT_HTTP_TIMEOUT,
@@ -485,41 +498,6 @@ class SsoCredentialProvider extends Provider
         }
 
         return $responseBody;
-    }
-
-    private function saveTokenCache($tokenPath, $tokenCache)
-    {
-        $dir = dirname($tokenPath);
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0700, true);
-        }
-
-        $json = json_encode($tokenCache, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-        if ($json === false) {
-            // SSO refresh contract requires the disk write to succeed so other PHP
-            // processes can reuse the rotated token; throw loudly here, unlike the
-            // console-login provider which can silently fall back to in-memory
-            // credentials and let the next process re-refresh.
-            throw new ApiException(
-                self::PROVIDER_NAME . ": failed to encode sso token cache for {$tokenPath}"
-            );
-        }
-        $tmpFile = $tokenPath . '.tmp.' . getmypid();
-
-        if (@file_put_contents($tmpFile, $json) === false) {
-            throw new ApiException(
-                self::PROVIDER_NAME . ": failed to write sso token cache file {$tokenPath}"
-            );
-        }
-
-        @chmod($tmpFile, 0600);
-
-        if (!@rename($tmpFile, $tokenPath)) {
-            @unlink($tmpFile);
-            throw new ApiException(
-                self::PROVIDER_NAME . ": failed to update sso token cache file {$tokenPath}"
-            );
-        }
     }
 
     /**
