@@ -32,6 +32,9 @@ jobs:
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "tag=v$VERSION" >> $GITHUB_OUTPUT
 
+      - name: Check composer metadata
+        run: php scripts/check_composer_metadata.php
+
       - name: Install Dependencies
         run: composer install --no-dev --prefer-dist
 
