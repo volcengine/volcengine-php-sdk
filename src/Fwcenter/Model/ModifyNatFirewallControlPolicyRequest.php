@@ -214,16 +214,6 @@ class ModifyNatFirewallControlPolicyRequest implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ACTION_ACCEPT = 'accept';
     const ACTION_DENY = 'deny';
     const ACTION_MONITOR = 'monitor';

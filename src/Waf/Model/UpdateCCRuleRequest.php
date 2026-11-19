@@ -244,16 +244,6 @@ class UpdateCCRuleRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const WS_CDN_UNIT_KB = 'KB';
     const WS_CDN_UNIT_MB = 'MB';
     const WS_CDN_UNIT_GB = 'GB';

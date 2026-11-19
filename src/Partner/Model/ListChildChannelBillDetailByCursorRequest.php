@@ -254,16 +254,6 @@ class ListChildChannelBillDetailByCursorRequest implements ModelInterface, Array
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BILL_CATEGORY_CONSUME_TRIAL = 'consume-trial';
     const BILL_CATEGORY_CONSUME_USE = 'consume-use';
     const BILL_CATEGORY_CONSUME_NEW = 'consume-new';

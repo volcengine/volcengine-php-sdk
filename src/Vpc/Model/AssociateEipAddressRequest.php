@@ -139,16 +139,6 @@ class AssociateEipAddressRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const INSTANCE_TYPE_NAT = 'Nat';
     const INSTANCE_TYPE_NETWORK_INTERFACE = 'NetworkInterface';
     const INSTANCE_TYPE_CLB_INSTANCE = 'ClbInstance';

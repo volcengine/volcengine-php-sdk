@@ -139,16 +139,6 @@ class ConvertConvertContainerForGetExecutionOutput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CONTAINER_MP4 = 'MP4';
     const CONTAINER_HLS = 'HLS';
     const CONTAINER_DASH = 'DASH';

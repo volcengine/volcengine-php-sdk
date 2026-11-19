@@ -159,16 +159,6 @@ class ItemForSearchTopicsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_CREATING = 'CREATING';
     const STATUS_RUNNING = 'RUNNING';
     const STATUS_DELETING = 'DELETING';

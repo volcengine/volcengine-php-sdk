@@ -134,16 +134,6 @@ class TaskConfigForUpdateSolutionInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const EXECUTION_MODE_STREAMING = 'STREAMING';
     const EXECUTION_MODE_BATCH = 'BATCH';
     const EXECUTION_MODE_MERGE = 'MERGE';

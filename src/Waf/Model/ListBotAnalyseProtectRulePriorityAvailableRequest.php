@@ -154,16 +154,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BOT_SPACE_BOT_FREQUENCY = 'BotFrequency';
     const BOT_SPACE_BOT_REPEAT = 'BotRepeat';
     

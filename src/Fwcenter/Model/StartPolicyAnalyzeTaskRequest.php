@@ -134,16 +134,6 @@ class StartPolicyAnalyzeTaskRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHECK_MODE_FULL = 'Full';
     const CHECK_MODE_ONLY_ON = 'OnlyOn';
     

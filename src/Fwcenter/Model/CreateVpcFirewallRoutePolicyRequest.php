@@ -144,16 +144,6 @@ class CreateVpcFirewallRoutePolicyRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const POLICY_TYPE_ONE_TO_ONE = 'one_to_one';
     const POLICY_TYPE_END_TO_END = 'end_to_end';
     const POLICY_TYPE_FULLMESH = 'fullmesh';

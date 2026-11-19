@@ -129,16 +129,6 @@ class StreamControlForGetExecutionOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const KEEP_AUDIO_STREAMS_NULL = 'null';
     const KEEP_AUDIO_STREAMS_ALL = 'all';
     const KEEP_DATA_STREAMS_ALL = 'all';

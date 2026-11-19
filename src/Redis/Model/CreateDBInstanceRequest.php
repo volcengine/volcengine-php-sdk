@@ -229,16 +229,6 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NO_AUTH_MODE_INVALID = 'Invalid';
     const NO_AUTH_MODE_OPEN = 'open';
     const NO_AUTH_MODE_CLOSE = 'close';

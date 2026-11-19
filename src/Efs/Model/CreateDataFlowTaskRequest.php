@@ -184,16 +184,6 @@ class CreateDataFlowTaskRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DATA_FLOW_TASK_TYPE_IMPORT = 'Import';
     const DATA_FLOW_TASK_TYPE_EXPORT = 'Export';
     const DATA_FLOW_TASK_TYPE_EVICT = 'Evict';

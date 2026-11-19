@@ -164,16 +164,6 @@ class ListNodesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NODE_STATES_UNKNOWN = 'UNKNOWN';
     const NODE_STATES_CREATING = 'CREATING';
     const NODE_STATES_RUNNING = 'RUNNING';

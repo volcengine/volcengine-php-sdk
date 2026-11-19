@@ -139,16 +139,6 @@ class ListDataSourcesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_ABASE = 'abase';
     const TYPE_BMQ = 'bmq';
     const TYPE_BYTEES = 'bytees';

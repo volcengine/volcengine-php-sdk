@@ -134,16 +134,6 @@ class BindCredentialProviderRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PROVIDER_TYPE_API_KEY = 'api_key';
     const PROVIDER_TYPE_OAUTH2 = 'oauth2';
     

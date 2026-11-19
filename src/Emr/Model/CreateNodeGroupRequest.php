@@ -179,16 +179,6 @@ class CreateNodeGroupRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_TYPE_PRE = 'PRE';
     const CHARGE_TYPE_POST = 'POST';
     

@@ -144,16 +144,6 @@ class DescribePrefixListAssociationsRequest implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RESOURCE_TYPE_VPC_ROUTE_TABLE = 'VpcRouteTable';
     const RESOURCE_TYPE_VPC_SECURITY_GROUP = 'VpcSecurityGroup';
     

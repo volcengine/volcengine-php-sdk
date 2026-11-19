@@ -164,16 +164,6 @@ class ModifyTrafficMirrorFilterRuleAttributesRequest implements ModelInterface, 
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const POLICY_ACCEPT = 'accept';
     const POLICY_REJECT = 'reject';
     const PROTOCOL_TCP = 'tcp';

@@ -124,16 +124,6 @@ class ConvertFpsControlForStartExecutionInput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MODE_VFR = 'vfr';
     const MODE_CFR = 'cfr';
     

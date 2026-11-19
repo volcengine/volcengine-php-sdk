@@ -124,16 +124,6 @@ class DeletePolicyForCreateDataFlowTaskInput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RULE_DELETE_TYPE_ONLY_FS = 'DELETE_TYPE_ONLY_FS';
     const RULE_DELETE_TYPE_FS_WITH_LATEST_OBJECT = 'DELETE_TYPE_FS_WITH_LATEST_OBJECT';
     const RULE_DELETE_TYPE_FS_WITH_ALLVERSION_OBJECT = 'DELETE_TYPE_FS_WITH_ALLVERSION_OBJECT';

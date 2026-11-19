@@ -139,16 +139,6 @@ class PortForCreateDevInstanceInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_SYSTEM = 'system';
     const TYPE_CUSTOM = 'custom';
     

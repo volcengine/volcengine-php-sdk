@@ -129,16 +129,6 @@ class ConvertBitrateControlForGetExecutionOutput implements ModelInterface, Arra
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MODE_CRF = 'crf';
     const MODE_ABR = 'abr';
     const MODE_CBR = 'cbr';

@@ -134,16 +134,6 @@ class StartSolutionSubTaskRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ACTION_RETRY = 'RETRY';
     const ACTION_SKIP = 'SKIP';
     const ACTION_CONFIRM = 'CONFIRM';

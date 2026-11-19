@@ -199,16 +199,6 @@ class DataForListNotificationPoliciesOutput implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LEVELS_P0 = 'p0';
     const LEVELS_P1 = 'p1';
     const LEVELS_P2 = 'p2';

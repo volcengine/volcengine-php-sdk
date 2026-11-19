@@ -164,16 +164,6 @@ class CreateDataFlowRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SAME_NAME_FILE_POLICY_SKIP = 'Skip';
     const SAME_NAME_FILE_POLICY_KEEP_LATEST = 'KeepLatest';
     const SAME_NAME_FILE_POLICY_OVER_WRITE = 'OverWrite';

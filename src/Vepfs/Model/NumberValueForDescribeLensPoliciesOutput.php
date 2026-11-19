@@ -124,16 +124,6 @@ class NumberValueForDescribeLensPoliciesOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const UNIT_NULL = 'Null';
     const UNIT_BYTE = 'Byte';
     const UNIT_KI_B = 'KiB';

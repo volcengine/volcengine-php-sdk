@@ -239,16 +239,6 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ACTION_BLOCK = 'block';
     const ACTION_OBSERVE = 'observe';
     const PERMIT_FEATURE_ALLOWLIST = 'allowlist';

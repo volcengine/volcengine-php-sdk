@@ -184,16 +184,6 @@ class AppForStartApplicationInstanceInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ENGINE_VERSION_FLINK_VERSION_1_11 = 'FLINK_VERSION_1_11';
     const ENGINE_VERSION_FLINK_VERSION_1_16 = 'FLINK_VERSION_1_16';
     const JOB_TYPE_FLINK_STREAMING_JAR = 'FLINK_STREAMING_JAR';

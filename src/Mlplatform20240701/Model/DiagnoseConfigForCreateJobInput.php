@@ -134,16 +134,6 @@ class DiagnoseConfigForCreateJobInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NAME_ENVIRONMENTAL_DIAGNOSIS = 'EnvironmentalDiagnosis';
     const NAME_PYTHON_DETECTION = 'PythonDetection';
     const NAME_LOG_DETECTION = 'LogDetection';

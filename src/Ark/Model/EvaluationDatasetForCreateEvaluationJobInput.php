@@ -144,16 +144,6 @@ class EvaluationDatasetForCreateEvaluationJobInput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DATASET_TYPE_ADMIN_DATASET = 'AdminDataset';
     const DATASET_TYPE_USER_DATASET = 'UserDataset';
     const METHOD__INCLUDE = 'Include';

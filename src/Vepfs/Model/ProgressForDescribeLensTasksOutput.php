@@ -139,16 +139,6 @@ class ProgressForDescribeLensTasksOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STAGE_PENDING = 'Pending';
     const STAGE_SCANNING = 'Scanning';
     const STAGE_PROCESSING = 'Processing';

@@ -124,16 +124,6 @@ class ModifyDBInstanceStorageTypeRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STORAGE_TYPE_IO_OPTIMIZED_STORAGE = 'IOOptimizedStorage';
     const STORAGE_TYPE_SMART_COMPRESSED_STORAGE = 'SmartCompressedStorage';
     

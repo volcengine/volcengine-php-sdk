@@ -134,16 +134,6 @@ class ConvertTrafficConfigForGetServiceOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MODE__DEFAULT = 'Default';
     const MODE_WEIGHT = 'Weight';
     

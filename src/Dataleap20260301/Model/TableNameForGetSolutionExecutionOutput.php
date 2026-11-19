@@ -129,16 +129,6 @@ class TableNameForGetSolutionExecutionOutput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const FILTER_ACTION__INCLUDE = 'INCLUDE';
     const FILTER_ACTION_EXCLUDE = 'EXCLUDE';
     const FILTER_TYPE_FULL = 'FULL';

@@ -124,16 +124,6 @@ class StorageInfoForListInstanceOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STORAGE_TYPE_MEMORY = 'Memory';
     const STORAGE_TYPE_BYTE_STORE = 'ByteStore';
     

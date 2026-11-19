@@ -214,16 +214,6 @@ class ItemForListDataSourcesOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DATA_SOURCE_TYPE_ABASE = 'abase';
     const DATA_SOURCE_TYPE_BMQ = 'bmq';
     const DATA_SOURCE_TYPE_BYTEES = 'bytees';

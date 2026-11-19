@@ -154,16 +154,6 @@ class MountServiceClientForDescribeMountServiceClientsOutput implements ModelInt
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ROLE_ADMIN = 'Admin';
     const ROLE_CLIENT = 'Client';
     const STATUS_MOUNTED = 'Mounted';

@@ -199,16 +199,6 @@ class AccessPointForDescribeAccessPointsOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ROOT_PATH_STATUS_UNKNOWN = 'Unknown';
     const ROOT_PATH_STATUS_NOT_EXIST = 'NotExist';
     const ROOT_PATH_STATUS_NORMAL = 'Normal';

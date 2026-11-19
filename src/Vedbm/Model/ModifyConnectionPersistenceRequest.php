@@ -124,16 +124,6 @@ class ModifyConnectionPersistenceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CONNECTION_PERSISTENCE_OFF = 'OFF';
     const CONNECTION_PERSISTENCE_ON = 'ON';
     

@@ -134,16 +134,6 @@ class ModifyAddressBookListRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MODIFY_TYPE_ADD = 'Add';
     const MODIFY_TYPE_REMOVE = 'Remove';
     

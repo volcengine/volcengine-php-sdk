@@ -159,16 +159,6 @@ class ListStackInstancesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SORT_BY_CREATED_TIME = 'CreatedTime';
     const SORT_BY_UPDATED_TIME = 'UpdatedTime';
     const SORT_ORDER_ASC = 'Asc';

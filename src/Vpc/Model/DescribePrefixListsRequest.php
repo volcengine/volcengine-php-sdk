@@ -159,16 +159,6 @@ class DescribePrefixListsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const IP_VERSION_I_PV4 = 'IPv4';
     const IP_VERSION_I_PV6 = 'IPv6';
     

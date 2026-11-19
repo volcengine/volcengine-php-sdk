@@ -124,16 +124,6 @@ class TriggerForDescribeAccountGroupRulesOutput implements ModelInterface, Array
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MAXIMUM_EXECUTION_FREQUENCY_ONE_HOUR = 'OneHour';
     const MAXIMUM_EXECUTION_FREQUENCY_THREE_HOURS = 'ThreeHours';
     const MAXIMUM_EXECUTION_FREQUENCY_SIX_HOURS = 'SixHours';

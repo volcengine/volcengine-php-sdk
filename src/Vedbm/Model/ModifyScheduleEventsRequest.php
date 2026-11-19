@@ -129,16 +129,6 @@ class ModifyScheduleEventsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SCHEDULE_TYPE_IMMEDIATE = 'Immediate';
     const SCHEDULE_TYPE_MAINTAIN_TIME = 'MaintainTime';
     const SCHEDULE_TYPE_SPECIFIED_TIME = 'SpecifiedTime';

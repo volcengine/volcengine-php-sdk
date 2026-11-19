@@ -144,16 +144,6 @@ class ParameterForUpdateAccountGroupRuleTemplateInput implements ModelInterface,
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const VALUE_TYPE_STRING = 'string';
     const VALUE_TYPE_NUMBER = 'number';
     const VALUE_TYPE_BOOLEAN = 'boolean';

@@ -149,16 +149,6 @@ class PriorityForSendMessageInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHANNEL_TYPE_WHATS_APP = 'WhatsApp';
     const CHANNEL_TYPE_SMS = 'SMS';
     const CHANNEL_TYPE_VMS = 'VMS';

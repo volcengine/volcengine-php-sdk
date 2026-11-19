@@ -144,16 +144,6 @@ class ConvertVideoForGetExecutionOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CODEC_H264 = 'h264';
     const CODEC_H265 = 'h265';
     const CODEC_H266 = 'h266';

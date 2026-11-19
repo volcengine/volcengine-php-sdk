@@ -189,16 +189,6 @@ class ItemForSearchInstancesOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BILLING_TYPE_MIX = 'MIX';
     const BILLING_TYPE_POST = 'POST';
     const BILLING_TYPE_PRE = 'PRE';

@@ -154,16 +154,6 @@ class DescribeBackupsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BACKUP_METHOD_PHYSICAL = 'Physical';
     const BACKUP_STATUS_FAILED = 'Failed';
     const BACKUP_STATUS_RUNNING = 'Running';

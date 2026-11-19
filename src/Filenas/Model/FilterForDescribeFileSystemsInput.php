@@ -124,16 +124,6 @@ class FilterForDescribeFileSystemsInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const KEY_STATUS = 'Status';
     const KEY_FILE_SYSTEM_NAME = 'FileSystemName';
     const KEY_ZONE_ID = 'ZoneId';

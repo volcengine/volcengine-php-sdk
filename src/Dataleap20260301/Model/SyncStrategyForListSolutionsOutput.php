@@ -134,16 +134,6 @@ class SyncStrategyForListSolutionsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const WRITE_MODE_OVERWRITE = 'overwrite';
     const WRITE_MODE_DIRECTLY_INSERT = 'directlyInsert';
     

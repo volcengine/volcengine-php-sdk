@@ -154,16 +154,6 @@ class GroupForListGroupsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const JOIN_TYPE_MANUAL = 'Manual';
     const JOIN_TYPE_AUTO = 'Auto';
     

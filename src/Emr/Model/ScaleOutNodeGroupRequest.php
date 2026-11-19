@@ -159,16 +159,6 @@ class ScaleOutNodeGroupRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ELASTIC_SCHEDULED_INSTANCE_DELIVERY_TYPE_RESERVE = 'Reserve';
     const ELASTIC_SCHEDULED_INSTANCE_DELIVERY_TYPE_IMMEDIATE = 'Immediate';
     const ELASTIC_SCHEDULED_INSTANCE_TYPE_ESI = 'Esi';

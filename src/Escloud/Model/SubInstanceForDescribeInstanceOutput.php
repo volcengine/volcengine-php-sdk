@@ -129,16 +129,6 @@ class SubInstanceForDescribeInstanceOutput implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SUB_INSTANCE_STATUS_AVAILABLE = 'AVAILABLE';
     const SUB_INSTANCE_STATUS_RELEASED = 'RELEASED';
     const SUB_INSTANCE_TYPE_SQL = 'Sql';

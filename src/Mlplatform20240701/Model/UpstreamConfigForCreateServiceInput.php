@@ -124,16 +124,6 @@ class UpstreamConfigForCreateServiceInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LOAD_BALANCE_POLICY_ROUND_ROBIN = 'ROUND_ROBIN';
     const LOAD_BALANCE_POLICY_LEAST_CONN = 'LEAST_CONN';
     const LOAD_BALANCE_POLICY_RANDOM = 'RANDOM';

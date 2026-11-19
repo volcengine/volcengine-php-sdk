@@ -199,16 +199,6 @@ class CreateEventRuleRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const EVENT_BUS_NAME__DEFAULT = 'default';
     const STATUS_ENABLE = 'enable';
     const STATUS_DISABLE = 'disable';

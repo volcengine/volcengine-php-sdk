@@ -184,16 +184,6 @@ class CreateInstanceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BILLING_PERIOD_HOURLY = 'HOURLY';
     const BILLING_PERIOD_MONTHLY = 'MONTHLY';
     const BILLING_TYPE_MIX = 'MIX';

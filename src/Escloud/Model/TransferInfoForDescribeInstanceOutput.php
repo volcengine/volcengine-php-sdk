@@ -139,16 +139,6 @@ class TransferInfoForDescribeInstanceOutput implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TRANSFER_STATUS_CREATED = 'CREATED';
     const TRANSFER_STATUS_RUNNING = 'RUNNING';
     const TRANSFER_STATUS_FINISH = 'FINISH';

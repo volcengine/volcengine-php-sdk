@@ -144,16 +144,6 @@ class UserQuotaInfoForDescribeDirQuotasOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const QUOTA_TYPE_ACCOUNTING = 'Accounting';
     const QUOTA_TYPE_ENFORCEMENT = 'Enforcement';
     const USER_TYPE_ALL_USERS = 'AllUsers';

@@ -179,16 +179,6 @@ class NodeGroupAttributeForCreateClusterInput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_TYPE_PRE = 'PRE';
     const CHARGE_TYPE_POST = 'POST';
     const NODE_GROUP_TYPE_MASTER = 'MASTER';

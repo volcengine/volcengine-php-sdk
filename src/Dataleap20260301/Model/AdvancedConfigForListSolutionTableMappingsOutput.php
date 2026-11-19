@@ -144,16 +144,6 @@ class AdvancedConfigForListSolutionTableMappingsOutput implements ModelInterface
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BATCH_MODE_JDBC = 'JDBC';
     const BATCH_MODE_DTS_SUBSCRIPTION = 'DTS_SUBSCRIPTION';
     const COLUMN_ALIGNMENT_TYPE_NO_ALIGNMENT = 'NO_ALIGNMENT';

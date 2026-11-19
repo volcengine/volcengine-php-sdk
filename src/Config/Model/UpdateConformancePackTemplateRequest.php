@@ -144,16 +144,6 @@ class UpdateConformancePackTemplateRequest implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LABELS_LAW = 'Law';
     const LABELS_BEST_PRACTICE = 'BestPractice';
     const RISK_LEVEL_LOW = 'Low';

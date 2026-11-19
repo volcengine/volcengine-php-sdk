@@ -199,16 +199,6 @@ class RecoveryPointForDescribeRecoveryPointsOutput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RESOURCE_TYPE_ECS = 'ECS';
     const RESOURCE_TYPE_VE_PFS = 'vePFS';
     const STATUS_AVAILABLE = 'AVAILABLE';

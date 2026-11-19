@@ -144,16 +144,6 @@ class ListNotificationsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LEVELS_NOTICE = 'notice';
     const LEVELS_WARNING = 'warning';
     const LEVELS_CRITICAL = 'critical';

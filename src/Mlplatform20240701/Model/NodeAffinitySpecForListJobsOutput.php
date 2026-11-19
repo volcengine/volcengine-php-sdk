@@ -124,16 +124,6 @@ class NodeAffinitySpecForListJobsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const GPUCPU_NODE_PREFERENCE_GPU_REQUIRED = 'GPURequired';
     const GPUCPU_NODE_PREFERENCE_GPU_PREFERRED = 'GPUPreferred';
     const GPUCPU_NODE_PREFERENCE_CPU_REQUIRED = 'CPURequired';

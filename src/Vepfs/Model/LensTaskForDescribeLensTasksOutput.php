@@ -214,16 +214,6 @@ class LensTaskForDescribeLensTasksOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LENS_TASK_CONTENT_METADATA_EXPORT = 'MetadataExport';
     const LENS_TASK_CONTENT_METADATA_ANALYZE = 'MetadataAnalyze';
     const LENS_TASK_CONTENT_CAPACITY_STAT = 'CapacityStat';

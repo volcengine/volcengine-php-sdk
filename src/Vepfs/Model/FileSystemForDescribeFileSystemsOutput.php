@@ -269,16 +269,6 @@ class FileSystemForDescribeFileSystemsOutput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_STATUS_INIT = 'Init';
     const CHARGE_STATUS_NORMAL = 'Normal';
     const CHARGE_STATUS_OVERDUE = 'Overdue';

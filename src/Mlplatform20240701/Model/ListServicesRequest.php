@@ -169,16 +169,6 @@ class ListServicesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SORT_BY_CREATE_TIME = 'CreateTime';
     const SORT_ORDER_ASCEND = 'Ascend';
     const SORT_ORDER_DESCEND = 'Descend';

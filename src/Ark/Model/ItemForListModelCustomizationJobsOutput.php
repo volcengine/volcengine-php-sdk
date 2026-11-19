@@ -199,16 +199,6 @@ class ItemForListModelCustomizationJobsOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CUSTOMIZATION_TYPE_FINETUNE_SFT = 'FinetuneSft';
     const CUSTOMIZATION_TYPE_FINETUNE_LO_RA = 'FinetuneLoRA';
     const CUSTOMIZATION_TYPE_PRETRAIN = 'Pretrain';

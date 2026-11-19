@@ -124,16 +124,6 @@ class ConsistentHashConfigForUpdateServiceInput implements ModelInterface, Array
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const HASH_KEY_TYPE_HTTP_HEADER_NAME = 'HttpHeaderName';
     
 

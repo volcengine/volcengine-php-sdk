@@ -119,16 +119,6 @@ class DescribeStoragePayablePriceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STORAGE_TYPES_CLUSTERPOOL = 'Clusterpool';
     const STORAGE_TYPES_COLD_DATA_ARCHIVE = 'ColdDataArchive';
     const STORAGE_TYPES_COMPRESS_CLUSTERPOOL = 'CompressClusterpool';

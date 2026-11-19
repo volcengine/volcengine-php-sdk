@@ -154,16 +154,6 @@ class NatIpForDescribeNatIpsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const USING_STATUS_IDLE = 'Idle';
     const USING_STATUS_USED_BY_SNAT = 'UsedBySnat';
     const USING_STATUS_USED_BY_DNAT = 'UsedByDnat';

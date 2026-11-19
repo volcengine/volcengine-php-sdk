@@ -164,16 +164,6 @@ class GetPolicyCheckResultRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DESTINATION_TYPE_NET = 'net';
     const DESTINATION_TYPE_DOMAIN = 'domain';
     const DIRECTION_IN = 'in';

@@ -139,16 +139,6 @@ class DeleteAccountAssignmentRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DEPROVISION_STRATEGY_DEPROVISION_FOR_LAST_PERMISSION_SET_ON_ACCOUNT = 'DeprovisionForLastPermissionSetOnAccount';
     const DEPROVISION_STRATEGY_NONE = 'None';
     const PRINCIPAL_TYPE_USER = 'User';

@@ -124,16 +124,6 @@ class NotifyTemplateForCreateEventRuleInput implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHANNEL_EMAIL = 'email';
     const CHANNEL_SMS = 'sms';
     const CHANNEL_PHONE = 'phone';

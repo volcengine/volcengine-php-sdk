@@ -134,16 +134,6 @@ class CreateAccountGroupRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const GROUP_TYPE_ORG = 'Org';
     const GROUP_TYPE_ORG_UNIT = 'OrgUnit';
     const GROUP_TYPE_ORG_MEMBER = 'OrgMember';

@@ -174,16 +174,6 @@ class ApplySmsSignatureV2Request implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHANNEL_TYPES_OTP = 'CN_OTP';
     const CHANNEL_TYPES_NTC = 'CN_NTC';
     const CHANNEL_TYPES_MKT = 'CN_MKT';

@@ -149,16 +149,6 @@ class EffectiveScopeForCreateClusterInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const EFFECTIVE_TYPE_CLUSTER = 'CLUSTER';
     const EFFECTIVE_TYPE_NODE_GROUP_NAME = 'NODE_GROUP_NAME';
     const EFFECTIVE_TYPE_NODE_GROUP_ID = 'NODE_GROUP_ID';

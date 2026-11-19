@@ -139,16 +139,6 @@ class RoleMappingForUpdateIamRoleAttachmentOutput implements ModelInterface, Arr
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const AMBIGUOUS_ROLE_RESOLUTION_DENY = 'Deny';
     const AMBIGUOUS_ROLE_RESOLUTION_USE_DEFAULT_ROLE = 'UseDefaultRole';
     

@@ -144,16 +144,6 @@ class WorkNodeForDMDescribeWorkflowsOutput implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_SOURCE = 'source';
     const TYPE_SINK = 'sink';
     const TYPE_TRANSFORM = 'transform';

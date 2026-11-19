@@ -218,7 +218,9 @@ class ObjectSerializer
             }
             return $values;
         } elseif ($class === 'object') {
-            settype($data, 'array');
+            if (is_object($data)) {
+                settype($data, 'array');
+            }
             return $data;
         } elseif ($class === '\DateTime') {
             // Some API's return an invalid, empty string as a

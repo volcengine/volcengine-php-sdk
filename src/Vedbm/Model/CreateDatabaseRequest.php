@@ -139,16 +139,6 @@ class CreateDatabaseRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARACTER_SET_NAME_ASCII = 'ascii';
     const CHARACTER_SET_NAME_LATIN1 = 'latin1';
     const CHARACTER_SET_NAME_UTF8 = 'utf8';

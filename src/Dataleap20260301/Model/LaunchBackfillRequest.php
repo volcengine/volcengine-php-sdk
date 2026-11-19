@@ -164,16 +164,6 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BACKFILL_SCOPE_SINGLE_TASK_BACKFILLMULTI_TASK_BACKFILLSINGLE_TASK_RERUNMULTI_TASK_RERUN = 'single_task_backfill、multi_task_backfill、single_task_rerun、multi_task_rerun';
     const TRIGGER_TYPE_BACKFILLRERUN = 'backfill、rerun';
     

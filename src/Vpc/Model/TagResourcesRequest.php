@@ -129,16 +129,6 @@ class TagResourcesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RESOURCE_TYPE_VPC = 'vpc';
     const RESOURCE_TYPE_ENI = 'eni';
     const RESOURCE_TYPE_SECURITYGROUP = 'securitygroup';

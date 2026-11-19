@@ -169,16 +169,6 @@ class CreateVpcFirewallRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ROUTE_MODE_MANUAL = 'manual';
     const ROUTE_MODE_AUTO = 'auto';
     

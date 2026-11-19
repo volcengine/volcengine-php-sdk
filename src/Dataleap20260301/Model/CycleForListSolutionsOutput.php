@@ -144,16 +144,6 @@ class CycleForListSolutionsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const FREQUENCY_HOURLY = 'hourly';
     const FREQUENCY_DAILY = 'daily';
     const FREQUENCY_WEEKLY = 'weekly';

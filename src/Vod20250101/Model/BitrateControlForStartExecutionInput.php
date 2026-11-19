@@ -124,16 +124,6 @@ class BitrateControlForStartExecutionInput implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MODE_CAE = 'cae';
     const MODE_CBR = 'cbr';
     

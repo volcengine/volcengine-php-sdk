@@ -159,16 +159,6 @@ class TranscodeForStartExecutionInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_LOW_COST = 'LowCost';
     const TYPE_NORMAL = 'Normal';
     const TYPE_BYTE_HD = 'ByteHD';

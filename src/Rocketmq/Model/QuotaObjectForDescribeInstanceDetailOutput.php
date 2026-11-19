@@ -134,16 +134,6 @@ class QuotaObjectForDescribeInstanceDetailOutput implements ModelInterface, Arra
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const QUOTA_NAME_LITE_TOPIC_QUOTA = 'LITE_TOPIC_QUOTA';
     const QUOTA_NAME_LITE_SUBSCRIPTION_QUOTA = 'LITE_SUBSCRIPTION_QUOTA';
     

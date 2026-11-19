@@ -124,16 +124,6 @@ class LookupConditionForLookupEventsInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LOOKUP_CONDITION_KEY_EVENT_ID = 'EventID';
     const LOOKUP_CONDITION_KEY_REQUEST_ID = 'RequestID';
     const LOOKUP_CONDITION_KEY_EVENT_SOURCE = 'EventSource';

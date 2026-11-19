@@ -129,16 +129,6 @@ class OffsetResetConfigForListSolutionsOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const OFFSET_RESET_TYPE_EARLIEST = 'EARLIEST';
     const OFFSET_RESET_TYPE_SPECIFIED = 'SPECIFIED';
     const OFFSET_RESET_TYPE_TIMESTAMP = 'TIMESTAMP';

@@ -134,16 +134,6 @@ class SecurityGroupBindInfoForCreateAllowListInput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BIND_MODE_ASSOCIATE_ECS_IP = 'AssociateEcsIp';
     const BIND_MODE_INGRESS_DIRECTION_IP = 'IngressDirectionIp';
     

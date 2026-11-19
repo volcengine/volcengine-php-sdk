@@ -244,16 +244,6 @@ class NatGatewayForDescribeNatGatewaysOutput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NETWORK_TYPE_INTERNET = 'internet';
     const NETWORK_TYPE_INTRANET = 'intranet';
     const SPEC_SMALL = 'Small';

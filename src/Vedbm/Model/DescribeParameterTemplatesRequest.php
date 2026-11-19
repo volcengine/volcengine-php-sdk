@@ -154,16 +154,6 @@ class DescribeParameterTemplatesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TEMPLATE_CATEGORY_DB_ENGINE = 'DBEngine';
     const TEMPLATE_SOURCE_SYSTEM = 'System';
     const TEMPLATE_SOURCE_USER = 'User';

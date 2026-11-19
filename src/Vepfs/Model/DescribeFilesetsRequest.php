@@ -139,16 +139,6 @@ class DescribeFilesetsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ORDER_BY_CREATE_TIME_DESC = 'CreateTimeDesc';
     const ORDER_BY_CREATE_TIME_ASC = 'CreateTimeAsc';
     const ORDER_BY_NAME_DESC = 'NameDesc';

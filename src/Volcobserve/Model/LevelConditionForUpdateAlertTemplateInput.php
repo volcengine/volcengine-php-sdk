@@ -124,16 +124,6 @@ class LevelConditionForUpdateAlertTemplateInput implements ModelInterface, Array
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LEVEL_NOTICE = 'notice';
     const LEVEL_WARNING = 'warning';
     const LEVEL_CRITICAL = 'critical';

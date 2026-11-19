@@ -149,16 +149,6 @@ class ListVideoAnalysisTaskRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TASK_STATE_INIT = 'init';
     const TASK_STATE_PENDING = 'pending';
     const TASK_STATE_RUNNING = 'running';

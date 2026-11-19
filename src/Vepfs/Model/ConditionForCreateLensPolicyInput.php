@@ -139,16 +139,6 @@ class ConditionForCreateLensPolicyInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CONSTRAINT_TYPE_BEFORE = 'Before';
     const CONSTRAINT_TYPE_UNTIL_NOW = 'UntilNow';
     const CONSTRAINT_TYPE_BETWEEN = 'Between';

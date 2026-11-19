@@ -134,16 +134,6 @@ class MSModifyPublicDomainRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ENDPOINT_TYPE_MILVUS_PRIVATE = 'MILVUS_PRIVATE';
     const ENDPOINT_TYPE_MILVUS_PUBLIC = 'MILVUS_PUBLIC';
     const ENDPOINT_TYPE_MILVUS_INNER = 'MILVUS_INNER';

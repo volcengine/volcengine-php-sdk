@@ -194,16 +194,6 @@ class AllocateDirectConnectVirtualInterfaceRequest implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ROUTE_TYPE__STATIC = 'Static';
     const ROUTE_TYPE_BGP = 'BGP';
     

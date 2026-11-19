@@ -189,16 +189,6 @@ class DataForListClustersAndVarmorAppsOutput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const VARMOR_INSTALL_STATUS_NOT_INSTALLED = 'NotInstalled';
     const VARMOR_INSTALL_STATUS_INSTALLED = 'Installed';
     const VARMOR_INSTALL_STATUS_CHANGING = 'Changing';

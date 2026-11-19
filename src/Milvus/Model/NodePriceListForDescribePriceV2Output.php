@@ -154,16 +154,6 @@ class NodePriceListForDescribePriceV2Output implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NODE_CU_TYPE_PERFORMANCE = 'PERFORMANCE';
     const NODE_CU_TYPE_CAPACITY = 'CAPACITY';
     const NODE_TYPE_META_NODE = 'META_NODE';

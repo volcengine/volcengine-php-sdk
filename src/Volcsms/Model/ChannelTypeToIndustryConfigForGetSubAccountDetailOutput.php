@@ -134,16 +134,6 @@ class ChannelTypeToIndustryConfigForGetSubAccountDetailOutput implements ModelIn
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHANNEL_TYPE_CN_OTP = 'CN_OTP';
     const CHANNEL_TYPE_CN_NTC = 'CN_NTC';
     const CHANNEL_TYPE_CN_MKT = 'CN_MKT';

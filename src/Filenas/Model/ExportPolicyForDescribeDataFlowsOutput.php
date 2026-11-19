@@ -139,16 +139,6 @@ class ExportPolicyForDescribeDataFlowsOutput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const EVENT_TYPES_CREATE_AND_UPDATE = 'CreateAndUpdate';
     const EVENT_TYPES_DELETE = 'Delete';
     const STATUS_STARTING = 'Starting';

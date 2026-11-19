@@ -169,16 +169,6 @@ class UpdateDeliveryChannelRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DELIVERY_CONTENTS_CONFIGURATION_ITEM_CHANGE_NOTIFICATION = 'ConfigurationItemChangeNotification';
     const DELIVERY_CONTENTS_NON_COMPLIANT_NOTIFICATION = 'NonCompliantNotification';
     const DELIVERY_CONTENTS_COMPLIANT_SNAPSHOT = 'CompliantSnapshot';

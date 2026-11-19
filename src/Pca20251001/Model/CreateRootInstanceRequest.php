@@ -184,16 +184,6 @@ class CreateRootInstanceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DURATION_TYPE_HOUR = 'hour';
     const DURATION_TYPE_DAY = 'day';
     const DURATION_TYPE_MONTH = 'month';

@@ -144,16 +144,6 @@ class SpecListForDescribeAvailableSpecV2Output implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ITEM_TYPE_PERFORMANCE = 'PERFORMANCE';
     const ITEM_TYPE_CAPACITY = 'CAPACITY';
     const SPEC_TYPE_CU = 'CU';

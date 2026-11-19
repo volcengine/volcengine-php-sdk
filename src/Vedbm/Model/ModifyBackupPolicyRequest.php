@@ -134,16 +134,6 @@ class ModifyBackupPolicyRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BACKUP_TIME__0000_Z_0200_Z = '00:00Z-02:00Z';
     const BACKUP_TIME__0200_Z_0400_Z = '02:00Z-04:00Z';
     const BACKUP_TIME__0400_Z_0600_Z = '04:00Z-06:00Z';

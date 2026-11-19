@@ -129,16 +129,6 @@ class FileDiffRuleForDescribeDataFlowTasksOutput implements ModelInterface, Arra
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_TOS_BASED = 'TosBased';
     const TYPE_NAS_BASED = 'NasBased';
     

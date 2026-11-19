@@ -129,16 +129,6 @@ class RegionForDescribeRegionsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_ON_SALE = 'OnSale';
     const STATUS_SOLD_OUT = 'SoldOut';
     const STATUS_UN_SOLD = 'UnSold';

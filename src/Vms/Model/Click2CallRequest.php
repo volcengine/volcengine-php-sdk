@@ -204,16 +204,6 @@ class Click2CallRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LAST_VOICE_TO_NONE = 'NONE';
     const LAST_VOICE_TO_CALLER = 'CALLER';
     const LAST_VOICE_TO_CALLEE = 'CALLEE';

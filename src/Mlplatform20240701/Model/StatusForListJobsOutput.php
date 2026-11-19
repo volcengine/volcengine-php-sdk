@@ -169,16 +169,6 @@ class StatusForListJobsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DIAGNOSE_STATE_WAITING = 'Waiting';
     const DIAGNOSE_STATE_RUNNING = 'Running';
     const DIAGNOSE_STATE_PASSED = 'Passed';

@@ -139,16 +139,6 @@ class AssociateRouteTableRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const GATEWAY_TYPE_IPV4_GATEWAY = 'Ipv4Gateway';
     const GATEWAY_TYPE_IPV6_GATEWAY = 'Ipv6Gateway';
     

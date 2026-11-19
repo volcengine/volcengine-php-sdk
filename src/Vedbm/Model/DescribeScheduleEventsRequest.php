@@ -159,16 +159,6 @@ class DescribeScheduleEventsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const EVENT_KIND_MODIFY_DB_INSTANCE_PARAMETERS = 'ModifyDBInstanceParameters';
     const EVENT_KIND_MODIFY_DB_INSTANCE_SPEC = 'ModifyDBInstanceSpec';
     const EVENT_KIND_RESTART_DB_INSTANCE = 'RestartDBInstance';

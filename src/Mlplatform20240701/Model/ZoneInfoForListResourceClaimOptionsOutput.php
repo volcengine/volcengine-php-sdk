@@ -134,16 +134,6 @@ class ZoneInfoForListResourceClaimOptionsOutput implements ModelInterface, Array
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STOCK_STATUS_IN_STOCK = 'InStock';
     const STOCK_STATUS_LOW_STOCK = 'LowStock';
     const STOCK_STATUS_OUT_OF_STOCK = 'OutOfStock';

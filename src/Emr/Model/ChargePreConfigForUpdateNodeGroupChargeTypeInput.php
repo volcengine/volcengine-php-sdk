@@ -144,16 +144,6 @@ class ChargePreConfigForUpdateNodeGroupChargeTypeInput implements ModelInterface
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const AUTO_RENEW_PERIOD_UNIT_MONTH = 'Month';
     const AUTO_RENEW_PERIOD_UNIT_YEAR = 'Year';
     const CHARGE_PERIOD_UNIT_MONTH = 'Month';

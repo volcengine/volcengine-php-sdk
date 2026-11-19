@@ -149,16 +149,6 @@ class ConfigurationRecorderForDescribeConfigurationRecordersOutput implements Mo
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CONFIGURATION_RECORDER_STATUS_DISABLED = 'Disabled';
     const CONFIGURATION_RECORDER_STATUS_PENDING_ENABLE = 'PendingEnable';
     const CONFIGURATION_RECORDER_STATUS_BUILDING = 'Building';

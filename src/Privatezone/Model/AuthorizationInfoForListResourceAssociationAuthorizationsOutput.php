@@ -134,16 +134,6 @@ class AuthorizationInfoForListResourceAssociationAuthorizationsOutput implements
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_UNBIND = 'Unbind';
     const STATUS_BINDING = 'Binding';
     

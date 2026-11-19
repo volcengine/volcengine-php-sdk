@@ -139,16 +139,6 @@ class LensAnalysisInfoForCreateLensTaskInput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ANALYSIS_ATTRS_INODE = 'Inode';
     const ANALYSIS_ATTRS_MODE = 'Mode';
     const ANALYSIS_ATTRS_N_LINK = 'NLink';

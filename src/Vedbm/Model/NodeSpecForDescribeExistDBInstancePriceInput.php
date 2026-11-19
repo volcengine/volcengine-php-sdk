@@ -129,16 +129,6 @@ class NodeSpecForDescribeExistDBInstancePriceInput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NODE_TYPE_AP_WORK_NODE = 'APWorkNode';
     const NODE_TYPE_DB_ENGINE = 'DBEngine';
     

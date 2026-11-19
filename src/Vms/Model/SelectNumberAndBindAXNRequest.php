@@ -164,16 +164,6 @@ class SelectNumberAndBindAXNRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CITY_CODE_BY_PHONE_NO_A = 'A';
     const CITY_CODE_BY_PHONE_NO_B = 'B';
     

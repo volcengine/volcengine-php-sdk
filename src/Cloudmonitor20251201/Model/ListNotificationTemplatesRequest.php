@@ -159,16 +159,6 @@ class ListNotificationTemplatesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ORDER_BY_UPDATE_TIME = 'UpdateTime';
     const ORDER_BY_UPDATED_AT = 'UpdatedAt';
     const ORDER_BY_CREATE_TIME = 'CreateTime';

@@ -169,16 +169,6 @@ class ListSilencePoliciesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ENABLE_STATE_ENABLE = 'enable';
     const ENABLE_STATE_DISABLE = 'disable';
     const ORDER_BY_UPDATE_TIME = 'UpdateTime';

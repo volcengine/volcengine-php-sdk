@@ -124,16 +124,6 @@ class LazyloadRuleForDescribeDataFlowPoliciesOutput implements ModelInterface, A
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DATA_LAZYLOAD_MODE_CACHE = 'Cache';
     
 

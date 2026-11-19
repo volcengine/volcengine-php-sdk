@@ -164,16 +164,6 @@ class BackupPolicyForDescribeBackupPoliciesOutput implements ModelInterface, Arr
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BACKUP_TYPE_FULL = 'FULL';
     const BACKUP_TYPE_INCREMENTAL = 'INCREMENTAL';
     

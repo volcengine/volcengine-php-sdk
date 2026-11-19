@@ -124,16 +124,6 @@ class ModifyDBInstanceDeletionProtectionPolicyRequest implements ModelInterface,
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DELETION_PROTECTION_DISABLED = 'disabled';
     const DELETION_PROTECTION_ENABLED = 'enabled';
     

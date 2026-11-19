@@ -154,16 +154,6 @@ class EndpointListForMSDescribeInstanceOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_MILVUS_PRIVATE = 'MILVUS_PRIVATE';
     const TYPE_MILVUS_PUBLIC = 'MILVUS_PUBLIC';
     const TYPE_MILVUS_INNER = 'MILVUS_INNER';

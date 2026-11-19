@@ -154,16 +154,6 @@ class DeliveryChannelForListDeliveryChannelsOutput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DELIVERY_CHANNEL_TYPE_SNS = 'SNS';
     const DELIVERY_CHANNEL_TYPE_TOS = 'TOS';
     const DELIVERY_CHANNEL_TYPE_TLS = 'TLS';

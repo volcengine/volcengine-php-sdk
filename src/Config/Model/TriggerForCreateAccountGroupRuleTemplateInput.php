@@ -119,16 +119,6 @@ class TriggerForCreateAccountGroupRuleTemplateInput implements ModelInterface, A
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TRIGGER_TYPE_CONFIGURATION_ITEM_CHANGE = 'ConfigurationItemChange';
     const TRIGGER_TYPE_PERIODIC = 'Periodic';
     

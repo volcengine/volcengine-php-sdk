@@ -144,16 +144,6 @@ class CreateDBAccountRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ACCOUNT_TYPE_NORMAL = 'Normal';
     const ACCOUNT_TYPE_SUPER = 'Super';
     

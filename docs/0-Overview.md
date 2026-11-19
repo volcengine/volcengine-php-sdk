@@ -11,6 +11,11 @@ When calling APIs, it is recommended to integrate the SDK in your project. Using
 1. PHP version **>= 5.5**.
 2. It is recommended to use **Composer** for dependency management.
 
+## Change Notes
+
+- **Remove `getModelName()`**: The generated metadata method is removed. Use `get_class($model)` to get the PHP class name. Getters for actual `model_name` business fields remain available.
+- **Fix `object` response deserialization**: Scalars and arrays retain their types; objects are still converted to associative arrays. Replace `getDefault()[0]` with `getDefault()` when unwrapping scalars. Keep `[0]` for actual list items.
+
 ## Table of Contents
 
 1. [Credentials](1-Credentials.md) — AK/SK, STS, AssumeRole, OIDC, SAML, ECS Role, Default Chain

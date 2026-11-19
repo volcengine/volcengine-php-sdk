@@ -144,16 +144,6 @@ class UpdateSolutionRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_SYNC_STREAMING_MULTI_SNAP_ONCE_INCR = 'SYNC_STREAMING_MULTI_SNAP_ONCE_INCR';
     const TYPE_SYNC_STREAMING_SHARDING_SNAP_ONCE_INCR = 'SYNC_STREAMING_SHARDING_SNAP_ONCE_INCR';
     const TYPE_SYNC_BATCH_MULTI_SNAP_ONCE = 'SYNC_BATCH_MULTI_SNAP_ONCE';

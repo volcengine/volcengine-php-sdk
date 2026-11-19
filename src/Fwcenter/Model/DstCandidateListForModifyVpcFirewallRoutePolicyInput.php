@@ -134,16 +134,6 @@ class DstCandidateListForModifyVpcFirewallRoutePolicyInput implements ModelInter
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CANDIDATE_TYPE_VPC = 'VPC';
     const CANDIDATE_TYPE_VPN = 'VPN';
     const CANDIDATE_TYPE_DIRECT_CONNECT_GATEWAY = 'DirectConnectGateway';

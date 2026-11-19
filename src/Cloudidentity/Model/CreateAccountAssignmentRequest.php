@@ -134,16 +134,6 @@ class CreateAccountAssignmentRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PRINCIPAL_TYPE_GROUP = 'Group';
     const PRINCIPAL_TYPE_USER = 'User';
     
