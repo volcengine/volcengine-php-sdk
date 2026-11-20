@@ -298,9 +298,6 @@ class CreateTrailRequest implements ModelInterface, ArrayAccess
             );
         }
 
-        if ($this->container['include_all_event_sources'] === null) {
-            $invalidProperties[] = "'include_all_event_sources' can't be null";
-        }
         $allowedValues = $this->getTosSseAlgorithmAllowableValues();
         if (!is_null($this->container['tos_sse_algorithm']) && !in_array($this->container['tos_sse_algorithm'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
