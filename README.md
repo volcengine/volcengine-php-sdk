@@ -2,9 +2,8 @@
 
 # Volcengine SDK for PHP
 
-> 火山引擎统一 PHP SDK（`volcengine/volcengine-php-sdk`），基于 OpenAPI 生成、覆盖 103 个云服务。**PHP 新项目请优先使用本包**；旧体系 `volcengine/volc-sdk-php` 与产品专属包（`ve-tos-php-sdk`、`ve-rocketmq-php-sdk`）继续维护，分别供存量集成与对应产品使用。
+> 火山引擎统一 PHP SDK（`volcengine/volcengine-php-sdk`），基于 OpenAPI 生成。**PHP 新项目请优先使用本包**；旧体系 `volcengine/volc-sdk-php` 与产品专属包（`ve-tos-php-sdk`、`ve-rocketmq-php-sdk`）继续维护，分别供存量集成与对应产品使用。
 >
-> - 当前版本：v1.0.140（见 [GitHub Releases](https://github.com/volcengine/volcengine-php-sdk/releases)）
 > - 安装：`composer require volcengine/volcengine-php-sdk`，详见下文
 > - 官方文档：[SDK 接入文档（中文）](./docs/0-Overview-zh.md) | [English](./docs/0-Overview.md)
 
