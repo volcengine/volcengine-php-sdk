@@ -28,9 +28,14 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'connection_count' => 'int',
+        'creation_time' => 'string',
         'current_role' => 'string',
+        'key_count' => 'int',
+        'max_memory' => 'int',
         'node_id' => 'string',
         'status' => 'string',
+        'used_memory' => 'int',
         'zone_id' => 'string'
     ];
 
@@ -40,9 +45,14 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'connection_count' => 'int64',
+        'creation_time' => null,
         'current_role' => null,
+        'key_count' => 'int64',
+        'max_memory' => 'int64',
         'node_id' => null,
         'status' => null,
+        'used_memory' => 'int64',
         'zone_id' => null
     ];
 
@@ -73,9 +83,14 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
      * @var string[]
      */
     protected static $attributeMap = [
+        'connection_count' => 'ConnectionCount',
+        'creation_time' => 'CreationTime',
         'current_role' => 'CurrentRole',
+        'key_count' => 'KeyCount',
+        'max_memory' => 'MaxMemory',
         'node_id' => 'NodeId',
         'status' => 'Status',
+        'used_memory' => 'UsedMemory',
         'zone_id' => 'ZoneId'
     ];
 
@@ -85,9 +100,14 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
      * @var string[]
      */
     protected static $setters = [
+        'connection_count' => 'setConnectionCount',
+        'creation_time' => 'setCreationTime',
         'current_role' => 'setCurrentRole',
+        'key_count' => 'setKeyCount',
+        'max_memory' => 'setMaxMemory',
         'node_id' => 'setNodeId',
         'status' => 'setStatus',
+        'used_memory' => 'setUsedMemory',
         'zone_id' => 'setZoneId'
     ];
 
@@ -97,9 +117,14 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
      * @var string[]
      */
     protected static $getters = [
+        'connection_count' => 'getConnectionCount',
+        'creation_time' => 'getCreationTime',
         'current_role' => 'getCurrentRole',
+        'key_count' => 'getKeyCount',
+        'max_memory' => 'getMaxMemory',
         'node_id' => 'getNodeId',
         'status' => 'getStatus',
+        'used_memory' => 'getUsedMemory',
         'zone_id' => 'getZoneId'
     ];
 
@@ -134,16 +159,6 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     
 
     
@@ -163,9 +178,14 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
      */
     public function __construct($data = null)
     {
+        $this->container['connection_count'] = isset($data['connection_count']) ? $data['connection_count'] : null;
+        $this->container['creation_time'] = isset($data['creation_time']) ? $data['creation_time'] : null;
         $this->container['current_role'] = isset($data['current_role']) ? $data['current_role'] : null;
+        $this->container['key_count'] = isset($data['key_count']) ? $data['key_count'] : null;
+        $this->container['max_memory'] = isset($data['max_memory']) ? $data['max_memory'] : null;
         $this->container['node_id'] = isset($data['node_id']) ? $data['node_id'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
+        $this->container['used_memory'] = isset($data['used_memory']) ? $data['used_memory'] : null;
         $this->container['zone_id'] = isset($data['zone_id']) ? $data['zone_id'] : null;
     }
 
@@ -194,6 +214,54 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
 
 
     /**
+     * Gets connection_count
+     *
+     * @return int
+     */
+    public function getConnectionCount()
+    {
+        return $this->container['connection_count'];
+    }
+
+    /**
+     * Sets connection_count
+     *
+     * @param int $connection_count connection_count
+     *
+     * @return $this
+     */
+    public function setConnectionCount($connection_count)
+    {
+        $this->container['connection_count'] = $connection_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets creation_time
+     *
+     * @return string
+     */
+    public function getCreationTime()
+    {
+        return $this->container['creation_time'];
+    }
+
+    /**
+     * Sets creation_time
+     *
+     * @param string $creation_time creation_time
+     *
+     * @return $this
+     */
+    public function setCreationTime($creation_time)
+    {
+        $this->container['creation_time'] = $creation_time;
+
+        return $this;
+    }
+
+    /**
      * Gets current_role
      *
      * @return string
@@ -213,6 +281,54 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
     public function setCurrentRole($current_role)
     {
         $this->container['current_role'] = $current_role;
+
+        return $this;
+    }
+
+    /**
+     * Gets key_count
+     *
+     * @return int
+     */
+    public function getKeyCount()
+    {
+        return $this->container['key_count'];
+    }
+
+    /**
+     * Sets key_count
+     *
+     * @param int $key_count key_count
+     *
+     * @return $this
+     */
+    public function setKeyCount($key_count)
+    {
+        $this->container['key_count'] = $key_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_memory
+     *
+     * @return int
+     */
+    public function getMaxMemory()
+    {
+        return $this->container['max_memory'];
+    }
+
+    /**
+     * Sets max_memory
+     *
+     * @param int $max_memory max_memory
+     *
+     * @return $this
+     */
+    public function setMaxMemory($max_memory)
+    {
+        $this->container['max_memory'] = $max_memory;
 
         return $this;
     }
@@ -261,6 +377,30 @@ class ServerNodeForDescribeDBInstanceShardsOutput implements ModelInterface, Arr
     public function setStatus($status)
     {
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets used_memory
+     *
+     * @return int
+     */
+    public function getUsedMemory()
+    {
+        return $this->container['used_memory'];
+    }
+
+    /**
+     * Sets used_memory
+     *
+     * @param int $used_memory used_memory
+     *
+     * @return $this
+     */
+    public function setUsedMemory($used_memory)
+    {
+        $this->container['used_memory'] = $used_memory;
 
         return $this;
     }

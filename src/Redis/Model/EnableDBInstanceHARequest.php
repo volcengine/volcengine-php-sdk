@@ -34,6 +34,7 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
         'instance_id' => 'string',
         'multi_az' => 'string',
         'node_number' => 'int',
+        'retention_days' => 'int',
         'shard_capacity' => 'int',
         'shard_number' => 'int',
         'sharded_cluster' => 'int'
@@ -51,6 +52,7 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
         'instance_id' => null,
         'multi_az' => null,
         'node_number' => 'int32',
+        'retention_days' => 'int32',
         'shard_capacity' => 'int32',
         'shard_number' => 'int32',
         'sharded_cluster' => 'int32'
@@ -89,6 +91,7 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
         'instance_id' => 'InstanceId',
         'multi_az' => 'MultiAZ',
         'node_number' => 'NodeNumber',
+        'retention_days' => 'RetentionDays',
         'shard_capacity' => 'ShardCapacity',
         'shard_number' => 'ShardNumber',
         'sharded_cluster' => 'ShardedCluster'
@@ -106,6 +109,7 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
         'instance_id' => 'setInstanceId',
         'multi_az' => 'setMultiAz',
         'node_number' => 'setNodeNumber',
+        'retention_days' => 'setRetentionDays',
         'shard_capacity' => 'setShardCapacity',
         'shard_number' => 'setShardNumber',
         'sharded_cluster' => 'setShardedCluster'
@@ -123,6 +127,7 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
         'instance_id' => 'getInstanceId',
         'multi_az' => 'getMultiAz',
         'node_number' => 'getNodeNumber',
+        'retention_days' => 'getRetentionDays',
         'shard_capacity' => 'getShardCapacity',
         'shard_number' => 'getShardNumber',
         'sharded_cluster' => 'getShardedCluster'
@@ -159,16 +164,6 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     
 
     
@@ -194,6 +189,7 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
         $this->container['multi_az'] = isset($data['multi_az']) ? $data['multi_az'] : null;
         $this->container['node_number'] = isset($data['node_number']) ? $data['node_number'] : null;
+        $this->container['retention_days'] = isset($data['retention_days']) ? $data['retention_days'] : null;
         $this->container['shard_capacity'] = isset($data['shard_capacity']) ? $data['shard_capacity'] : null;
         $this->container['shard_number'] = isset($data['shard_number']) ? $data['shard_number'] : null;
         $this->container['sharded_cluster'] = isset($data['sharded_cluster']) ? $data['sharded_cluster'] : null;
@@ -375,6 +371,30 @@ class EnableDBInstanceHARequest implements ModelInterface, ArrayAccess
     public function setNodeNumber($node_number)
     {
         $this->container['node_number'] = $node_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets retention_days
+     *
+     * @return int
+     */
+    public function getRetentionDays()
+    {
+        return $this->container['retention_days'];
+    }
+
+    /**
+     * Sets retention_days
+     *
+     * @param int $retention_days retention_days
+     *
+     * @return $this
+     */
+    public function setRetentionDays($retention_days)
+    {
+        $this->container['retention_days'] = $retention_days;
 
         return $this;
     }

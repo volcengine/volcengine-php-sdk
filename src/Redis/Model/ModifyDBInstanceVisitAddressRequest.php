@@ -144,16 +144,6 @@ class ModifyDBInstanceVisitAddressRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ADDR_TYPE__PRIVATE = 'Private';
     const ADDR_TYPE__PUBLIC = 'Public';
     const ADDR_TYPE_PUBLIC_ZONE = 'PublicZone';

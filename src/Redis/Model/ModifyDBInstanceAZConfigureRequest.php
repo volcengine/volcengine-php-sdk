@@ -34,7 +34,8 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
         'configure_nodes' => '\Volcengine\Redis\Model\ConfigureNodeForModifyDBInstanceAZConfigureInput[]',
         'create_backup' => 'bool',
         'instance_id' => 'string',
-        'multi_az' => 'string'
+        'multi_az' => 'string',
+        'retention_days' => 'int'
     ];
 
     /**
@@ -49,7 +50,8 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
         'configure_nodes' => null,
         'create_backup' => null,
         'instance_id' => null,
-        'multi_az' => null
+        'multi_az' => null,
+        'retention_days' => 'int32'
     ];
 
     /**
@@ -85,7 +87,8 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
         'configure_nodes' => 'ConfigureNodes',
         'create_backup' => 'CreateBackup',
         'instance_id' => 'InstanceId',
-        'multi_az' => 'MultiAZ'
+        'multi_az' => 'MultiAZ',
+        'retention_days' => 'RetentionDays'
     ];
 
     /**
@@ -100,7 +103,8 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
         'configure_nodes' => 'setConfigureNodes',
         'create_backup' => 'setCreateBackup',
         'instance_id' => 'setInstanceId',
-        'multi_az' => 'setMultiAz'
+        'multi_az' => 'setMultiAz',
+        'retention_days' => 'setRetentionDays'
     ];
 
     /**
@@ -115,7 +119,8 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
         'configure_nodes' => 'getConfigureNodes',
         'create_backup' => 'getCreateBackup',
         'instance_id' => 'getInstanceId',
-        'multi_az' => 'getMultiAz'
+        'multi_az' => 'getMultiAz',
+        'retention_days' => 'getRetentionDays'
     ];
 
     /**
@@ -149,16 +154,6 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     
 
     
@@ -185,6 +180,7 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
         $this->container['create_backup'] = isset($data['create_backup']) ? $data['create_backup'] : null;
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
         $this->container['multi_az'] = isset($data['multi_az']) ? $data['multi_az'] : null;
+        $this->container['retention_days'] = isset($data['retention_days']) ? $data['retention_days'] : null;
     }
 
     /**
@@ -384,6 +380,30 @@ class ModifyDBInstanceAZConfigureRequest implements ModelInterface, ArrayAccess
     public function setMultiAz($multi_az)
     {
         $this->container['multi_az'] = $multi_az;
+
+        return $this;
+    }
+
+    /**
+     * Gets retention_days
+     *
+     * @return int
+     */
+    public function getRetentionDays()
+    {
+        return $this->container['retention_days'];
+    }
+
+    /**
+     * Sets retention_days
+     *
+     * @param int $retention_days retention_days
+     *
+     * @return $this
+     */
+    public function setRetentionDays($retention_days)
+    {
+        $this->container['retention_days'] = $retention_days;
 
         return $this;
     }

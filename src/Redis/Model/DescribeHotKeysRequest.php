@@ -30,6 +30,7 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'instance_id' => 'string',
         'key_type' => 'string',
+        'min_query_count' => 'int',
         'page_size' => 'int',
         'query_end_time' => 'string',
         'query_start_time' => 'string',
@@ -44,6 +45,7 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'instance_id' => null,
         'key_type' => null,
+        'min_query_count' => 'int64',
         'page_size' => 'int32',
         'query_end_time' => null,
         'query_start_time' => null,
@@ -79,6 +81,7 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'instance_id' => 'InstanceId',
         'key_type' => 'KeyType',
+        'min_query_count' => 'MinQueryCount',
         'page_size' => 'PageSize',
         'query_end_time' => 'QueryEndTime',
         'query_start_time' => 'QueryStartTime',
@@ -93,6 +96,7 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
     protected static $setters = [
         'instance_id' => 'setInstanceId',
         'key_type' => 'setKeyType',
+        'min_query_count' => 'setMinQueryCount',
         'page_size' => 'setPageSize',
         'query_end_time' => 'setQueryEndTime',
         'query_start_time' => 'setQueryStartTime',
@@ -107,6 +111,7 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
     protected static $getters = [
         'instance_id' => 'getInstanceId',
         'key_type' => 'getKeyType',
+        'min_query_count' => 'getMinQueryCount',
         'page_size' => 'getPageSize',
         'query_end_time' => 'getQueryEndTime',
         'query_start_time' => 'getQueryStartTime',
@@ -144,16 +149,6 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     
 
     
@@ -175,6 +170,7 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
     {
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
         $this->container['key_type'] = isset($data['key_type']) ? $data['key_type'] : null;
+        $this->container['min_query_count'] = isset($data['min_query_count']) ? $data['min_query_count'] : null;
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
         $this->container['query_end_time'] = isset($data['query_end_time']) ? $data['query_end_time'] : null;
         $this->container['query_start_time'] = isset($data['query_start_time']) ? $data['query_start_time'] : null;
@@ -255,6 +251,30 @@ class DescribeHotKeysRequest implements ModelInterface, ArrayAccess
     public function setKeyType($key_type)
     {
         $this->container['key_type'] = $key_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_query_count
+     *
+     * @return int
+     */
+    public function getMinQueryCount()
+    {
+        return $this->container['min_query_count'];
+    }
+
+    /**
+     * Sets min_query_count
+     *
+     * @param int $min_query_count min_query_count
+     *
+     * @return $this
+     */
+    public function setMinQueryCount($min_query_count)
+    {
+        $this->container['min_query_count'] = $min_query_count;
 
         return $this;
     }
