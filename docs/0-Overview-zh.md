@@ -11,11 +11,6 @@
 1. PHP环境版本>=5.5
 2. 建议使用composer的方式进行包管理
 
-## 变更说明
-
-- **移除 `getModelName()`**：移除模型元数据方法，获取 PHP 类名可用 `get_class($model)`。业务字段 `model_name` 的同名 getter 保留。
-- **修复 `object` 响应反序列化**：字符串等标量和数组保留原类型，对象仍转为关联数组。取标量时，将 `getDefault()[0]` 改为 `getDefault()`；真实列表仍可使用 `[0]`。
-
 ## 目录
 
 1. [访问凭据](1-Credentials-zh.md) — AK/SK、STS、AssumeRole、OIDC、SAML、ECS 角色、默认凭证链
