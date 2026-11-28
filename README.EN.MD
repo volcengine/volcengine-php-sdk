@@ -2,6 +2,11 @@ English | [中文](README.md)
 
 # Volcengine SDK for PHP
 
+> Volcengine unified PHP SDK (`volcengine/volcengine-php-sdk`), generated from OpenAPI. **New PHP projects should use this package.** The legacy `volcengine/volc-sdk-php` and product-specific packages (`ve-tos-php-sdk`, `ve-rocketmq-php-sdk`) remain supported for existing integrations and the corresponding products.
+>
+> - Install: `composer require volcengine/volcengine-php-sdk`, see below
+> - Official docs: [SDK Guide (English)](./docs/0-Overview.md) | [中文](./docs/0-Overview-zh.md)
+
 ## Requirements
 
 PHP 5.5 and later
@@ -15,7 +20,7 @@ To install the bindings via [Composer](http://getcomposer.org/), add the followi
 ```
 {
   "require": {
-    "volcengine/volcengine-php-sdk": "v1.0.94"
+    "volcengine/volcengine-php-sdk": "v1.0.142"
   }
 }
 ```
