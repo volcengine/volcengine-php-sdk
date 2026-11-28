@@ -186,8 +186,10 @@ class CLIConfigCredentialProvider extends Provider
                     'ProviderName' => self::PROVIDER_NAME,
                 ];
 
-            case 'ramrolearn':
+            // 'iamrole' is the canonical AssumeRole mode; 'ramrolearn' is the legacy name,
+            // still accepted for compatibility with identical behavior.
             case 'iamrole':
+            case 'ramrolearn':
                 $ak = isset($profileData['access-key']) ? trim($profileData['access-key']) : '';
                 $sk = isset($profileData['secret-key']) ? trim($profileData['secret-key']) : '';
                 $roleName = isset($profileData['role-name']) ? trim($profileData['role-name']) : '';
