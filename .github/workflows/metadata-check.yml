@@ -1,0 +1,30 @@
+name: Check Composer Metadata
+
+on:
+  pull_request:
+    paths:
+      - 'composer.json'
+      - 'scripts/check_composer_metadata.php'
+  push:
+    branches: [main, master]
+    paths:
+      - 'composer.json'
+      - 'scripts/check_composer_metadata.php'
+  workflow_dispatch:
+
+jobs:
+  metadata-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc
+        with:
+          php-version: '8.2'
+
+      - name: Check composer metadata
+        run: php scripts/check_composer_metadata.php

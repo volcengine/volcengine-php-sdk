@@ -1,36 +1,57 @@
 <?php
 /**
  * 发布前元数据卡点：composer.json 必须带 description/homepage/keywords/support，
- * 且 homepage/support 指向官方 GitHub 仓库。缺字段则退出码 1，发版流水线据此失败。
+ * 且 homepage/support 指向本官方 GitHub 仓库。缺字段或格式不合法则退出码 1。
  */
 
 $composerFile = dirname(__DIR__) . '/composer.json';
-$raw = file_get_contents($composerFile);
-$meta = json_decode($raw, true);
+$expectedRepo = 'https://github.com/volcengine/volcengine-php-sdk';
 
-$errors = [];
-if (json_last_error() !== JSON_ERROR_NONE) {
+$raw = @file_get_contents($composerFile);
+if ($raw === false) {
+    fwrite(STDERR, "[composer-metadata-check] failed to read composer.json" . PHP_EOL);
+    exit(1);
+}
+
+$meta = json_decode($raw, true);
+if (json_last_error() !== JSON_ERROR_NONE || !is_array($meta)) {
     fwrite(STDERR, "[composer-metadata-check] invalid JSON in composer.json: "
         . json_last_error_msg() . PHP_EOL);
     exit(1);
 }
 
-foreach (['description', 'homepage', 'keywords', 'support'] as $field) {
-    if (!isset($meta[$field]) || $meta[$field] === '' || $meta[$field] === []) {
-        $errors[] = "missing or empty {$field}";
+$errors = [];
+
+if (!isset($meta['description']) || !is_string($meta['description']) || trim($meta['description']) === '') {
+    $errors[] = 'description must be a non-empty string';
+}
+
+if (!isset($meta['keywords']) || !is_array($meta['keywords']) || count($meta['keywords']) === 0) {
+    $errors[] = 'keywords must be a non-empty array';
+} else {
+    foreach ($meta['keywords'] as $idx => $kw) {
+        if (!is_string($kw) || trim($kw) === '') {
+            $errors[] = "keywords[{$idx}] must be a non-empty string";
+        }
     }
 }
 
-if (isset($meta['keywords']) && !is_array($meta['keywords'])) {
-    $errors[] = 'keywords must be an array';
+if (!isset($meta['homepage']) || !is_string($meta['homepage'])
+    || ($meta['homepage'] !== $expectedRepo && strpos($meta['homepage'], $expectedRepo . '#') !== 0)) {
+    $errors[] = "homepage must point to {$expectedRepo}";
 }
-if (isset($meta['homepage']) && strpos($meta['homepage'], 'https://github.com/volcengine/') !== 0) {
-    $errors[] = 'homepage must point to the official github.com/volcengine repository';
-}
-if (isset($meta['support'])) {
-    foreach (['issues', 'source'] as $link) {
-        if (empty($meta['support'][$link]) || strpos($meta['support'][$link], 'https://github.com/volcengine/') !== 0) {
-            $errors[] = "support.{$link} must be an official github.com/volcengine URL";
+
+if (!isset($meta['support']) || !is_array($meta['support'])) {
+    $errors[] = 'support must be an object with issues and source URLs';
+} else {
+    $expectedSupport = [
+        'issues' => $expectedRepo . '/issues',
+        'source' => $expectedRepo,
+    ];
+    foreach ($expectedSupport as $link => $expectedUrl) {
+        if (!isset($meta['support'][$link]) || !is_string($meta['support'][$link])
+            || $meta['support'][$link] !== $expectedUrl) {
+            $errors[] = "support.{$link} must be {$expectedUrl}";
         }
     }
 }
