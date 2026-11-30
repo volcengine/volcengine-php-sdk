@@ -30,6 +30,7 @@ The Volcengine PHP SDK supports explicit credentials and `CredentialProvider`-ba
 | `EnvironmentVariableCredentialProvider` | Read from env vars | No | CI/CD and container env injection |
 | `CLIConfigCredentialProvider` | Read from `~/.volcengine/config.json` | Depends on mode | Reuse CLI login/profile |
 | `EcsRoleCredentialProvider` | Read from ECS IMDS | Yes | ECS instance role credentials |
+| `CLIOrDefaultCredentialProvider` | CLI profile selected like the `ve` CLI, else the default chain | Depends on delegated provider | Tools that follow the CLI profile selection |
 | `DefaultCredentialProvider` | Chain wrapper | Depends on delegated provider | No AK/SK in application code |
 
 ### AK/SK
@@ -377,11 +378,11 @@ $config = \Volcengine\Common\Configuration::getDefaultConfiguration()
 Supported profile modes:
 
 - `ak` or empty (also accepts `session-token` for static STS credentials)
-- `ramrolearn` (delegates to `StsProvider`; supports `access-key`, `secret-key`, `role-name`, `account-id`, and optional `region`)
+- `iamrole` (delegates to `StsProvider`; supports `access-key`, `secret-key`, `role-name`, `account-id`, and optional `region`)
 - `oidc` (delegates to `OidcCredentialProvider`)
 - `ecsrole` (delegates to `EcsRoleCredentialProvider`)
-- `sso` (reads STS credentials from the CLI sso cache; auto-refreshes the access token via OAuth when expired, delegates to `SsoCredentialProvider`)
-- `console-login` (reads STS credentials from the CLI console-login cache; auto-refreshes via OAuth `refresh_token` when expired, delegates to `ConsoleLoginCredentialProvider`)
+- `sso` (reads STS credentials from the CLI sso cache; refreshes the access token via OAuth in memory when expired, `refreshCliCredentials()` can refresh and write back the cache; delegates to `SsoCredentialProvider`)
+- `console-login` (reads STS credentials from the CLI console-login cache; refreshes via OAuth `refresh_token` in memory when expired, `refreshCliCredentials()` can refresh and write back the cache; delegates to `ConsoleLoginCredentialProvider`)
 
 ```php
 <?php
@@ -399,25 +400,114 @@ $config = \Volcengine\Common\Configuration::getDefaultConfiguration()
 
 #### Runtime Refresh Behavior (sso / console-login)
 
-For `sso` and `console-login` modes, the SDK refreshes access tokens when the
-provider's expiry condition is met.
+For `sso` and `console-login` modes the SDK offers two ways to refresh:
 
-- **Shared disk cache**: both the PHP SDK and `ve login` / `ve sso login` write
-  the cache. The SDK writes a temporary file, attempts to set permissions to
-  `0600`, then updates the cache using atomic `rename` on supported filesystems.
-  SSO reports encoding/write/rename failures as exceptions; console-login
-  persistence is best-effort and does not abort retrieval on these failures.
-  A failed write does not guarantee reuse by the next process.
-- **SSO rotation recovery**: on HTTP 400 `invalid_grant`, the provider reloads
-  the disk cache once. Recovery requires a nonempty disk refresh token that
-  differs from the token used by the failed call. It then reuses a nonempty,
-  unexpired disk access token or makes one further OAuth refresh request.
-  This recovery flow issues at most two OAuth refresh requests. An unchanged
-  or empty disk refresh token, or another `invalid_grant`, produces an error
-  asking the caller to run `ve sso login`.
-- **Console-login rotation recovery**: on HTTP 400 `invalid_grant`, the provider
-  also reloads the cache once and requires a different, nonempty refresh token.
-  It reuses valid cached credentials or attempts one further refresh.
+- **Default (`new CLIConfigCredentialProvider()` / default credential chain): refresh in memory only.**
+  Every renewal re-reads `~/.volcengine/login/cache/*.json` (console-login) or
+  `~/.volcengine/sso/cache/*.json` (SSO). A cached `access_token` outside the
+  60-second expiry window is used as is; otherwise the cached `refresh_token`
+  is sent to the OAuth `/token` endpoint and the result is kept in memory only.
+  No file is written and no lock file is created. SSO then calls Portal
+  `GetRoleCredentials` for the STS triple.
+- **Explicit refresh (`CLIConfigCredentialProvider::refreshCliCredentials()`): refresh and write back.**
+  Intended for command-line tools that reuse CLI credentials: call it at the
+  start of each command; an expired `access_token` is refreshed and written
+  back, so later processes (including the default mode) reuse it instead of
+  refreshing again. The returned `CliRefreshResult` exposes `getCredentials()`,
+  `isRefreshed()`, `isPersisted()` and `getPersistError()`. Other modes return
+  their credentials with `isRefreshed()` false.
+- **Persistent provider (`CLIConfigCredentialProvider::createPersistent()`)**:
+  for long-lived credential objects; the first retrieval and every later
+  renewal are written back. `getLastPersistError()` returns why the latest
+  write-back failed.
+
+Explicit refresh follows the shared cache protocol used by ve and the SDKs of
+every language (implementation:
+[`CliTokenCacheStore.php`](../src/Common/Auth/Providers/CliTokenCacheStore.php)):
+
+- The OAuth refresh is not locked. The write-back holds `<cache file>.lock`,
+  created atomically with `fopen` mode `x`. If the lock exists the write-back
+  is skipped without waiting or failing; a lock older than 10 seconds (by
+  mtime) is treated as stale, removed and tried once more. The cache is
+  re-read after acquiring the lock.
+- A removed cache (`ve logout` / `ve sso logout`) is never recreated, and a
+  cache already updated by another process is not overwritten. In both cases
+  `isPersisted()` is false and `getPersistError()` is null.
+- The write-back patches only the refreshed top-level fields of the latest
+  on-disk content (console-login: `access_token`, `issued_at`, `expires_in`,
+  plus `refresh_token`, `token_type`, `id_token`, `scope` when the server
+  returns non-empty values; SSO: `access_token`, `expires_at`, plus
+  `refresh_token` when non-empty). All other fields, including unknown fields
+  and big integers, keep their original JSON text.
+- The file is replaced atomically through a temporary file in the same
+  directory (permissions `0600`) and `rename`; the target is never deleted
+  first. On PHP 8.1+ the temporary file is `fsync`ed before the rename.
+- Right before the rename, the write-back re-checks that the lock is still
+  owned by this process and that the cache is byte-identical to the copy
+  re-read under the lock; otherwise it skips the write-back (credentials are
+  still returned). This narrows, but cannot fully close, the window against a
+  concurrent login / logout: in rare timing, a cache may reappear once after
+  logout, or one new login may be overwritten; simply run `ve logout` /
+  `ve login` again.
+- On write-back failures such as an unwritable directory or a full disk,
+  `getPersistError()` reports the reason; the returned credentials remain
+  usable, the cache is left unchanged and the next process refreshes again.
+  Write-back failures never throw.
+- SSO writes the OAuth token back before calling Portal `GetRoleCredentials`;
+  role STS credentials stay in memory and `config.json` is never written.
+- `CliTokenCacheStore::saveTokenCacheFile()` / `removeTokenCacheFile()` are
+  meant for login / logout: they remove the lock file first and then write or
+  delete the cache without waiting.
+
+Common to both ways:
+
+- **Logout**: once the cache is removed the SDK no longer renews with the
+  in-memory `refresh_token`; STS credentials already obtained remain usable
+  until they expire.
+- **Rejected refresh_token**: when the server rejects the `refresh_token`
+  (HTTP 400 `invalid_grant`), the SDK raises an error asking to run `ve login`
+  (console-login) or `ve sso login` (SSO). Because every renewal reads the
+  latest cache from disk, there is no extra disk-reload retry.
+
+```php
+<?php
+use Volcengine\Common\Auth\Providers\CLIConfigCredentialProvider;
+
+// default config file; profile: VOLCENGINE_PROFILE > VOLCSTACK_PROFILE > `current` in config > `default`
+$result = CLIConfigCredentialProvider::refreshCliCredentials();
+if ($result->getPersistError() !== null) {
+    // credentials are usable; only the write-back failed
+}
+$credentials = $result->getCredentials();
+echo $credentials['AccessKeyId'];
+```
+
+### CLI or Default Credential Provider
+
+`CLIOrDefaultCredentialProvider` selects credentials the same way the `ve` CLI does for a command: a CLI profile when one is selected, otherwise the SDK default credential chain. The selection is made once, in the constructor.
+
+1. The CLI config is read from the constructor `configPath`, else `VOLCENGINE_CLI_CONFIG_FILE`, else `~/.volcengine/config.json` (same as `CLIConfigCredentialProvider`). A missing, unreadable or malformed file (invalid JSON, or a top-level value, `current`, `profiles` or profile entry of the wrong JSON type) is treated as no config, like the CLI.
+2. An explicit `profileName` (trimmed, non-empty) must exist in the config; otherwise an `ApiException` with `profile '<name>' not found in config file.` is thrown. Source: `explicit`.
+3. Otherwise the profile name is `current` in the config, else `VOLCENGINE_PROFILE`, else `VOLCSTACK_PROFILE` (`current` is checked before the environment variables). If that profile exists it is used (source `current`, `env:VOLCENGINE_PROFILE` or `env:VOLCSTACK_PROFILE`); if it does not, the default credential chain is used.
+4. A selected profile is resolved by `CLIConfigCredentialProvider` with the profile name passed explicitly, so credential environment variables such as `VOLCENGINE_ACCESS_KEY` / `VOLCENGINE_SECRET_KEY` do not override it.
+5. When no profile is selected, `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS=true` (exact value) throws an `ApiException`; otherwise `DefaultCredentialProvider` is used (source `default-chain`).
+
+`getProfileName()` returns the selected profile (`null` for the default chain), `getSource()` returns the selection source and `usesDefaultChain()` reports whether the default chain is used. `sso` / `console-login` tokens are refreshed in memory only and no file is written; use `CLIConfigCredentialProvider::refreshCliCredentials()` to refresh and write back the token cache.
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+use Volcengine\Common\Auth\Providers\CLIOrDefaultCredentialProvider;
+
+$provider = new CLIOrDefaultCredentialProvider(); // or new CLIOrDefaultCredentialProvider("prod")
+// e.g. "current 'dev'" or "default-chain NULL"
+echo $provider->getSource(), ' ', var_export($provider->getProfileName(), true), PHP_EOL;
+
+$config = \Volcengine\Common\Configuration::getDefaultConfiguration()
+    ->setRegion("cn-beijing")
+    ->setCredentialProvider($provider);
+```
 
 ### ECS Role Credential Provider
 
