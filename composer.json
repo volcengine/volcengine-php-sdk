@@ -1,5 +1,18 @@
 {
   "name": "volcengine/volcengine-php-sdk",
+  "description": "Volcengine unified PHP SDK covering all current cloud services. New projects should use this package; legacy volcengine/volc-sdk-php and product-specific SDKs (ve-tos-php-sdk, ve-rocketmq-php-sdk) remain supported.",
+  "keywords": [
+    "volcengine",
+    "cloud",
+    "sdk",
+    "php",
+    "openapi"
+  ],
+  "homepage": "https://github.com/volcengine/volcengine-php-sdk",
+  "support": {
+    "issues": "https://github.com/volcengine/volcengine-php-sdk/issues",
+    "source": "https://github.com/volcengine/volcengine-php-sdk"
+  },
   "require": {
     "php": ">=5.5",
     "ext-curl": "*",

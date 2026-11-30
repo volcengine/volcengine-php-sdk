@@ -89,7 +89,7 @@ class DefaultEndpointProvider extends EndpointProvider
                 ),
                 'tis' => new ServiceEndpointInfo(
                     'tis',
-                    true,
+                    false,
                     '',
                     []
                 ),
@@ -616,6 +616,13 @@ class DefaultEndpointProvider extends EndpointProvider
             
                 'mse' => new ServiceEndpointInfo(
                     'mse',
+                    false,
+                    '',
+                    []
+                ),
+            
+                'bytehouse' => new ServiceEndpointInfo(
+                    'bytehouse',
                     false,
                     '',
                     []

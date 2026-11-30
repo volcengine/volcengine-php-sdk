@@ -30,7 +30,7 @@ class ImportRuleForDescribeDataFlowTasksOutput implements ModelInterface, ArrayA
     protected static $swaggerTypes = [
         'conflict_policy' => 'string',
         'data_type' => 'string',
-        'entry_list_file' => '\Volcengine\Efs\Model\EntryListFileForDescribeDataFlowTasksOutput',
+        'entry_list_file' => '\Volcengine\Efs\Model\ConvertEntryListFileForDescribeDataFlowTasksOutput',
         'include_paths' => 'string[]',
         'logic_operator' => 'string'
     ];
@@ -329,7 +329,7 @@ class ImportRuleForDescribeDataFlowTasksOutput implements ModelInterface, ArrayA
     /**
      * Gets entry_list_file
      *
-     * @return \Volcengine\Efs\Model\EntryListFileForDescribeDataFlowTasksOutput
+     * @return \Volcengine\Efs\Model\ConvertEntryListFileForDescribeDataFlowTasksOutput
      */
     public function getEntryListFile()
     {
@@ -339,7 +339,7 @@ class ImportRuleForDescribeDataFlowTasksOutput implements ModelInterface, ArrayA
     /**
      * Sets entry_list_file
      *
-     * @param \Volcengine\Efs\Model\EntryListFileForDescribeDataFlowTasksOutput $entry_list_file entry_list_file
+     * @param \Volcengine\Efs\Model\ConvertEntryListFileForDescribeDataFlowTasksOutput $entry_list_file entry_list_file
      *
      * @return $this
      */
