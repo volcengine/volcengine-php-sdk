@@ -72,6 +72,7 @@ Verify: open a new command prompt and run `echo %VOLCENGINE_ACCESS_KEY%`.
 | `VOLCENGINE_CLI_CONFIG_FILE` | Config file path; defaults to `~/.volcengine/config.json` |
 | `VOLCENGINE_PROFILE` | Profile name to use |
 | `VOLCENGINE_LOGIN_CACHE_DIRECTORY` | Optional console-login cache directory; defaults to `<config dir>/login/cache` |
+| `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` | Read by `CLIOrDefaultCredentialProvider` only: when set to exactly `true` and no CLI profile is selected, it throws instead of falling back to the default credential chain |
 
 #### Legacy Compatibility Variables (`VOLCSTACK_*`)
 
@@ -101,6 +102,7 @@ When no credentials are explicitly configured, all four SDKs try the following p
 |---|---|
 | CLI config file path | constructor arg > `VOLCENGINE_CLI_CONFIG_FILE` > `~/.volcengine/config.json` |
 | Profile | constructor arg > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE` (Go/PHP only) > `current` field in config > `default` |
+| Profile (`CLIOrDefaultCredentialProvider`, same as the ve CLI) | constructor arg > `current` field in config > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE` > default credential chain |
 | ECS role name | constructor arg > `VOLCENGINE_ECS_METADATA` > IMDS auto-discovery |
 
 ### See Also
