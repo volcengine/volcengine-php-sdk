@@ -134,16 +134,6 @@ class ListUserProvisioningEventsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const EVENT_STATUS_PROVISION_FAILED = 'ProvisionFailed';
     const EVENT_STATUS_DELETE_PROVISION_FAILED = 'DeleteProvisionFailed';
     

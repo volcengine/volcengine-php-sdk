@@ -184,16 +184,6 @@ class SnapshotForDescribeSnapshotsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SNAPSHOT_TYPE_MANUAL = 'Manual';
     const SNAPSHOT_TYPE_AUTO = 'Auto';
     const STATUS_PROGRESSING = 'Progressing';

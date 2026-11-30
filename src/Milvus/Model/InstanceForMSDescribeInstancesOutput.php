@@ -164,16 +164,6 @@ class InstanceForMSDescribeInstancesOutput implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MILVUS_VERSION_V2_5 = 'V2_5';
     const MILVUS_VERSION_V2_6 = 'V2_6';
     const STATUS_CREATING_PROVISIONED = 'CREATING_PROVISIONED';

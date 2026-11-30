@@ -149,16 +149,6 @@ class LensPolicySnapshotForDescribeLensTasksOutput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LOGIC_OPERATOR__OR = 'Or';
     const LOGIC_OPERATOR__AND = 'And';
     const LOGIC_OPERATOR_AND_NOT = 'AndNot';

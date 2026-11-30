@@ -154,16 +154,6 @@ class HistoryVersionForGetServiceOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHANGE_TYPE_CREATE_SERVICE = 'CreateService';
     const CHANGE_TYPE_UPDATE_SERVICE = 'UpdateService';
     const CHANGE_TYPE_MIGRATE_SERVICE = 'MigrateService';

@@ -139,16 +139,6 @@ class ListPermissionSetProvisioningsRequest implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PROVISIONING_STATUS_PROVISIONED = 'Provisioned';
     const PROVISIONING_STATUS_REPROVISION_REQUIRED = 'ReprovisionRequired';
     const PROVISIONING_STATUS_PROVISION_FAILED = 'ProvisionFailed';

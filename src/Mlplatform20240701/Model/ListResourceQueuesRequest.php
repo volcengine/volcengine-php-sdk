@@ -179,16 +179,6 @@ class ListResourceQueuesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_TYPE_PRE_PAID = 'PrePaid';
     const CHARGE_TYPE_POST_PAID = 'PostPaid';
     const CHARGE_TYPE_ON_DEMAND = 'OnDemand';

@@ -214,16 +214,6 @@ class FlowLogForDescribeFlowLogsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TRAFFIC_PATH_ALL = 'All';
     const TRAFFIC_PATH_NAT_GW = 'NatGW';
     const TRAFFIC_PATH_IPV4_GW = 'Ipv4GW';

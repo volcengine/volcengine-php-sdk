@@ -139,16 +139,6 @@ class DataForListModelCustomizationJobsOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ENCRYPTION_KEYRING_TYPE_MANAGED_KEYRING = 'ManagedKeyring';
     const ENCRYPTION_KEYRING_TYPE_CUSTOM_KEYRING = 'CustomKeyring';
     

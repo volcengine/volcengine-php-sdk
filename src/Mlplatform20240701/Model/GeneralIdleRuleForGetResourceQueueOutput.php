@@ -169,16 +169,6 @@ class GeneralIdleRuleForGetResourceQueueOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const IDLE_SHUTDOWN_RULE_TYPES_CPU = 'Cpu';
     const IDLE_SHUTDOWN_RULE_TYPES_GPU = 'Gpu';
     

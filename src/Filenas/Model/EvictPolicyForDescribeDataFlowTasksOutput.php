@@ -129,16 +129,6 @@ class EvictPolicyForDescribeDataFlowTasksOutput implements ModelInterface, Array
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_STARTING = 'Starting';
     const STATUS_RUNNING = 'Running';
     const STATUS_STOPPING = 'Stopping';

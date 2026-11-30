@@ -169,16 +169,6 @@ class ResourceForDescribeBackupResourcesOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RESOURCE_TYPE_ECS = 'ECS';
     const RESOURCE_TYPE_VE_PFS = 'vePFS';
     

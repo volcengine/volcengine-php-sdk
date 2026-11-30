@@ -189,16 +189,6 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ASSOCIATE_TYPE_SUBNET = 'Subnet';
     const ASSOCIATE_TYPE_GATEWAY = 'Gateway';
     

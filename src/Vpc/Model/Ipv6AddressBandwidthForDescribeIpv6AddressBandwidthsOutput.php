@@ -214,16 +214,6 @@ class Ipv6AddressBandwidthForDescribeIpv6AddressBandwidthsOutput implements Mode
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     
 
     

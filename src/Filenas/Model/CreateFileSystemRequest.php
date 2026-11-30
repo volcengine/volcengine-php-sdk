@@ -179,16 +179,6 @@ class CreateFileSystemRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_TYPE_PAY_AS_YOU_GO = 'PayAsYouGo';
     const FILE_SYSTEM_TYPE_EXTREME = 'Extreme';
     const FILE_SYSTEM_TYPE_CAPACITY = 'Capacity';

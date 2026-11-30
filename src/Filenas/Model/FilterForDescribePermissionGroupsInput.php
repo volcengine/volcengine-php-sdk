@@ -124,16 +124,6 @@ class FilterForDescribePermissionGroupsInput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const KEY_PERMISSION_GROUP_NAME = 'PermissionGroupName';
     const KEY_PERMISSION_GROUP_ID = 'PermissionGroupId';
     

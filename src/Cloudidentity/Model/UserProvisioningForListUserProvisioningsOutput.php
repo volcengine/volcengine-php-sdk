@@ -179,16 +179,6 @@ class UserProvisioningForListUserProvisioningsOutput implements ModelInterface, 
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DELETION_STRATEGY_KEEP = 'Keep';
     const DELETION_STRATEGY_DELETE = 'Delete';
     const DUPLICATION_STRATEGY_KEEP_BOTH = 'KeepBoth';

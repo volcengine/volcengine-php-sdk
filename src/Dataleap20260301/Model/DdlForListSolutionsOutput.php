@@ -154,16 +154,6 @@ class DdlForListSolutionsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ADD_TABLE_COLUMN_EXECUTE = 'EXECUTE';
     const ADD_TABLE_COLUMN_IGNORE = 'IGNORE';
     const ADD_TABLE_COLUMN_FAIL = 'FAIL';

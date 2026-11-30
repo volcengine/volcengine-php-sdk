@@ -144,16 +144,6 @@ class AggregationForListAggregationPoliciesOutput implements ModelInterface, Arr
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LEVEL_UNKNOWN = 'unknown';
     const LEVEL_ALL = 'all';
     const LEVEL_INFO = 'info';

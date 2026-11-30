@@ -154,16 +154,6 @@ class CreateGroupRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MESSAGE_MODEL_CLUSTERING = 'CLUSTERING';
     const MESSAGE_MODEL_LITE_SELECTIVE = 'LITE_SELECTIVE';
     

@@ -144,16 +144,6 @@ class NodeSpecsAssignForCreateInstanceInput implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_MASTER = 'Master';
     const TYPE_KIBANA = 'Kibana';
     const TYPE_HOT = 'Hot';

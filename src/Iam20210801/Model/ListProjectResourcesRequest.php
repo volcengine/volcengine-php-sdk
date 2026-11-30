@@ -164,16 +164,6 @@ class ListProjectResourcesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ORDER_BY_CREATED_TIME = 'CreatedTime';
     const ORDER_BY_UPDATED_TIME = 'UpdatedTime';
     

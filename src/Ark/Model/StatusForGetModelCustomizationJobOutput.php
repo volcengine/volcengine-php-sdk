@@ -164,16 +164,6 @@ class StatusForGetModelCustomizationJobOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PHASE_PREPROCESSING = 'Preprocessing';
     const PHASE_QUEUED = 'Queued';
     const PHASE_DEPLOYING = 'Deploying';

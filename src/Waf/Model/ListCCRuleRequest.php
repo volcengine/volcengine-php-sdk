@@ -164,16 +164,6 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PATH_ORDER_BY_ASC = 'ASC';
     const PATH_ORDER_BY_DESC = 'DESC';
     

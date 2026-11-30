@@ -144,16 +144,6 @@ class RuntimeConfigForCreateJobInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const FRAMEWORK_PY_TORCH = 'PyTorch';
     const FRAMEWORK_MPI = 'MPI';
     const FRAMEWORK_RAY = 'Ray';

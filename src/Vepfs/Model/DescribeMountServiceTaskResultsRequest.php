@@ -169,16 +169,6 @@ class DescribeMountServiceTaskResultsRequest implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CLIENT_STATUS_MOUNTED = 'Mounted';
     const CLIENT_STATUS_UNMOUNTED = 'Unmounted';
     const CLIENT_STATUS_MOUNTING = 'Mounting';

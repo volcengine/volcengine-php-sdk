@@ -174,16 +174,6 @@ class MSCreateInstanceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const INSTANCE_VERSION_V2_5 = 'V2_5';
     const INSTANCE_VERSION_V2_6 = 'V2_6';
     const MILVUS_VERSION_V2_5 = 'V2_5';

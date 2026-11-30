@@ -129,16 +129,6 @@ class RemovePermissionPolicyFromPermissionSetRequest implements ModelInterface, 
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PERMISSION_POLICY_TYPE_SYSTEM = 'System';
     const PERMISSION_POLICY_TYPE_INLINE = 'Inline';
     

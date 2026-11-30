@@ -194,16 +194,6 @@ class ItemForListSolutionBatchTasksOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TASK_TYPE_COMMON_DTS_STREAM = 'common-dts-stream';
     const TASK_TYPE_COMMON_DTS_BATCH = 'common-dts-batch';
     

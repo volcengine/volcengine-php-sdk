@@ -124,16 +124,6 @@ class FilterForDescribeMountServicesInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const KEY_FILE_SYSTEM_ID = 'FileSystemId';
     const KEY_MOUNT_SERVICE_NAME = 'MountServiceName';
     const KEY_MOUNT_SERVICE_ID = 'MountServiceId';

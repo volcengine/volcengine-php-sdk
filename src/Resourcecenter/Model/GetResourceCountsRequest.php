@@ -124,16 +124,6 @@ class GetResourceCountsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const GROUP_BY_KEY_RESOURCE_TYPE = 'ResourceType';
     const GROUP_BY_KEY_REGION = 'Region';
     

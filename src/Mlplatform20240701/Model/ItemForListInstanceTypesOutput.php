@@ -224,16 +224,6 @@ class ItemForListInstanceTypesOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const KIND_GPU = 'GPU';
     const KIND_MEMORY = 'Memory';
     const KIND_COMPUTE = 'Compute';

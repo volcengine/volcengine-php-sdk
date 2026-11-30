@@ -139,16 +139,6 @@ class InstanceForDescribeExistDBInstancePriceInput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STORAGE_CHARGE_TYPE_POST_PAID = 'PostPaid';
     const STORAGE_CHARGE_TYPE_PRE_PAID = 'PrePaid';
     const STORAGE_TYPE_IO_OPTIMIZED_STORAGE = 'IOOptimizedStorage';

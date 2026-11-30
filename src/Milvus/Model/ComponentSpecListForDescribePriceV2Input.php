@@ -129,16 +129,6 @@ class ComponentSpecListForDescribePriceV2Input implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NODE_TYPE_META_NODE = 'META_NODE';
     const NODE_TYPE_DATA_NODE = 'DATA_NODE';
     const NODE_TYPE_PROXY_NODE = 'PROXY_NODE';

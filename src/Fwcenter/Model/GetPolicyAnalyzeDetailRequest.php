@@ -164,16 +164,6 @@ class GetPolicyAnalyzeDetailRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CONFLICT_TYPE_SAME = 'Same';
     const CONFLICT_TYPE_DIFF = 'Diff';
     const DIR_IN = 'in';

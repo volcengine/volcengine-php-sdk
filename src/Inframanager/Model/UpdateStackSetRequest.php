@@ -194,16 +194,6 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ENGINE_VERSION_TERRAFORM_157 = 'terraform-1.5.7';
     const ENGINE_VERSION_TOFU_163 = 'tofu-1.6.3';
     const ENGINE_VERSION_TOFU_1710 = 'tofu-1.7.10';

@@ -124,16 +124,6 @@ class FilterForDescribeFilesetsInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const KEY_FILESET_NAME = 'FilesetName';
     const KEY_FILESET_ID = 'FilesetId';
     const KEY_FILESET_PATH = 'FilesetPath';

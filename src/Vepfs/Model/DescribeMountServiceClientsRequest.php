@@ -174,16 +174,6 @@ class DescribeMountServiceClientsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const INSTANCE_STATUS_CREATING = 'Creating';
     const INSTANCE_STATUS_RUNNING = 'Running';
     const INSTANCE_STATUS_STOPPING = 'Stopping';

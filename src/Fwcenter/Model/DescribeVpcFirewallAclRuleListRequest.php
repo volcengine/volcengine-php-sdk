@@ -179,16 +179,6 @@ class DescribeVpcFirewallAclRuleListRequest implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const IP_TYPE_V4 = 'v4';
     const IP_TYPE_V6 = 'v6';
     const ORDER_DIR_ASC = 'asc';

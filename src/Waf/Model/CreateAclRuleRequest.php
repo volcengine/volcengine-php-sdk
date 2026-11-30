@@ -209,16 +209,6 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ACL_TYPE_ALLOW = 'Allow';
     const ACL_TYPE_BLOCK = 'Block';
     const ACTION_BLOCK = 'block';

@@ -259,16 +259,6 @@ class InstanceConfigurationForDescribeInstancesOutput implements ModelInterface,
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_TYPE_PRE_PAID = 'PrePaid';
     const CHARGE_TYPE_POST_PAID = 'PostPaid';
     const VERSION_V6_7 = 'V6_7';

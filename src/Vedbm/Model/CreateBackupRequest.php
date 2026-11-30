@@ -129,16 +129,6 @@ class CreateBackupRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BACKUP_METHOD_PHYSICAL = 'Physical';
     const BACKUP_TYPE_FULL = 'Full';
     

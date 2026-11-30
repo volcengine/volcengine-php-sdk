@@ -179,16 +179,6 @@ class ListClustersRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_TYPES_PRE = 'PRE';
     const CHARGE_TYPES_POST = 'POST';
     const CLUSTER_STATES_PENDING_FOR_PAYMENT = 'PENDING_FOR_PAYMENT';

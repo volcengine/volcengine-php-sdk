@@ -179,16 +179,6 @@ class ConfigurationItemForGetAccountGroupResourceConfigHistoryOutput implements 
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RESOURCE_EVENT_TYPE_DISCOVERED = 'Discovered';
     const RESOURCE_EVENT_TYPE_UPDATE = 'Update';
     const RESOURCE_EVENT_TYPE_DELETE = 'Delete';

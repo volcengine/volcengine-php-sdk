@@ -124,16 +124,6 @@ class DimensionForUpdateDataFlowInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ATTR_FILE_SIZE = 'FileSize';
     const ATTR_FILE_SUFFIX = 'FileSuffix';
     const ATTR_SUB_DIRECTORY = 'SubDirectory';

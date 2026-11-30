@@ -154,16 +154,6 @@ class ListStackSetsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PERMISSION_MODEL_SELF_MANAGED = 'SelfManaged';
     const PERMISSION_MODEL_SERVICE_MANAGED = 'ServiceManaged';
     const SORT_BY_CREATED_TIME = 'CreatedTime';

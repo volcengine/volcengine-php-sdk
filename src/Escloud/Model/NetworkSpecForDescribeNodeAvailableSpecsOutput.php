@@ -124,16 +124,6 @@ class NetworkSpecForDescribeNodeAvailableSpecsOutput implements ModelInterface, 
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NETWORK_ROLE_ELASTICSEARCH = 'Elasticsearch';
     const NETWORK_ROLE_KIBANA = 'Kibana';
     const NETWORK_ROLE_ML = 'ML';

@@ -129,16 +129,6 @@ class MatcherForCreateSilencePolicyInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const COMPARATOR_CONTAIN = 'contain';
     const COMPARATOR_NOT_CONTAIN = 'not_contain';
     const COMPARATOR_PREFIX_MATCH = 'prefix_match';

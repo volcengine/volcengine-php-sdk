@@ -139,16 +139,6 @@ class ListProjectIdentitiesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const IDENTITY_TYPE_USER = 'User';
     const IDENTITY_TYPE_ROLE = 'Role';
     const IDENTITY_TYPE_USER_GROUP = 'UserGroup';

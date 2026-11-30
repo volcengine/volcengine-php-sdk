@@ -164,16 +164,6 @@ class CredentialProviderForListCredentialProvidersOutput implements ModelInterfa
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const FLOW_USER_FEDERATION = 'USER_FEDERATION';
     const FLOW_M2_M = 'M2M';
     const TYPE_API_KEY = 'api_key';

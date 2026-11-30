@@ -144,16 +144,6 @@ class CreateParameterTemplateRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TEMPLATE_CATEGORY_DB_ENGINE = 'DBEngine';
     const TEMPLATE_TYPE_MY_SQL = 'MySQL';
     const TEMPLATE_TYPE_VERSION_MY_SQL_5_7 = 'MySQL_5_7';

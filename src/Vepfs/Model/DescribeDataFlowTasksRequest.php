@@ -144,16 +144,6 @@ class DescribeDataFlowTasksRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TASK_ACTION_IMPORT = 'Import';
     const TASK_ACTION_EXPORT = 'Export';
     const TASK_ACTION_INVENTORY = 'Inventory';

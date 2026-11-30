@@ -134,16 +134,6 @@ class ModifyTransitRouterAttributesRequest implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BILLING_OWNER_TYPE_RESOURCE_OWNER = 'ResourceOwner';
     const BILLING_OWNER_TYPE_TRANSIT_ROUTER_OWNER = 'TransitRouterOwner';
     

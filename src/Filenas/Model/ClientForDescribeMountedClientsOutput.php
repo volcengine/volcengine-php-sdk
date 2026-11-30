@@ -129,16 +129,6 @@ class ClientForDescribeMountedClientsOutput implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PROTOCOL_VERSION_NFSV3 = 'NFSv3';
     const PROTOCOL_VERSION_NFSV4 = 'NFSv4';
     

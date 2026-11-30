@@ -129,16 +129,6 @@ class DatabasesPrivilegeForCreateDatabaseInput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ACCOUNT_PRIVILEGE_CUSTOM = 'Custom';
     const ACCOUNT_PRIVILEGE_DDL_ONLY = 'DDLOnly';
     const ACCOUNT_PRIVILEGE_DML_ONLY = 'DMLOnly';

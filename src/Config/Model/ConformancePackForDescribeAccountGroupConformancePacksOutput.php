@@ -164,16 +164,6 @@ class ConformancePackForDescribeAccountGroupConformancePacksOutput implements Mo
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RISK_LEVEL_LOW = 'Low';
     const RISK_LEVEL_MEDIUM = 'Medium';
     const RISK_LEVEL_HIGH = 'High';

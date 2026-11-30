@@ -169,16 +169,6 @@ class UpdateUserAlarmConfigRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ALARM_TYPE_LOG_CAP = 'LogCap';
     const ALARM_TYPE_CLOUD_BAND_WIDTH = 'CloudBandWidth';
     const ALARM_TYPE_CLOUD_POLICY = 'CloudPolicy';

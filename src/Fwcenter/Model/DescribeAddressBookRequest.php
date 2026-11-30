@@ -139,16 +139,6 @@ class DescribeAddressBookRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const GROUP_TYPE_IP = 'ip';
     const GROUP_TYPE_IPV6 = 'ipv6';
     const GROUP_TYPE_PORT = 'port';

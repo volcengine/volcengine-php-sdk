@@ -169,16 +169,6 @@ class CreateBandwidthPackageRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ISP_BGP = 'BGP';
     const ISP_SINGLE_LINE_BGP = 'SingleLine_BGP';
     const ISP_STATIC_BGP = 'Static_BGP';

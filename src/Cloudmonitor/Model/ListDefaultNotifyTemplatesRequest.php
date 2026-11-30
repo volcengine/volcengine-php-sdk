@@ -129,16 +129,6 @@ class ListDefaultNotifyTemplatesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHANNELS_EMAIL = 'email';
     const CHANNELS_SMS = 'sms';
     const CHANNELS_PHONE = 'phone';

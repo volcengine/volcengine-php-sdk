@@ -144,16 +144,6 @@ class DeployRequestForGetApplicationInstanceOutput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SCHEDULE_POLICY_GANG = 'GANG';
     const SCHEDULE_POLICY_DRF = 'DRF';
     

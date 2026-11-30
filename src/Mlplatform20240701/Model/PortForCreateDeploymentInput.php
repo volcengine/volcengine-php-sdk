@@ -134,16 +134,6 @@ class PortForCreateDeploymentInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_HTTP11 = 'HTTP/1.1';
     const TYPE_HTTP2 = 'HTTP2';
     const TYPE_GRPC = 'GRPC';

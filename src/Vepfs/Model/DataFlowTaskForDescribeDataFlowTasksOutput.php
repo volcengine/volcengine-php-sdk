@@ -244,16 +244,6 @@ class DataFlowTaskForDescribeDataFlowTasksOutput implements ModelInterface, Arra
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DATA_TYPE_METADATA = 'Metadata';
     const DATA_TYPE_META_AND_DATA = 'MetaAndData';
     const EXPORT_SYMLINK_POLICY_SKIP = 'Skip';

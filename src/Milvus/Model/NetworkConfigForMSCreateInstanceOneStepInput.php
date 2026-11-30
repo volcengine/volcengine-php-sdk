@@ -139,16 +139,6 @@ class NetworkConfigForMSCreateInstanceOneStepInput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const IP_VERSION_IPV4 = 'IPv4';
     const IP_VERSION_DUAL_STACK = 'DualStack';
     

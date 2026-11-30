@@ -144,16 +144,6 @@ class ListExclusiveScheduleResourceGroupsRequest implements ModelInterface, Arra
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_CREATING = 'creating';
     const STATUS_CREATE_FAILED = 'create_failed';
     const STATUS_RUNNING = 'running';

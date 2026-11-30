@@ -154,16 +154,6 @@ class BootstrapScriptForCreateClusterInput implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const EXECUTION_FAIL_STRATEGY_FAILED_CONTINUE = 'FAILED_CONTINUE';
     const EXECUTION_FAIL_STRATEGY_FAILED_BLOCK = 'FAILED_BLOCK';
     const EXECUTION_MOMENT_BEFORE_APPLICATION_INSTALL = 'BEFORE_APPLICATION_INSTALL';

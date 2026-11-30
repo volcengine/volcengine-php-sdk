@@ -239,16 +239,6 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CHARGE_TYPE_POST_PAID = 'PostPaid';
     const CHARGE_TYPE_PRE_PAID = 'PrePaid';
     const DB_ENGINE_VERSION_MY_SQL_5_7 = 'MySQL_5_7';

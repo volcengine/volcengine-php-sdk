@@ -124,16 +124,6 @@ class EffectTimeForUpdateSilencePolicyInput implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_ONCE = 'once';
     const TYPE_PERIODIC = 'periodic';
     const TYPE_ALWAYS = 'always';

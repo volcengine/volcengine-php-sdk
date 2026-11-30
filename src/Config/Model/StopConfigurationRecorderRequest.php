@@ -119,16 +119,6 @@ class StopConfigurationRecorderRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RECORDER_TYPE_SINGLE_ACCOUNT = 'SingleAccount';
     const RECORDER_TYPE_ORGANIZATION = 'Organization';
     

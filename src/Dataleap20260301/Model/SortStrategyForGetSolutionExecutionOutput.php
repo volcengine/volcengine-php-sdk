@@ -119,16 +119,6 @@ class SortStrategyForGetSolutionExecutionOutput implements ModelInterface, Array
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SORT_TYPE_SMART = 'SMART';
     const SORT_TYPE_NONE = 'NONE';
     const SORT_TYPE_SYSTEM = 'SYSTEM';

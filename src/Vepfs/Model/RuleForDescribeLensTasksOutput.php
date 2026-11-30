@@ -124,16 +124,6 @@ class RuleForDescribeLensTasksOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DIMENSION_SIZE = 'Size';
     const DIMENSION_CREATION_TIME = 'CreationTime';
     const DIMENSION_ACCESS_TIME = 'AccessTime';

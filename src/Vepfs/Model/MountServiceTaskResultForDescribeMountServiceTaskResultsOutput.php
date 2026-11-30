@@ -134,16 +134,6 @@ class MountServiceTaskResultForDescribeMountServiceTaskResultsOutput implements 
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TASK_STATUS_PENDING = 'Pending';
     const TASK_STATUS_RUNNING = 'Running';
     const TASK_STATUS_SUCCESS = 'Success';

@@ -129,16 +129,6 @@ class RestartGWSApplicationRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_FROM_NEW = 'FROM_NEW';
     const TYPE_FROM_LATEST = 'FROM_LATEST';
     const TYPE_FROM_SAVEPOINT = 'FROM_SAVEPOINT';

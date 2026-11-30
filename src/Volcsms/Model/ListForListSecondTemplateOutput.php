@@ -194,16 +194,6 @@ class ListForListSecondTemplateOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const AREA_CN = 'cn';
     const CHANNEL_TYPE_CN_OTP = 'CN_OTP';
     const CHANNEL_TYPE_CN_NTC = 'CN_NTC';

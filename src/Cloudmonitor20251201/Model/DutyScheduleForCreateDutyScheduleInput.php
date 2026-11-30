@@ -144,16 +144,6 @@ class DutyScheduleForCreateDutyScheduleInput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ROTATION_TYPE_HOURLY = 'hourly';
     const ROTATION_TYPE_DAILY = 'daily';
     const ROTATION_TYPE_WEEKLY = 'weekly';

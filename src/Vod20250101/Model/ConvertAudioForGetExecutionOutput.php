@@ -144,16 +144,6 @@ class ConvertAudioForGetExecutionOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CODEC_AAC = 'aac';
     const CODEC_MP3 = 'mp3';
     const CODEC_OPUS = 'opus';

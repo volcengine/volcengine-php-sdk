@@ -144,16 +144,6 @@ class LogicReaderForListSolutionTableMappingsOutput implements ModelInterface, A
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const BINLOG_TYPE_DEBEZIUM_JSON = 'DEBEZIUM_JSON';
     const BINLOG_TYPE_CANAL_PROTO = 'CANAL_PROTO';
     const READER_TABLE_MODE_STATIC_TABLE_SPECIFIED = 'STATIC_TABLE_SPECIFIED';

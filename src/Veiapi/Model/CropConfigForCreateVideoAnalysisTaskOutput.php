@@ -189,16 +189,6 @@ class CropConfigForCreateVideoAnalysisTaskOutput implements ModelInterface, Arra
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CROP_TYPE_RECT = 'rect';
     const CROP_TYPE_CIRCLE = 'circle';
     const CROP_TYPE_ELLIPSE = 'ellipse';

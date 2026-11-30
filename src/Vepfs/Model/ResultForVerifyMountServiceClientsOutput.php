@@ -129,16 +129,6 @@ class ResultForVerifyMountServiceClientsOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ERROR_CODE_SUCCESS = 'Success';
     const ERROR_CODE_INVALID_INSTANCE_ID = 'InvalidInstanceId';
     const ERROR_CODE_INSTANCE_ALREADY_MOUNTED = 'InstanceAlreadyMounted';

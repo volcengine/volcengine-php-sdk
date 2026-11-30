@@ -124,16 +124,6 @@ class EffectTimeForListDutySchedulesOutput implements ModelInterface, ArrayAcces
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const TYPE_DAILY = 'daily';
     const TYPE_ALWAYS = 'always';
     

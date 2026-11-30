@@ -134,16 +134,6 @@ class DeleteControlPolicyRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DIRECTION_IN = 'in';
     const DIRECTION_OUT = 'out';
     

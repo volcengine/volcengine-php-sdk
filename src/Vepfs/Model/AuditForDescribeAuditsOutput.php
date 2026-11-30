@@ -189,16 +189,6 @@ class AuditForDescribeAuditsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const AUDIT_EVENTS_RENAME = 'RENAME';
     const AUDIT_EVENTS_RMDIR = 'RMDIR';
     const AUDIT_EVENTS_UNLINK = 'UNLINK';

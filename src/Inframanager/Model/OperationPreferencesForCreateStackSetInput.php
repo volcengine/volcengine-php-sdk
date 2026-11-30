@@ -144,16 +144,6 @@ class OperationPreferencesForCreateStackSetInput implements ModelInterface, Arra
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const REGION_CONCURRENCY_TYPE_SEQUENTIAL = 'Sequential';
     const REGION_CONCURRENCY_TYPE_PARALLEL = 'Parallel';
     

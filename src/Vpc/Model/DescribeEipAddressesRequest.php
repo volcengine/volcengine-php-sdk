@@ -194,16 +194,6 @@ class DescribeEipAddressesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ASSOCIATED_INSTANCE_TYPE_NAT = 'Nat';
     const ASSOCIATED_INSTANCE_TYPE_ECS_INSTANCE = 'EcsInstance';
     const ASSOCIATED_INSTANCE_TYPE_NETWORK_INTERFACE = 'NetworkInterface';

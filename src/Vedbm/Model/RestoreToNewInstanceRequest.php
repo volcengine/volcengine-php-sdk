@@ -229,16 +229,6 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DB_MINOR_VERSION__20 = '2.0';
     const DB_MINOR_VERSION__30 = '3.0';
     const DB_MINOR_VERSION__31 = '3.1';

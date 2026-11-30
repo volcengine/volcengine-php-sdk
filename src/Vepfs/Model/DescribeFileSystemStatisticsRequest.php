@@ -119,16 +119,6 @@ class DescribeFileSystemStatisticsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LANGUAGE_CODE_ZH = 'zh';
     const LANGUAGE_CODE_EN = 'en';
     

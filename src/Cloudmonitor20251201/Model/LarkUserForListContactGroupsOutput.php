@@ -134,16 +134,6 @@ class LarkUserForListContactGroupsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RECEIVE_ID_TYPE_OPEN_ID = 'open_id';
     const RECEIVE_ID_TYPE_USER_ID = 'user_id';
     

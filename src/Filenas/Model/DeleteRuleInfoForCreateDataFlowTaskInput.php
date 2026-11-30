@@ -124,16 +124,6 @@ class DeleteRuleInfoForCreateDataFlowTaskInput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DATA_LOCATION_FILE_SYSTEM = 'FileSystem';
     const DATA_LOCATION_FILE_SYSTEM_CORRUPTED_FILES = 'FileSystemCorruptedFiles';
     const DATA_LOCATION_ALL = 'All';

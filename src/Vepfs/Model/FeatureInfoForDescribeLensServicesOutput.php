@@ -124,16 +124,6 @@ class FeatureInfoForDescribeLensServicesOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const FEATURE_CUSTOM = 'Custom';
     const FEATURE_SYSTEM = 'System';
     const STATUS_RUNNING = 'Running';

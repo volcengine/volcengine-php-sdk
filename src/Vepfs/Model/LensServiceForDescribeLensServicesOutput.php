@@ -149,16 +149,6 @@ class LensServiceForDescribeLensServicesOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_RUNNING = 'Running';
     const STATUS_STOPPED = 'Stopped';
     const STATUS_STARTING = 'Starting';

@@ -144,16 +144,6 @@ class ResetSubscriptionOffsetRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const OFFSET_TYPE_EARLIEST = 'EARLIEST';
     const OFFSET_TYPE_CURRENT = 'CURRENT';
     const OFFSET_TYPE_LATEST = 'LATEST';

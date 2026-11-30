@@ -144,16 +144,6 @@ class ListTemplatesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const VISIBILITY__PRIVATE = 'Private';
     const VISIBILITY__PUBLIC = 'Public';
     

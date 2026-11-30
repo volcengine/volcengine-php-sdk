@@ -134,16 +134,6 @@ class ModifyOverlayAccessRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const PROTOCOLS_PLAINTEXT = 'PLAINTEXT';
     const PROTOCOLS_SASL_PLAINTEXT = 'SASL_PLAINTEXT';
     const PROTOCOLS_SSL = 'SSL';

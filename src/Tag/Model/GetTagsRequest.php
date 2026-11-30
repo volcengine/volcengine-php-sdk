@@ -144,16 +144,6 @@ class GetTagsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const MATCH_TYPE_PREFIX = 'prefix';
     const MATCH_TYPE_EQUALS = 'equals';
     const MATCH_TYPE_CONTAIN = 'contain';

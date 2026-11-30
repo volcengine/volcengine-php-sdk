@@ -159,16 +159,6 @@ class DescribeDnsControlPolicyRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ORDER_DIR_ASC = 'asc';
     const ORDER_DIR_DESC = 'desc';
     

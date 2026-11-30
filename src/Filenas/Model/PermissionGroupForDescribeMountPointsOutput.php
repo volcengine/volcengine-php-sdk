@@ -154,16 +154,6 @@ class PermissionGroupForDescribeMountPointsOutput implements ModelInterface, Arr
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const FILE_SYSTEM_TYPE_EXTREME = 'Extreme';
     const FILE_SYSTEM_TYPE_CAPACITY = 'Capacity';
     const FILE_SYSTEM_TYPE_CACHE = 'Cache';

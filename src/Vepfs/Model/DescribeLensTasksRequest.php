@@ -159,16 +159,6 @@ class DescribeLensTasksRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const SCHEDULE_TYPE_ONCE = 'Once';
     const SCHEDULE_TYPE_TIMED = 'Timed';
     const STATUS_CREATING = 'Creating';

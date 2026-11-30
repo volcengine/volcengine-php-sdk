@@ -144,16 +144,6 @@ class ListNodeGroupsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NODE_GROUP_TYPES_MASTER = 'MASTER';
     const NODE_GROUP_TYPES_CORE = 'CORE';
     const NODE_GROUP_TYPES_TASK = 'TASK';

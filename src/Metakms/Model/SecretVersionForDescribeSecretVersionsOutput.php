@@ -129,16 +129,6 @@ class SecretVersionForDescribeSecretVersionsOutput implements ModelInterface, Ar
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const VERSION_STAGE_CURRENT = 'CURRENT';
     const VERSION_STAGE_OLDER = 'OLDER';
     

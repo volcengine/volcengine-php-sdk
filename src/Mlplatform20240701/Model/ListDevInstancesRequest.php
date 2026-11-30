@@ -184,16 +184,6 @@ class ListDevInstancesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RELATIONSHIP_CREATED = 'Created';
     const RELATIONSHIP_OWNED = 'Owned';
     const SORT_BY_CREATE_TIME = 'CreateTime';

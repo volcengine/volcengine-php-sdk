@@ -124,16 +124,6 @@ class RuleGroupForUpdateLensPolicyInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const LOGIC_OPERATOR__OR = 'Or';
     const LOGIC_OPERATOR__AND = 'And';
     

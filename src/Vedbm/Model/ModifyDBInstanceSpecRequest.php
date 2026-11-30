@@ -134,16 +134,6 @@ class ModifyDBInstanceSpecRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const NODE_SPEC_VEDBMYSQLG42XLARGE = 'vedb.mysql.g4.2xlarge';
     const NODE_SPEC_VEDBMYSQLG44XLARGE = 'vedb.mysql.g4.4xlarge';
     const NODE_SPEC_VEDBMYSQLG4LARGE = 'vedb.mysql.g4.large';

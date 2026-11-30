@@ -129,16 +129,6 @@ class TagIpamResourcesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RESOURCE_TYPE_IPAM = 'ipam';
     const RESOURCE_TYPE_IPAM_POOL = 'ipam_pool';
     const RESOURCE_TYPE_IPAM_SCOPE = 'ipam_scope';

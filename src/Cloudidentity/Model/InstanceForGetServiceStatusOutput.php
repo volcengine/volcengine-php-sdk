@@ -139,16 +139,6 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_ENABLE = 'Enable';
     const STATUS_PENDING_DISABLE = 'PendingDisable';
     

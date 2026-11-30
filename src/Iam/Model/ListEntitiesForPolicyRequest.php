@@ -139,16 +139,6 @@ class ListEntitiesForPolicyRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const POLICY_TYPE_SYSTEM = 'System';
     const POLICY_TYPE_CUSTOM = 'Custom';
     

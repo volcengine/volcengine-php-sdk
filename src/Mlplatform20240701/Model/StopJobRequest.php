@@ -134,16 +134,6 @@ class StopJobRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const DIAGNOSE_NAMES_ENVIRONMENTAL_DIAGNOSIS = 'EnvironmentalDiagnosis';
     const DIAGNOSE_NAMES_PYTHON_DETECTION = 'PythonDetection';
     const DIAGNOSE_NAMES_LOG_DETECTION = 'LogDetection';

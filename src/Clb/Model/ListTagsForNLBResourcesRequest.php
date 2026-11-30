@@ -144,16 +144,6 @@ class ListTagsForNLBResourcesRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const RESOURCE_TYPE_NLB = 'nlb';
     const RESOURCE_TYPE_NLB_LISTENER = 'nlb_listener';
     const RESOURCE_TYPE_NLB_SERVERGROUP = 'nlb_servergroup';

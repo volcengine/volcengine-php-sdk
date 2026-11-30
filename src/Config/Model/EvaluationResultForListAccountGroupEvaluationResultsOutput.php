@@ -154,16 +154,6 @@ class EvaluationResultForListAccountGroupEvaluationResultsOutput implements Mode
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const COMPLIANCE_TYPE_INSUFFICIENT_DATA = 'InsufficientData';
     const COMPLIANCE_TYPE_ERROR = 'Error';
     const COMPLIANCE_TYPE_NON_COMPLIANT = 'NonCompliant';

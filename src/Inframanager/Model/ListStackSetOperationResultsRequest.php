@@ -139,16 +139,6 @@ class ListStackSetOperationResultsRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const STATUS_PENDING = 'Pending';
     const STATUS_RUNNING = 'Running';
     const STATUS_SUCCEEDED = 'Succeeded';

@@ -139,16 +139,6 @@ class NotificationForUpdateNotificationInput implements ModelInterface, ArrayAcc
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const ALERT_METHODS_EMAIL = 'Email';
     const ALERT_METHODS_PHONE = 'Phone';
     const ALERT_METHODS_SMS = 'SMS';

@@ -144,16 +144,6 @@ class AudioForGetExecutionOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const CODEC_AAC = 'aac';
     const PROFILE_AAC_LC = 'AAC-LC';
     const PROFILE_HE_AAC = 'HE-AAC';

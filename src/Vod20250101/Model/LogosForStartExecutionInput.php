@@ -199,16 +199,6 @@ class LogosForStartExecutionInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    /**
-     * The original name of the model.
-     *
-     * @return string
-     */
-    public function getModelName()
-    {
-        return self::$swaggerModelName;
-    }
-
     const FONT_TYPE_PING_FANG_SC_SEMI_BOLD = 'PingFangSCSemiBold';
     const FONT_TYPE_PING_FANG_SC_MEDIUM = 'PingFangSCMedium';
     const FONT_TYPE_PING_FANG_SC_REGULAR = 'PingFangSCRegular';
