@@ -32,6 +32,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput implements ModelInterface, 
         'default_not_ready_toleration_seconds' => 'int',
         'default_unreachable_toleration_seconds' => 'int',
         'feature_gates' => '\Volcengine\Vke\Model\FeatureGatesForUpdateClusterConfigInput',
+        'goaway_chance' => 'double',
         'request_timeout' => 'string'
     ];
 
@@ -45,6 +46,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput implements ModelInterface, 
         'default_not_ready_toleration_seconds' => 'int32',
         'default_unreachable_toleration_seconds' => 'int32',
         'feature_gates' => null,
+        'goaway_chance' => 'double',
         'request_timeout' => null
     ];
 
@@ -79,6 +81,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput implements ModelInterface, 
         'default_not_ready_toleration_seconds' => 'DefaultNotReadyTolerationSeconds',
         'default_unreachable_toleration_seconds' => 'DefaultUnreachableTolerationSeconds',
         'feature_gates' => 'FeatureGates',
+        'goaway_chance' => 'GoawayChance',
         'request_timeout' => 'RequestTimeout'
     ];
 
@@ -92,6 +95,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput implements ModelInterface, 
         'default_not_ready_toleration_seconds' => 'setDefaultNotReadyTolerationSeconds',
         'default_unreachable_toleration_seconds' => 'setDefaultUnreachableTolerationSeconds',
         'feature_gates' => 'setFeatureGates',
+        'goaway_chance' => 'setGoawayChance',
         'request_timeout' => 'setRequestTimeout'
     ];
 
@@ -105,6 +109,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput implements ModelInterface, 
         'default_not_ready_toleration_seconds' => 'getDefaultNotReadyTolerationSeconds',
         'default_unreachable_toleration_seconds' => 'getDefaultUnreachableTolerationSeconds',
         'feature_gates' => 'getFeatureGates',
+        'goaway_chance' => 'getGoawayChance',
         'request_timeout' => 'getRequestTimeout'
     ];
 
@@ -162,6 +167,7 @@ class KubeApiServerConfigForUpdateClusterConfigInput implements ModelInterface, 
         $this->container['default_not_ready_toleration_seconds'] = isset($data['default_not_ready_toleration_seconds']) ? $data['default_not_ready_toleration_seconds'] : null;
         $this->container['default_unreachable_toleration_seconds'] = isset($data['default_unreachable_toleration_seconds']) ? $data['default_unreachable_toleration_seconds'] : null;
         $this->container['feature_gates'] = isset($data['feature_gates']) ? $data['feature_gates'] : null;
+        $this->container['goaway_chance'] = isset($data['goaway_chance']) ? $data['goaway_chance'] : null;
         $this->container['request_timeout'] = isset($data['request_timeout']) ? $data['request_timeout'] : null;
     }
 
@@ -281,6 +287,30 @@ class KubeApiServerConfigForUpdateClusterConfigInput implements ModelInterface, 
     public function setFeatureGates($feature_gates)
     {
         $this->container['feature_gates'] = $feature_gates;
+
+        return $this;
+    }
+
+    /**
+     * Gets goaway_chance
+     *
+     * @return double
+     */
+    public function getGoawayChance()
+    {
+        return $this->container['goaway_chance'];
+    }
+
+    /**
+     * Sets goaway_chance
+     *
+     * @param double $goaway_chance goaway_chance
+     *
+     * @return $this
+     */
+    public function setGoawayChance($goaway_chance)
+    {
+        $this->container['goaway_chance'] = $goaway_chance;
 
         return $this;
     }

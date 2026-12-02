@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
+class InterveneCordonForCreateRemedyRuleInput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ForwardKubernetesApiResponse';
+    protected static $swaggerModelName = 'InterveneCordonForCreateRemedyRuleInput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,8 +28,8 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'body' => 'string',
-        'code' => 'int'
+        'enabled' => 'bool',
+        'label' => '\Volcengine\Vke\Model\LabelForCreateRemedyRuleInput'
     ];
 
     /**
@@ -38,8 +38,8 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'body' => null,
-        'code' => 'int32'
+        'enabled' => null,
+        'label' => null
     ];
 
     /**
@@ -69,8 +69,8 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'body' => 'Body',
-        'code' => 'Code'
+        'enabled' => 'Enabled',
+        'label' => 'Label'
     ];
 
     /**
@@ -79,8 +79,8 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'body' => 'setBody',
-        'code' => 'setCode'
+        'enabled' => 'setEnabled',
+        'label' => 'setLabel'
     ];
 
     /**
@@ -89,8 +89,8 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'body' => 'getBody',
-        'code' => 'getCode'
+        'enabled' => 'getEnabled',
+        'label' => 'getLabel'
     ];
 
     /**
@@ -143,8 +143,8 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['body'] = isset($data['body']) ? $data['body'] : null;
-        $this->container['code'] = isset($data['code']) ? $data['code'] : null;
+        $this->container['enabled'] = isset($data['enabled']) ? $data['enabled'] : null;
+        $this->container['label'] = isset($data['label']) ? $data['label'] : null;
     }
 
     /**
@@ -172,49 +172,49 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets body
+     * Gets enabled
      *
-     * @return string
+     * @return bool
      */
-    public function getBody()
+    public function getEnabled()
     {
-        return $this->container['body'];
+        return $this->container['enabled'];
     }
 
     /**
-     * Sets body
+     * Sets enabled
      *
-     * @param string $body body
+     * @param bool $enabled enabled
      *
      * @return $this
      */
-    public function setBody($body)
+    public function setEnabled($enabled)
     {
-        $this->container['body'] = $body;
+        $this->container['enabled'] = $enabled;
 
         return $this;
     }
 
     /**
-     * Gets code
+     * Gets label
      *
-     * @return int
+     * @return \Volcengine\Vke\Model\LabelForCreateRemedyRuleInput
      */
-    public function getCode()
+    public function getLabel()
     {
-        return $this->container['code'];
+        return $this->container['label'];
     }
 
     /**
-     * Sets code
+     * Sets label
      *
-     * @param int $code code
+     * @param \Volcengine\Vke\Model\LabelForCreateRemedyRuleInput $label label
      *
      * @return $this
      */
-    public function setCode($code)
+    public function setLabel($label)
     {
-        $this->container['code'] = $code;
+        $this->container['label'] = $label;
 
         return $this;
     }

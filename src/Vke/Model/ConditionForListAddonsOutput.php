@@ -119,8 +119,41 @@ class ConditionForListAddonsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const TYPE_UNKNOWN = 'Unknown';
+    const TYPE_CLUSTER_NOT_RUNNING = 'ClusterNotRunning';
+    const TYPE_CRASH_LOOP_BACK_OFF = 'CrashLoopBackOff';
+    const TYPE_IMAGE_PULL_BACK_OFF = 'ImagePullBackOff';
+    const TYPE_SCHEDULING_FAILED = 'SchedulingFailed';
+    const TYPE_NAME_CONFLICT = 'NameConflict';
+    const TYPE_RESOURCE_CLEANUP_FAILED = 'ResourceCleanupFailed';
+    const TYPE_CLUSTER_VERSION_UPGRADING = 'ClusterVersionUpgrading';
+    const TYPE_OK = 'Ok';
+    const TYPE_DEGRADED = 'Degraded';
+    const TYPE_PROGRESSING = 'Progressing';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTypeAllowableValues()
+    {
+        return [
+            self::TYPE_UNKNOWN,
+            self::TYPE_CLUSTER_NOT_RUNNING,
+            self::TYPE_CRASH_LOOP_BACK_OFF,
+            self::TYPE_IMAGE_PULL_BACK_OFF,
+            self::TYPE_SCHEDULING_FAILED,
+            self::TYPE_NAME_CONFLICT,
+            self::TYPE_RESOURCE_CLEANUP_FAILED,
+            self::TYPE_CLUSTER_VERSION_UPGRADING,
+            self::TYPE_OK,
+            self::TYPE_DEGRADED,
+            self::TYPE_PROGRESSING,
+        ];
+    }
     
 
     /**
@@ -149,6 +182,14 @@ class ConditionForListAddonsOutput implements ModelInterface, ArrayAccess
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -184,6 +225,15 @@ class ConditionForListAddonsOutput implements ModelInterface, ArrayAccess
      */
     public function setType($type)
     {
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($type) && !in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['type'] = $type;
 
         return $this;

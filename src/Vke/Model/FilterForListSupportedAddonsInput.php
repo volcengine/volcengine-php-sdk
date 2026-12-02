@@ -157,6 +157,8 @@ class FilterForListSupportedAddonsInput implements ModelInterface, ArrayAccess
     const CATEGORIES_SECURITY = 'Security';
     const CATEGORIES_GPU = 'Gpu';
     const CATEGORIES_IMAGE = 'Image';
+    const CATEGORIES_CORE = 'Core';
+    const CATEGORIES_SANDBOX = 'Sandbox';
     const DEPLOY_MODES_MANAGED = 'Managed';
     const DEPLOY_MODES_UNMANAGED = 'Unmanaged';
     const DEPLOY_NODE_TYPES_NODE = 'Node';
@@ -167,6 +169,11 @@ class FilterForListSupportedAddonsInput implements ModelInterface, ArrayAccess
     const NECESSARIES_ON_DEMAND = 'OnDemand';
     const POD_NETWORK_MODES_FLANNEL = 'Flannel';
     const POD_NETWORK_MODES_VPC_CNI_SHARED = 'VpcCniShared';
+    const POD_NETWORK_MODES_VPC_CNI_HYBRID = 'VpcCniHybrid';
+    const POD_NETWORK_MODES_VPC_CNI_DEDICATED = 'VpcCniDedicated';
+    const POD_NETWORK_MODES_CALICO_BGP = 'CalicoBgp';
+    const POD_NETWORK_MODES_CALICO_VXLAN = 'CalicoVxlan';
+    const POD_NETWORK_MODES_CARMA = 'Carma';
     
 
     
@@ -186,6 +193,8 @@ class FilterForListSupportedAddonsInput implements ModelInterface, ArrayAccess
             self::CATEGORIES_SECURITY,
             self::CATEGORIES_GPU,
             self::CATEGORIES_IMAGE,
+            self::CATEGORIES_CORE,
+            self::CATEGORIES_SANDBOX,
         ];
     }
     
@@ -240,6 +249,11 @@ class FilterForListSupportedAddonsInput implements ModelInterface, ArrayAccess
         return [
             self::POD_NETWORK_MODES_FLANNEL,
             self::POD_NETWORK_MODES_VPC_CNI_SHARED,
+            self::POD_NETWORK_MODES_VPC_CNI_HYBRID,
+            self::POD_NETWORK_MODES_VPC_CNI_DEDICATED,
+            self::POD_NETWORK_MODES_CALICO_BGP,
+            self::POD_NETWORK_MODES_CALICO_VXLAN,
+            self::POD_NETWORK_MODES_CARMA,
         ];
     }
     

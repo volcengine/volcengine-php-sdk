@@ -29,8 +29,10 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
       */
     protected static $swaggerTypes = [
         'concurrent_layer_fetch_buffer' => 'int',
+        'insecure_registries' => 'string[]',
         'max_concurrent_downloads' => 'int',
         'max_concurrent_unpacks' => 'int',
+        'registry_proxy_configs' => '\Volcengine\Vke\Model\RegistryProxyConfigForCreateNodePoolInput[]',
         'use_local_image_pull' => 'bool'
     ];
 
@@ -41,8 +43,10 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
       */
     protected static $swaggerFormats = [
         'concurrent_layer_fetch_buffer' => 'int32',
+        'insecure_registries' => null,
         'max_concurrent_downloads' => 'int32',
         'max_concurrent_unpacks' => 'int32',
+        'registry_proxy_configs' => null,
         'use_local_image_pull' => null
     ];
 
@@ -74,8 +78,10 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
      */
     protected static $attributeMap = [
         'concurrent_layer_fetch_buffer' => 'ConcurrentLayerFetchBuffer',
+        'insecure_registries' => 'InsecureRegistries',
         'max_concurrent_downloads' => 'MaxConcurrentDownloads',
         'max_concurrent_unpacks' => 'MaxConcurrentUnpacks',
+        'registry_proxy_configs' => 'RegistryProxyConfigs',
         'use_local_image_pull' => 'UseLocalImagePull'
     ];
 
@@ -86,8 +92,10 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
      */
     protected static $setters = [
         'concurrent_layer_fetch_buffer' => 'setConcurrentLayerFetchBuffer',
+        'insecure_registries' => 'setInsecureRegistries',
         'max_concurrent_downloads' => 'setMaxConcurrentDownloads',
         'max_concurrent_unpacks' => 'setMaxConcurrentUnpacks',
+        'registry_proxy_configs' => 'setRegistryProxyConfigs',
         'use_local_image_pull' => 'setUseLocalImagePull'
     ];
 
@@ -98,8 +106,10 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
      */
     protected static $getters = [
         'concurrent_layer_fetch_buffer' => 'getConcurrentLayerFetchBuffer',
+        'insecure_registries' => 'getInsecureRegistries',
         'max_concurrent_downloads' => 'getMaxConcurrentDownloads',
         'max_concurrent_unpacks' => 'getMaxConcurrentUnpacks',
+        'registry_proxy_configs' => 'getRegistryProxyConfigs',
         'use_local_image_pull' => 'getUseLocalImagePull'
     ];
 
@@ -154,8 +164,10 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
     public function __construct($data = null)
     {
         $this->container['concurrent_layer_fetch_buffer'] = isset($data['concurrent_layer_fetch_buffer']) ? $data['concurrent_layer_fetch_buffer'] : null;
+        $this->container['insecure_registries'] = isset($data['insecure_registries']) ? $data['insecure_registries'] : null;
         $this->container['max_concurrent_downloads'] = isset($data['max_concurrent_downloads']) ? $data['max_concurrent_downloads'] : null;
         $this->container['max_concurrent_unpacks'] = isset($data['max_concurrent_unpacks']) ? $data['max_concurrent_unpacks'] : null;
+        $this->container['registry_proxy_configs'] = isset($data['registry_proxy_configs']) ? $data['registry_proxy_configs'] : null;
         $this->container['use_local_image_pull'] = isset($data['use_local_image_pull']) ? $data['use_local_image_pull'] : null;
     }
 
@@ -208,6 +220,30 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
     }
 
     /**
+     * Gets insecure_registries
+     *
+     * @return string[]
+     */
+    public function getInsecureRegistries()
+    {
+        return $this->container['insecure_registries'];
+    }
+
+    /**
+     * Sets insecure_registries
+     *
+     * @param string[] $insecure_registries insecure_registries
+     *
+     * @return $this
+     */
+    public function setInsecureRegistries($insecure_registries)
+    {
+        $this->container['insecure_registries'] = $insecure_registries;
+
+        return $this;
+    }
+
+    /**
      * Gets max_concurrent_downloads
      *
      * @return int
@@ -251,6 +287,30 @@ class ContainerdConfigForCreateNodePoolInput implements ModelInterface, ArrayAcc
     public function setMaxConcurrentUnpacks($max_concurrent_unpacks)
     {
         $this->container['max_concurrent_unpacks'] = $max_concurrent_unpacks;
+
+        return $this;
+    }
+
+    /**
+     * Gets registry_proxy_configs
+     *
+     * @return \Volcengine\Vke\Model\RegistryProxyConfigForCreateNodePoolInput[]
+     */
+    public function getRegistryProxyConfigs()
+    {
+        return $this->container['registry_proxy_configs'];
+    }
+
+    /**
+     * Sets registry_proxy_configs
+     *
+     * @param \Volcengine\Vke\Model\RegistryProxyConfigForCreateNodePoolInput[] $registry_proxy_configs registry_proxy_configs
+     *
+     * @return $this
+     */
+    public function setRegistryProxyConfigs($registry_proxy_configs)
+    {
+        $this->container['registry_proxy_configs'] = $registry_proxy_configs;
 
         return $this;
     }

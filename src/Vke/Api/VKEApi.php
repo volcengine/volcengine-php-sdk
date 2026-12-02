@@ -1618,68 +1618,6 @@ class VKEApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
-    public function forwardKubernetesApi($body = null)
-    {
-        list($response) = $this->forwardKubernetesApiWithHttpInfo($body);
-        return $response;
-    }
-
-    public function forwardKubernetesApiWithHttpInfo($body)
-    {
-        $returnType = '\Volcengine\Vke\Model\ForwardKubernetesApiResponse';
-        $request = $this->forwardKubernetesApiRequest($body);
-
-        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
-    }
-
-    public function forwardKubernetesApiAsync($body = null)
-    {
-        return $this->forwardKubernetesApiAsyncWithHttpInfo($body)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    public function forwardKubernetesApiAsyncWithHttpInfo($body)
-    {
-        $returnType = '\Volcengine\Vke\Model\ForwardKubernetesApiResponse';
-        $request = $this->forwardKubernetesApiRequest($body);
-        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
-    }
-
-    protected function forwardKubernetesApiRequest($body)
-    {
-        $resourcePath = '/ForwardKubernetesApi/2022-05-12/vke/post/application_json/';
-        $queryParams = [];
-        $httpBody = $body;
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json'],
-            ['application/json']
-        );
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-        if ($this->config->getHost()) {
-            $defaultHeaders['Host'] = $this->config->getHost();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headers
-        );
-
-        $paths = explode("/", $resourcePath);
-        $service = $paths[3];
-        $method = strtoupper($paths[4]);
-
-        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
-    }
-
     public function getGlobalDefaultDeleteOption($body = null)
     {
         list($response) = $this->getGlobalDefaultDeleteOptionWithHttpInfo($body);
@@ -3016,6 +2954,68 @@ class VKEApi
     protected function listTagsForResourcesRequest($body)
     {
         $resourcePath = '/ListTagsForResources/2022-05-12/vke/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listTasks($body = null)
+    {
+        list($response) = $this->listTasksWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listTasksWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vke\Model\ListTasksResponse';
+        $request = $this->listTasksRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listTasksAsync($body = null)
+    {
+        return $this->listTasksAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listTasksAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vke\Model\ListTasksResponse';
+        $request = $this->listTasksRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listTasksRequest($body)
+    {
+        $resourcePath = '/ListTasks/2022-05-12/vke/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 

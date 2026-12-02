@@ -134,8 +134,38 @@ class ItemForListSupportedResourceTypesOutput implements ModelInterface, ArrayAc
         return self::$getters;
     }
 
+    const RESOURCE_SCOPE_REGION = 'Region';
+    const RESOURCE_SCOPE_ZONE = 'Zone';
+    const RESOURCE_TYPE_ECS = 'Ecs';
+    const RESOURCE_TYPE_ZONE = 'Zone';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getResourceScopeAllowableValues()
+    {
+        return [
+            self::RESOURCE_SCOPE_REGION,
+            self::RESOURCE_SCOPE_ZONE,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getResourceTypeAllowableValues()
+    {
+        return [
+            self::RESOURCE_TYPE_ECS,
+            self::RESOURCE_TYPE_ZONE,
+        ];
+    }
     
 
     /**
@@ -167,6 +197,22 @@ class ItemForListSupportedResourceTypesOutput implements ModelInterface, ArrayAc
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getResourceScopeAllowableValues();
+        if (!is_null($this->container['resource_scope']) && !in_array($this->container['resource_scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'resource_scope', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getResourceTypeAllowableValues();
+        if (!is_null($this->container['resource_type']) && !in_array($this->container['resource_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'resource_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -202,6 +248,15 @@ class ItemForListSupportedResourceTypesOutput implements ModelInterface, ArrayAc
      */
     public function setResourceScope($resource_scope)
     {
+        $allowedValues = $this->getResourceScopeAllowableValues();
+        if (!is_null($resource_scope) && !in_array($resource_scope, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'resource_scope', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['resource_scope'] = $resource_scope;
 
         return $this;
@@ -250,6 +305,15 @@ class ItemForListSupportedResourceTypesOutput implements ModelInterface, ArrayAc
      */
     public function setResourceType($resource_type)
     {
+        $allowedValues = $this->getResourceTypeAllowableValues();
+        if (!is_null($resource_type) && !in_array($resource_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'resource_type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['resource_type'] = $resource_type;
 
         return $this;

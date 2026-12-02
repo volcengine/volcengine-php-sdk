@@ -149,8 +149,113 @@ class ItemForListSupportedAddonsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const CATEGORIES_MONITOR = 'Monitor';
+    const CATEGORIES_DNS = 'Dns';
+    const CATEGORIES_STORAGE = 'Storage';
+    const CATEGORIES_SCHEDULER = 'Scheduler';
+    const CATEGORIES_NETWORK = 'Network';
+    const CATEGORIES_SECURITY = 'Security';
+    const CATEGORIES_GPU = 'Gpu';
+    const CATEGORIES_IMAGE = 'Image';
+    const CATEGORIES_CORE = 'Core';
+    const CATEGORIES_SANDBOX = 'Sandbox';
+    const DEPLOY_MODE_MANAGED = 'Managed';
+    const DEPLOY_MODE_UNMANAGED = 'Unmanaged';
+    const DEPLOY_NODE_TYPES_NODE = 'Node';
+    const DEPLOY_NODE_TYPES_VIRTUAL_NODE = 'VirtualNode';
+    const DEPLOY_NODE_TYPES_EDGE_NODE = 'EdgeNode';
+    const NECESSARY_REQUIRED = 'Required';
+    const NECESSARY_RECOMMENDED = 'Recommended';
+    const NECESSARY_ON_DEMAND = 'OnDemand';
+    const POD_NETWORK_MODES_FLANNEL = 'Flannel';
+    const POD_NETWORK_MODES_VPC_CNI_SHARED = 'VpcCniShared';
+    const POD_NETWORK_MODES_VPC_CNI_HYBRID = 'VpcCniHybrid';
+    const POD_NETWORK_MODES_VPC_CNI_DEDICATED = 'VpcCniDedicated';
+    const POD_NETWORK_MODES_CALICO_BGP = 'CalicoBgp';
+    const POD_NETWORK_MODES_CALICO_VXLAN = 'CalicoVxlan';
+    const POD_NETWORK_MODES_CARMA = 'Carma';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCategoriesAllowableValues()
+    {
+        return [
+            self::CATEGORIES_MONITOR,
+            self::CATEGORIES_DNS,
+            self::CATEGORIES_STORAGE,
+            self::CATEGORIES_SCHEDULER,
+            self::CATEGORIES_NETWORK,
+            self::CATEGORIES_SECURITY,
+            self::CATEGORIES_GPU,
+            self::CATEGORIES_IMAGE,
+            self::CATEGORIES_CORE,
+            self::CATEGORIES_SANDBOX,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDeployModeAllowableValues()
+    {
+        return [
+            self::DEPLOY_MODE_MANAGED,
+            self::DEPLOY_MODE_UNMANAGED,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDeployNodeTypesAllowableValues()
+    {
+        return [
+            self::DEPLOY_NODE_TYPES_NODE,
+            self::DEPLOY_NODE_TYPES_VIRTUAL_NODE,
+            self::DEPLOY_NODE_TYPES_EDGE_NODE,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getNecessaryAllowableValues()
+    {
+        return [
+            self::NECESSARY_REQUIRED,
+            self::NECESSARY_RECOMMENDED,
+            self::NECESSARY_ON_DEMAND,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPodNetworkModesAllowableValues()
+    {
+        return [
+            self::POD_NETWORK_MODES_FLANNEL,
+            self::POD_NETWORK_MODES_VPC_CNI_SHARED,
+            self::POD_NETWORK_MODES_VPC_CNI_HYBRID,
+            self::POD_NETWORK_MODES_VPC_CNI_DEDICATED,
+            self::POD_NETWORK_MODES_CALICO_BGP,
+            self::POD_NETWORK_MODES_CALICO_VXLAN,
+            self::POD_NETWORK_MODES_CARMA,
+        ];
+    }
     
 
     /**
@@ -186,6 +291,22 @@ class ItemForListSupportedAddonsOutput implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        $allowedValues = $this->getDeployModeAllowableValues();
+        if (!is_null($this->container['deploy_mode']) && !in_array($this->container['deploy_mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'deploy_mode', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getNecessaryAllowableValues();
+        if (!is_null($this->container['necessary']) && !in_array($this->container['necessary'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'necessary', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -220,6 +341,15 @@ class ItemForListSupportedAddonsOutput implements ModelInterface, ArrayAccess
      */
     public function setCategories($categories)
     {
+        $allowedValues = $this->getCategoriesAllowableValues();
+        if (!is_null($categories) && array_diff($categories, $allowedValues)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'categories', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['categories'] = $categories;
 
         return $this;
@@ -244,6 +374,15 @@ class ItemForListSupportedAddonsOutput implements ModelInterface, ArrayAccess
      */
     public function setDeployMode($deploy_mode)
     {
+        $allowedValues = $this->getDeployModeAllowableValues();
+        if (!is_null($deploy_mode) && !in_array($deploy_mode, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'deploy_mode', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['deploy_mode'] = $deploy_mode;
 
         return $this;
@@ -268,6 +407,15 @@ class ItemForListSupportedAddonsOutput implements ModelInterface, ArrayAccess
      */
     public function setDeployNodeTypes($deploy_node_types)
     {
+        $allowedValues = $this->getDeployNodeTypesAllowableValues();
+        if (!is_null($deploy_node_types) && array_diff($deploy_node_types, $allowedValues)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'deploy_node_types', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['deploy_node_types'] = $deploy_node_types;
 
         return $this;
@@ -316,6 +464,15 @@ class ItemForListSupportedAddonsOutput implements ModelInterface, ArrayAccess
      */
     public function setNecessary($necessary)
     {
+        $allowedValues = $this->getNecessaryAllowableValues();
+        if (!is_null($necessary) && !in_array($necessary, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'necessary', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['necessary'] = $necessary;
 
         return $this;
@@ -340,6 +497,15 @@ class ItemForListSupportedAddonsOutput implements ModelInterface, ArrayAccess
      */
     public function setPodNetworkModes($pod_network_modes)
     {
+        $allowedValues = $this->getPodNetworkModesAllowableValues();
+        if (!is_null($pod_network_modes) && array_diff($pod_network_modes, $allowedValues)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'pod_network_modes', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['pod_network_modes'] = $pod_network_modes;
 
         return $this;

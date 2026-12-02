@@ -31,6 +31,7 @@ class ClusterConfigForListClustersOutput implements ModelInterface, ArrayAccess
         'api_server_endpoints' => '\Volcengine\Vke\Model\ApiServerEndpointsForListClustersOutput',
         'api_server_public_access_config' => '\Volcengine\Vke\Model\ApiServerPublicAccessConfigForListClustersOutput',
         'api_server_public_access_enabled' => 'bool',
+        'auto_upgrade_cluster_level' => 'bool',
         'ip_family' => 'string',
         'resource_public_access_default_enabled' => 'bool',
         'security_group_ids' => 'string[]',
@@ -47,6 +48,7 @@ class ClusterConfigForListClustersOutput implements ModelInterface, ArrayAccess
         'api_server_endpoints' => null,
         'api_server_public_access_config' => null,
         'api_server_public_access_enabled' => null,
+        'auto_upgrade_cluster_level' => null,
         'ip_family' => null,
         'resource_public_access_default_enabled' => null,
         'security_group_ids' => null,
@@ -84,6 +86,7 @@ class ClusterConfigForListClustersOutput implements ModelInterface, ArrayAccess
         'api_server_endpoints' => 'ApiServerEndpoints',
         'api_server_public_access_config' => 'ApiServerPublicAccessConfig',
         'api_server_public_access_enabled' => 'ApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level' => 'AutoUpgradeClusterLevel',
         'ip_family' => 'IpFamily',
         'resource_public_access_default_enabled' => 'ResourcePublicAccessDefaultEnabled',
         'security_group_ids' => 'SecurityGroupIds',
@@ -100,6 +103,7 @@ class ClusterConfigForListClustersOutput implements ModelInterface, ArrayAccess
         'api_server_endpoints' => 'setApiServerEndpoints',
         'api_server_public_access_config' => 'setApiServerPublicAccessConfig',
         'api_server_public_access_enabled' => 'setApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level' => 'setAutoUpgradeClusterLevel',
         'ip_family' => 'setIpFamily',
         'resource_public_access_default_enabled' => 'setResourcePublicAccessDefaultEnabled',
         'security_group_ids' => 'setSecurityGroupIds',
@@ -116,6 +120,7 @@ class ClusterConfigForListClustersOutput implements ModelInterface, ArrayAccess
         'api_server_endpoints' => 'getApiServerEndpoints',
         'api_server_public_access_config' => 'getApiServerPublicAccessConfig',
         'api_server_public_access_enabled' => 'getApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level' => 'getAutoUpgradeClusterLevel',
         'ip_family' => 'getIpFamily',
         'resource_public_access_default_enabled' => 'getResourcePublicAccessDefaultEnabled',
         'security_group_ids' => 'getSecurityGroupIds',
@@ -193,6 +198,7 @@ class ClusterConfigForListClustersOutput implements ModelInterface, ArrayAccess
         $this->container['api_server_endpoints'] = isset($data['api_server_endpoints']) ? $data['api_server_endpoints'] : null;
         $this->container['api_server_public_access_config'] = isset($data['api_server_public_access_config']) ? $data['api_server_public_access_config'] : null;
         $this->container['api_server_public_access_enabled'] = isset($data['api_server_public_access_enabled']) ? $data['api_server_public_access_enabled'] : null;
+        $this->container['auto_upgrade_cluster_level'] = isset($data['auto_upgrade_cluster_level']) ? $data['auto_upgrade_cluster_level'] : null;
         $this->container['ip_family'] = isset($data['ip_family']) ? $data['ip_family'] : null;
         $this->container['resource_public_access_default_enabled'] = isset($data['resource_public_access_default_enabled']) ? $data['resource_public_access_default_enabled'] : null;
         $this->container['security_group_ids'] = isset($data['security_group_ids']) ? $data['security_group_ids'] : null;
@@ -300,6 +306,30 @@ class ClusterConfigForListClustersOutput implements ModelInterface, ArrayAccess
     public function setApiServerPublicAccessEnabled($api_server_public_access_enabled)
     {
         $this->container['api_server_public_access_enabled'] = $api_server_public_access_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets auto_upgrade_cluster_level
+     *
+     * @return bool
+     */
+    public function getAutoUpgradeClusterLevel()
+    {
+        return $this->container['auto_upgrade_cluster_level'];
+    }
+
+    /**
+     * Sets auto_upgrade_cluster_level
+     *
+     * @param bool $auto_upgrade_cluster_level auto_upgrade_cluster_level
+     *
+     * @return $this
+     */
+    public function setAutoUpgradeClusterLevel($auto_upgrade_cluster_level)
+    {
+        $this->container['auto_upgrade_cluster_level'] = $auto_upgrade_cluster_level;
 
         return $this;
     }

@@ -29,6 +29,7 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'cluster_id' => 'string',
+        'ip_address_type' => 'string',
         'type' => 'string',
         'valid_duration' => 'int'
     ];
@@ -40,6 +41,7 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'cluster_id' => null,
+        'ip_address_type' => null,
         'type' => null,
         'valid_duration' => 'int32'
     ];
@@ -72,6 +74,7 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'cluster_id' => 'ClusterId',
+        'ip_address_type' => 'IpAddressType',
         'type' => 'Type',
         'valid_duration' => 'ValidDuration'
     ];
@@ -83,6 +86,7 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'cluster_id' => 'setClusterId',
+        'ip_address_type' => 'setIpAddressType',
         'type' => 'setType',
         'valid_duration' => 'setValidDuration'
     ];
@@ -94,6 +98,7 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'cluster_id' => 'getClusterId',
+        'ip_address_type' => 'getIpAddressType',
         'type' => 'getType',
         'valid_duration' => 'getValidDuration'
     ];
@@ -129,11 +134,26 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const IP_ADDRESS_TYPE_IPV4 = 'Ipv4';
+    const IP_ADDRESS_TYPE_IPV6 = 'Ipv6';
     const TYPE__PUBLIC = 'Public';
     const TYPE__PRIVATE = 'Private';
     const TYPE_TARGET_CLUSTER = 'TargetCluster';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getIpAddressTypeAllowableValues()
+    {
+        return [
+            self::IP_ADDRESS_TYPE_IPV4,
+            self::IP_ADDRESS_TYPE_IPV6,
+        ];
+    }
     
     /**
      * Gets allowable values of the enum
@@ -166,6 +186,7 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['cluster_id'] = isset($data['cluster_id']) ? $data['cluster_id'] : null;
+        $this->container['ip_address_type'] = isset($data['ip_address_type']) ? $data['ip_address_type'] : null;
         $this->container['type'] = isset($data['type']) ? $data['type'] : null;
         $this->container['valid_duration'] = isset($data['valid_duration']) ? $data['valid_duration'] : null;
     }
@@ -182,9 +203,14 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
         if ($this->container['cluster_id'] === null) {
             $invalidProperties[] = "'cluster_id' can't be null";
         }
-        if ($this->container['type'] === null) {
-            $invalidProperties[] = "'type' can't be null";
+        $allowedValues = $this->getIpAddressTypeAllowableValues();
+        if (!is_null($this->container['ip_address_type']) && !in_array($this->container['ip_address_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'ip_address_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
         }
+
         $allowedValues = $this->getTypeAllowableValues();
         if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -233,6 +259,39 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets ip_address_type
+     *
+     * @return string
+     */
+    public function getIpAddressType()
+    {
+        return $this->container['ip_address_type'];
+    }
+
+    /**
+     * Sets ip_address_type
+     *
+     * @param string $ip_address_type ip_address_type
+     *
+     * @return $this
+     */
+    public function setIpAddressType($ip_address_type)
+    {
+        $allowedValues = $this->getIpAddressTypeAllowableValues();
+        if (!is_null($ip_address_type) && !in_array($ip_address_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'ip_address_type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['ip_address_type'] = $ip_address_type;
+
+        return $this;
+    }
+
+    /**
      * Gets type
      *
      * @return string
@@ -252,7 +311,7 @@ class CreateKubeconfigRequest implements ModelInterface, ArrayAccess
     public function setType($type)
     {
         $allowedValues = $this->getTypeAllowableValues();
-        if (!in_array($type, $allowedValues, true)) {
+        if (!is_null($type) && !in_array($type, $allowedValues, true)) {
             throw new \InvalidArgumentException(
                 sprintf(
                     "Invalid value for 'type', must be one of '%s'",
