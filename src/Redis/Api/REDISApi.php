@@ -2486,6 +2486,68 @@ class REDISApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function describeDBInstanceSSL($body = null)
+    {
+        list($response) = $this->describeDBInstanceSSLWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeDBInstanceSSLWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\DescribeDBInstanceSSLResponse';
+        $request = $this->describeDBInstanceSSLRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeDBInstanceSSLAsync($body = null)
+    {
+        return $this->describeDBInstanceSSLAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeDBInstanceSSLAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\DescribeDBInstanceSSLResponse';
+        $request = $this->describeDBInstanceSSLRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeDBInstanceSSLRequest($body)
+    {
+        $resourcePath = '/DescribeDBInstanceSSL/2020-12-07/redis/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function describeDBInstanceShards($body = null)
     {
         list($response) = $this->describeDBInstanceShardsWithHttpInfo($body);
@@ -3850,6 +3912,68 @@ class REDISApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function disableDBInstanceSSL($body = null)
+    {
+        list($response) = $this->disableDBInstanceSSLWithHttpInfo($body);
+        return $response;
+    }
+
+    public function disableDBInstanceSSLWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\DisableDBInstanceSSLResponse';
+        $request = $this->disableDBInstanceSSLRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function disableDBInstanceSSLAsync($body = null)
+    {
+        return $this->disableDBInstanceSSLAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function disableDBInstanceSSLAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\DisableDBInstanceSSLResponse';
+        $request = $this->disableDBInstanceSSLRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function disableDBInstanceSSLRequest($body)
+    {
+        $resourcePath = '/DisableDBInstanceSSL/2020-12-07/redis/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function disassociateAllowList($body = null)
     {
         list($response) = $this->disassociateAllowListWithHttpInfo($body);
@@ -3912,6 +4036,68 @@ class REDISApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function downloadDBInstanceSSLCertificate($body = null)
+    {
+        list($response) = $this->downloadDBInstanceSSLCertificateWithHttpInfo($body);
+        return $response;
+    }
+
+    public function downloadDBInstanceSSLCertificateWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\DownloadDBInstanceSSLCertificateResponse';
+        $request = $this->downloadDBInstanceSSLCertificateRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function downloadDBInstanceSSLCertificateAsync($body = null)
+    {
+        return $this->downloadDBInstanceSSLCertificateAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function downloadDBInstanceSSLCertificateAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\DownloadDBInstanceSSLCertificateResponse';
+        $request = $this->downloadDBInstanceSSLCertificateRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function downloadDBInstanceSSLCertificateRequest($body)
+    {
+        $resourcePath = '/DownloadDBInstanceSSLCertificate/2020-12-07/redis/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function enableDBInstanceHA($body = null)
     {
         list($response) = $this->enableDBInstanceHAWithHttpInfo($body);
@@ -3946,6 +4132,68 @@ class REDISApi
     protected function enableDBInstanceHARequest($body)
     {
         $resourcePath = '/EnableDBInstanceHA/2020-12-07/redis/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function enableDBInstanceSSL($body = null)
+    {
+        list($response) = $this->enableDBInstanceSSLWithHttpInfo($body);
+        return $response;
+    }
+
+    public function enableDBInstanceSSLWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\EnableDBInstanceSSLResponse';
+        $request = $this->enableDBInstanceSSLRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function enableDBInstanceSSLAsync($body = null)
+    {
+        return $this->enableDBInstanceSSLAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function enableDBInstanceSSLAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\EnableDBInstanceSSLResponse';
+        $request = $this->enableDBInstanceSSLRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function enableDBInstanceSSLRequest($body)
+    {
+        $resourcePath = '/EnableDBInstanceSSL/2020-12-07/redis/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -5400,6 +5648,68 @@ class REDISApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function modifyDBInstanceTLSMinVersion($body = null)
+    {
+        list($response) = $this->modifyDBInstanceTLSMinVersionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyDBInstanceTLSMinVersionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\ModifyDBInstanceTLSMinVersionResponse';
+        $request = $this->modifyDBInstanceTLSMinVersionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyDBInstanceTLSMinVersionAsync($body = null)
+    {
+        return $this->modifyDBInstanceTLSMinVersionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyDBInstanceTLSMinVersionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\ModifyDBInstanceTLSMinVersionResponse';
+        $request = $this->modifyDBInstanceTLSMinVersionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyDBInstanceTLSMinVersionRequest($body)
+    {
+        $resourcePath = '/ModifyDBInstanceTLSMinVersion/2020-12-07/redis/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function modifyDBInstanceVisitAddress($body = null)
     {
         list($response) = $this->modifyDBInstanceVisitAddressWithHttpInfo($body);
@@ -5868,6 +6178,68 @@ class REDISApi
     protected function removeTagsFromResourceRequest($body)
     {
         $resourcePath = '/RemoveTagsFromResource/2020-12-07/redis/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function renewDBInstanceSSLCertificate($body = null)
+    {
+        list($response) = $this->renewDBInstanceSSLCertificateWithHttpInfo($body);
+        return $response;
+    }
+
+    public function renewDBInstanceSSLCertificateWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\RenewDBInstanceSSLCertificateResponse';
+        $request = $this->renewDBInstanceSSLCertificateRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function renewDBInstanceSSLCertificateAsync($body = null)
+    {
+        return $this->renewDBInstanceSSLCertificateAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function renewDBInstanceSSLCertificateAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Redis\Model\RenewDBInstanceSSLCertificateResponse';
+        $request = $this->renewDBInstanceSSLCertificateRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function renewDBInstanceSSLCertificateRequest($body)
+    {
+        $resourcePath = '/RenewDBInstanceSSLCertificate/2020-12-07/redis/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
