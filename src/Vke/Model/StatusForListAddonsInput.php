@@ -140,6 +140,7 @@ class StatusForListAddonsInput implements ModelInterface, ArrayAccess
     const PHASE_CREATING = 'Creating';
     const PHASE_DELETING = 'Deleting';
     const PHASE_UPDATING = 'Updating';
+    const PHASE_NONE = 'None';
     
 
     
@@ -178,6 +179,7 @@ class StatusForListAddonsInput implements ModelInterface, ArrayAccess
             self::PHASE_CREATING,
             self::PHASE_DELETING,
             self::PHASE_UPDATING,
+            self::PHASE_NONE,
         ];
     }
     

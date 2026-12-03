@@ -30,7 +30,9 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     protected static $swaggerTypes = [
         'api_server_public_access_config' => '\Volcengine\Vke\Model\ApiServerPublicAccessConfigForUpdateClusterConfigInput',
         'api_server_public_access_enabled' => 'bool',
+        'auto_upgrade_cluster_level' => 'bool',
         'cluster_connector_config_request' => '\Volcengine\Vke\Model\ClusterConnectorConfigRequestForUpdateClusterConfigInput',
+        'cluster_level' => 'string',
         'resource_public_access_default_enabled' => 'bool',
         'subnet_ids' => 'string[]'
     ];
@@ -43,7 +45,9 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     protected static $swaggerFormats = [
         'api_server_public_access_config' => null,
         'api_server_public_access_enabled' => null,
+        'auto_upgrade_cluster_level' => null,
         'cluster_connector_config_request' => null,
+        'cluster_level' => null,
         'resource_public_access_default_enabled' => null,
         'subnet_ids' => null
     ];
@@ -77,7 +81,9 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     protected static $attributeMap = [
         'api_server_public_access_config' => 'ApiServerPublicAccessConfig',
         'api_server_public_access_enabled' => 'ApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level' => 'AutoUpgradeClusterLevel',
         'cluster_connector_config_request' => 'ClusterConnectorConfigRequest',
+        'cluster_level' => 'ClusterLevel',
         'resource_public_access_default_enabled' => 'ResourcePublicAccessDefaultEnabled',
         'subnet_ids' => 'SubnetIds'
     ];
@@ -90,7 +96,9 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     protected static $setters = [
         'api_server_public_access_config' => 'setApiServerPublicAccessConfig',
         'api_server_public_access_enabled' => 'setApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level' => 'setAutoUpgradeClusterLevel',
         'cluster_connector_config_request' => 'setClusterConnectorConfigRequest',
+        'cluster_level' => 'setClusterLevel',
         'resource_public_access_default_enabled' => 'setResourcePublicAccessDefaultEnabled',
         'subnet_ids' => 'setSubnetIds'
     ];
@@ -103,7 +111,9 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     protected static $getters = [
         'api_server_public_access_config' => 'getApiServerPublicAccessConfig',
         'api_server_public_access_enabled' => 'getApiServerPublicAccessEnabled',
+        'auto_upgrade_cluster_level' => 'getAutoUpgradeClusterLevel',
         'cluster_connector_config_request' => 'getClusterConnectorConfigRequest',
+        'cluster_level' => 'getClusterLevel',
         'resource_public_access_default_enabled' => 'getResourcePublicAccessDefaultEnabled',
         'subnet_ids' => 'getSubnetIds'
     ];
@@ -139,8 +149,37 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
+    const CLUSTER_LEVEL_PROFESSIONAL = 'Professional';
+    const CLUSTER_LEVEL_PLATINUM = 'Platinum';
+    const CLUSTER_LEVEL_L = 'L';
+    const CLUSTER_LEVEL_XL = 'XL';
+    const CLUSTER_LEVEL__2_XL = '2XL';
+    const CLUSTER_LEVEL__4_XL = '4XL';
+    const CLUSTER_LEVEL__8_XL = '8XL';
+    const CLUSTER_LEVEL__12_XL = '12XL';
+    const CLUSTER_LEVEL__16_XL = '16XL';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getClusterLevelAllowableValues()
+    {
+        return [
+            self::CLUSTER_LEVEL_PROFESSIONAL,
+            self::CLUSTER_LEVEL_PLATINUM,
+            self::CLUSTER_LEVEL_L,
+            self::CLUSTER_LEVEL_XL,
+            self::CLUSTER_LEVEL__2_XL,
+            self::CLUSTER_LEVEL__4_XL,
+            self::CLUSTER_LEVEL__8_XL,
+            self::CLUSTER_LEVEL__12_XL,
+            self::CLUSTER_LEVEL__16_XL,
+        ];
+    }
     
 
     /**
@@ -160,7 +199,9 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     {
         $this->container['api_server_public_access_config'] = isset($data['api_server_public_access_config']) ? $data['api_server_public_access_config'] : null;
         $this->container['api_server_public_access_enabled'] = isset($data['api_server_public_access_enabled']) ? $data['api_server_public_access_enabled'] : null;
+        $this->container['auto_upgrade_cluster_level'] = isset($data['auto_upgrade_cluster_level']) ? $data['auto_upgrade_cluster_level'] : null;
         $this->container['cluster_connector_config_request'] = isset($data['cluster_connector_config_request']) ? $data['cluster_connector_config_request'] : null;
+        $this->container['cluster_level'] = isset($data['cluster_level']) ? $data['cluster_level'] : null;
         $this->container['resource_public_access_default_enabled'] = isset($data['resource_public_access_default_enabled']) ? $data['resource_public_access_default_enabled'] : null;
         $this->container['subnet_ids'] = isset($data['subnet_ids']) ? $data['subnet_ids'] : null;
     }
@@ -173,6 +214,14 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getClusterLevelAllowableValues();
+        if (!is_null($this->container['cluster_level']) && !in_array($this->container['cluster_level'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'cluster_level', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -238,6 +287,30 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     }
 
     /**
+     * Gets auto_upgrade_cluster_level
+     *
+     * @return bool
+     */
+    public function getAutoUpgradeClusterLevel()
+    {
+        return $this->container['auto_upgrade_cluster_level'];
+    }
+
+    /**
+     * Sets auto_upgrade_cluster_level
+     *
+     * @param bool $auto_upgrade_cluster_level auto_upgrade_cluster_level
+     *
+     * @return $this
+     */
+    public function setAutoUpgradeClusterLevel($auto_upgrade_cluster_level)
+    {
+        $this->container['auto_upgrade_cluster_level'] = $auto_upgrade_cluster_level;
+
+        return $this;
+    }
+
+    /**
      * Gets cluster_connector_config_request
      *
      * @return \Volcengine\Vke\Model\ClusterConnectorConfigRequestForUpdateClusterConfigInput
@@ -257,6 +330,39 @@ class ClusterConfigForUpdateClusterConfigInput implements ModelInterface, ArrayA
     public function setClusterConnectorConfigRequest($cluster_connector_config_request)
     {
         $this->container['cluster_connector_config_request'] = $cluster_connector_config_request;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_level
+     *
+     * @return string
+     */
+    public function getClusterLevel()
+    {
+        return $this->container['cluster_level'];
+    }
+
+    /**
+     * Sets cluster_level
+     *
+     * @param string $cluster_level cluster_level
+     *
+     * @return $this
+     */
+    public function setClusterLevel($cluster_level)
+    {
+        $allowedValues = $this->getClusterLevelAllowableValues();
+        if (!is_null($cluster_level) && !in_array($cluster_level, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'cluster_level', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['cluster_level'] = $cluster_level;
 
         return $this;
     }

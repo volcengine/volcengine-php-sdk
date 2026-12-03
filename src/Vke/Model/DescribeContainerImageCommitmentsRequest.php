@@ -28,8 +28,9 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'instance_id' => 'string',
         'instance_ids' => 'string',
-        'max_results' => 'string',
+        'max_results' => 'int',
         'next_token' => 'string',
         'task_ids' => 'string[]',
         'task_status' => 'string'
@@ -41,8 +42,9 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'instance_id' => null,
         'instance_ids' => null,
-        'max_results' => null,
+        'max_results' => 'int64',
         'next_token' => null,
         'task_ids' => null,
         'task_status' => null
@@ -75,6 +77,7 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
      * @var string[]
      */
     protected static $attributeMap = [
+        'instance_id' => 'InstanceId',
         'instance_ids' => 'InstanceIds',
         'max_results' => 'MaxResults',
         'next_token' => 'NextToken',
@@ -88,6 +91,7 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
      * @var string[]
      */
     protected static $setters = [
+        'instance_id' => 'setInstanceId',
         'instance_ids' => 'setInstanceIds',
         'max_results' => 'setMaxResults',
         'next_token' => 'setNextToken',
@@ -101,6 +105,7 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
      * @var string[]
      */
     protected static $getters = [
+        'instance_id' => 'getInstanceId',
         'instance_ids' => 'getInstanceIds',
         'max_results' => 'getMaxResults',
         'next_token' => 'getNextToken',
@@ -158,6 +163,7 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
      */
     public function __construct($data = null)
     {
+        $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
         $this->container['instance_ids'] = isset($data['instance_ids']) ? $data['instance_ids'] : null;
         $this->container['max_results'] = isset($data['max_results']) ? $data['max_results'] : null;
         $this->container['next_token'] = isset($data['next_token']) ? $data['next_token'] : null;
@@ -190,6 +196,30 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
 
 
     /**
+     * Gets instance_id
+     *
+     * @return string
+     */
+    public function getInstanceId()
+    {
+        return $this->container['instance_id'];
+    }
+
+    /**
+     * Sets instance_id
+     *
+     * @param string $instance_id instance_id
+     *
+     * @return $this
+     */
+    public function setInstanceId($instance_id)
+    {
+        $this->container['instance_id'] = $instance_id;
+
+        return $this;
+    }
+
+    /**
      * Gets instance_ids
      *
      * @return string
@@ -216,7 +246,7 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
     /**
      * Gets max_results
      *
-     * @return string
+     * @return int
      */
     public function getMaxResults()
     {
@@ -226,7 +256,7 @@ class DescribeContainerImageCommitmentsRequest implements ModelInterface, ArrayA
     /**
      * Sets max_results
      *
-     * @param string $max_results max_results
+     * @param int $max_results max_results
      *
      * @return $this
      */

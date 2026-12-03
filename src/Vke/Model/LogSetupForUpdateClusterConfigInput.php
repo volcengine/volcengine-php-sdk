@@ -136,6 +136,7 @@ class LogSetupForUpdateClusterConfigInput implements ModelInterface, ArrayAccess
     const LOG_TYPE_CLOUD_CONTROLLER_MANAGER = 'CloudControllerManager';
     const LOG_TYPE_ETCD = 'Etcd';
     const LOG_TYPE_CLUSTER_AUTOSCALER = 'ClusterAutoscaler';
+    const LOG_TYPE_KARPENTER = 'Karpenter';
     
 
     
@@ -154,6 +155,7 @@ class LogSetupForUpdateClusterConfigInput implements ModelInterface, ArrayAccess
             self::LOG_TYPE_CLOUD_CONTROLLER_MANAGER,
             self::LOG_TYPE_ETCD,
             self::LOG_TYPE_CLUSTER_AUTOSCALER,
+            self::LOG_TYPE_KARPENTER,
         ];
     }
     

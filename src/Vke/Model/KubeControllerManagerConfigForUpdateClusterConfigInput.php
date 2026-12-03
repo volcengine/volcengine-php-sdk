@@ -28,9 +28,19 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'concurrent_cron_job_syncs' => 'int',
+        'concurrent_ephemeral_volume_syncs' => 'int',
         'concurrent_horizontal_pod_autoscaler_syncs' => 'int',
+        'concurrent_job_syncs' => 'int',
+        'concurrent_resource_quota_syncs' => 'int',
+        'concurrent_service_account_token_syncs' => 'int',
         'concurrent_ttl_after_finished_syncs' => 'int',
+        'endpoint_slice_updates_batch_period' => 'string',
+        'endpoint_updates_batch_period' => 'string',
         'feature_gates' => '\Volcengine\Vke\Model\ConvertFeatureGatesForUpdateClusterConfigInput',
+        'horizontal_pod_autoscaler_cpu_initialization_period' => 'string',
+        'horizontal_pod_autoscaler_downscale_stabilization' => 'string',
+        'horizontal_pod_autoscaler_initial_readiness_delay' => 'string',
         'horizontal_pod_autoscaler_sync_period' => 'string',
         'horizontal_pod_autoscaler_tolerance' => 'double',
         'kube_api_burst' => 'int',
@@ -38,6 +48,8 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
         'large_cluster_size_threshold' => 'int',
         'node_eviction_rate' => 'double',
         'node_monitor_grace_period' => 'int',
+        'node_startup_grace_period' => 'string',
+        'resource_quota_sync_period' => 'string',
         'secondary_node_eviction_rate' => 'double',
         'terminated_pod_gc_threshold' => 'int',
         'unhealthy_zone_threshold' => 'double'
@@ -49,9 +61,19 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'concurrent_cron_job_syncs' => 'int32',
+        'concurrent_ephemeral_volume_syncs' => 'int32',
         'concurrent_horizontal_pod_autoscaler_syncs' => 'int32',
+        'concurrent_job_syncs' => 'int32',
+        'concurrent_resource_quota_syncs' => 'int32',
+        'concurrent_service_account_token_syncs' => 'int32',
         'concurrent_ttl_after_finished_syncs' => 'int32',
+        'endpoint_slice_updates_batch_period' => null,
+        'endpoint_updates_batch_period' => null,
         'feature_gates' => null,
+        'horizontal_pod_autoscaler_cpu_initialization_period' => null,
+        'horizontal_pod_autoscaler_downscale_stabilization' => null,
+        'horizontal_pod_autoscaler_initial_readiness_delay' => null,
         'horizontal_pod_autoscaler_sync_period' => null,
         'horizontal_pod_autoscaler_tolerance' => 'double',
         'kube_api_burst' => 'int32',
@@ -59,6 +81,8 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
         'large_cluster_size_threshold' => 'int32',
         'node_eviction_rate' => 'double',
         'node_monitor_grace_period' => 'int32',
+        'node_startup_grace_period' => null,
+        'resource_quota_sync_period' => null,
         'secondary_node_eviction_rate' => 'double',
         'terminated_pod_gc_threshold' => 'int32',
         'unhealthy_zone_threshold' => 'double'
@@ -91,9 +115,19 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
      * @var string[]
      */
     protected static $attributeMap = [
+        'concurrent_cron_job_syncs' => 'ConcurrentCronJobSyncs',
+        'concurrent_ephemeral_volume_syncs' => 'ConcurrentEphemeralVolumeSyncs',
         'concurrent_horizontal_pod_autoscaler_syncs' => 'ConcurrentHorizontalPodAutoscalerSyncs',
+        'concurrent_job_syncs' => 'ConcurrentJobSyncs',
+        'concurrent_resource_quota_syncs' => 'ConcurrentResourceQuotaSyncs',
+        'concurrent_service_account_token_syncs' => 'ConcurrentServiceAccountTokenSyncs',
         'concurrent_ttl_after_finished_syncs' => 'ConcurrentTTLAfterFinishedSyncs',
+        'endpoint_slice_updates_batch_period' => 'EndpointSliceUpdatesBatchPeriod',
+        'endpoint_updates_batch_period' => 'EndpointUpdatesBatchPeriod',
         'feature_gates' => 'FeatureGates',
+        'horizontal_pod_autoscaler_cpu_initialization_period' => 'HorizontalPodAutoscalerCpuInitializationPeriod',
+        'horizontal_pod_autoscaler_downscale_stabilization' => 'HorizontalPodAutoscalerDownscaleStabilization',
+        'horizontal_pod_autoscaler_initial_readiness_delay' => 'HorizontalPodAutoscalerInitialReadinessDelay',
         'horizontal_pod_autoscaler_sync_period' => 'HorizontalPodAutoscalerSyncPeriod',
         'horizontal_pod_autoscaler_tolerance' => 'HorizontalPodAutoscalerTolerance',
         'kube_api_burst' => 'KubeApiBurst',
@@ -101,6 +135,8 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
         'large_cluster_size_threshold' => 'LargeClusterSizeThreshold',
         'node_eviction_rate' => 'NodeEvictionRate',
         'node_monitor_grace_period' => 'NodeMonitorGracePeriod',
+        'node_startup_grace_period' => 'NodeStartupGracePeriod',
+        'resource_quota_sync_period' => 'ResourceQuotaSyncPeriod',
         'secondary_node_eviction_rate' => 'SecondaryNodeEvictionRate',
         'terminated_pod_gc_threshold' => 'TerminatedPodGCThreshold',
         'unhealthy_zone_threshold' => 'UnhealthyZoneThreshold'
@@ -112,9 +148,19 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
      * @var string[]
      */
     protected static $setters = [
+        'concurrent_cron_job_syncs' => 'setConcurrentCronJobSyncs',
+        'concurrent_ephemeral_volume_syncs' => 'setConcurrentEphemeralVolumeSyncs',
         'concurrent_horizontal_pod_autoscaler_syncs' => 'setConcurrentHorizontalPodAutoscalerSyncs',
+        'concurrent_job_syncs' => 'setConcurrentJobSyncs',
+        'concurrent_resource_quota_syncs' => 'setConcurrentResourceQuotaSyncs',
+        'concurrent_service_account_token_syncs' => 'setConcurrentServiceAccountTokenSyncs',
         'concurrent_ttl_after_finished_syncs' => 'setConcurrentTtlAfterFinishedSyncs',
+        'endpoint_slice_updates_batch_period' => 'setEndpointSliceUpdatesBatchPeriod',
+        'endpoint_updates_batch_period' => 'setEndpointUpdatesBatchPeriod',
         'feature_gates' => 'setFeatureGates',
+        'horizontal_pod_autoscaler_cpu_initialization_period' => 'setHorizontalPodAutoscalerCpuInitializationPeriod',
+        'horizontal_pod_autoscaler_downscale_stabilization' => 'setHorizontalPodAutoscalerDownscaleStabilization',
+        'horizontal_pod_autoscaler_initial_readiness_delay' => 'setHorizontalPodAutoscalerInitialReadinessDelay',
         'horizontal_pod_autoscaler_sync_period' => 'setHorizontalPodAutoscalerSyncPeriod',
         'horizontal_pod_autoscaler_tolerance' => 'setHorizontalPodAutoscalerTolerance',
         'kube_api_burst' => 'setKubeApiBurst',
@@ -122,6 +168,8 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
         'large_cluster_size_threshold' => 'setLargeClusterSizeThreshold',
         'node_eviction_rate' => 'setNodeEvictionRate',
         'node_monitor_grace_period' => 'setNodeMonitorGracePeriod',
+        'node_startup_grace_period' => 'setNodeStartupGracePeriod',
+        'resource_quota_sync_period' => 'setResourceQuotaSyncPeriod',
         'secondary_node_eviction_rate' => 'setSecondaryNodeEvictionRate',
         'terminated_pod_gc_threshold' => 'setTerminatedPodGcThreshold',
         'unhealthy_zone_threshold' => 'setUnhealthyZoneThreshold'
@@ -133,9 +181,19 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
      * @var string[]
      */
     protected static $getters = [
+        'concurrent_cron_job_syncs' => 'getConcurrentCronJobSyncs',
+        'concurrent_ephemeral_volume_syncs' => 'getConcurrentEphemeralVolumeSyncs',
         'concurrent_horizontal_pod_autoscaler_syncs' => 'getConcurrentHorizontalPodAutoscalerSyncs',
+        'concurrent_job_syncs' => 'getConcurrentJobSyncs',
+        'concurrent_resource_quota_syncs' => 'getConcurrentResourceQuotaSyncs',
+        'concurrent_service_account_token_syncs' => 'getConcurrentServiceAccountTokenSyncs',
         'concurrent_ttl_after_finished_syncs' => 'getConcurrentTtlAfterFinishedSyncs',
+        'endpoint_slice_updates_batch_period' => 'getEndpointSliceUpdatesBatchPeriod',
+        'endpoint_updates_batch_period' => 'getEndpointUpdatesBatchPeriod',
         'feature_gates' => 'getFeatureGates',
+        'horizontal_pod_autoscaler_cpu_initialization_period' => 'getHorizontalPodAutoscalerCpuInitializationPeriod',
+        'horizontal_pod_autoscaler_downscale_stabilization' => 'getHorizontalPodAutoscalerDownscaleStabilization',
+        'horizontal_pod_autoscaler_initial_readiness_delay' => 'getHorizontalPodAutoscalerInitialReadinessDelay',
         'horizontal_pod_autoscaler_sync_period' => 'getHorizontalPodAutoscalerSyncPeriod',
         'horizontal_pod_autoscaler_tolerance' => 'getHorizontalPodAutoscalerTolerance',
         'kube_api_burst' => 'getKubeApiBurst',
@@ -143,6 +201,8 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
         'large_cluster_size_threshold' => 'getLargeClusterSizeThreshold',
         'node_eviction_rate' => 'getNodeEvictionRate',
         'node_monitor_grace_period' => 'getNodeMonitorGracePeriod',
+        'node_startup_grace_period' => 'getNodeStartupGracePeriod',
+        'resource_quota_sync_period' => 'getResourceQuotaSyncPeriod',
         'secondary_node_eviction_rate' => 'getSecondaryNodeEvictionRate',
         'terminated_pod_gc_threshold' => 'getTerminatedPodGcThreshold',
         'unhealthy_zone_threshold' => 'getUnhealthyZoneThreshold'
@@ -198,9 +258,19 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
      */
     public function __construct($data = null)
     {
+        $this->container['concurrent_cron_job_syncs'] = isset($data['concurrent_cron_job_syncs']) ? $data['concurrent_cron_job_syncs'] : null;
+        $this->container['concurrent_ephemeral_volume_syncs'] = isset($data['concurrent_ephemeral_volume_syncs']) ? $data['concurrent_ephemeral_volume_syncs'] : null;
         $this->container['concurrent_horizontal_pod_autoscaler_syncs'] = isset($data['concurrent_horizontal_pod_autoscaler_syncs']) ? $data['concurrent_horizontal_pod_autoscaler_syncs'] : null;
+        $this->container['concurrent_job_syncs'] = isset($data['concurrent_job_syncs']) ? $data['concurrent_job_syncs'] : null;
+        $this->container['concurrent_resource_quota_syncs'] = isset($data['concurrent_resource_quota_syncs']) ? $data['concurrent_resource_quota_syncs'] : null;
+        $this->container['concurrent_service_account_token_syncs'] = isset($data['concurrent_service_account_token_syncs']) ? $data['concurrent_service_account_token_syncs'] : null;
         $this->container['concurrent_ttl_after_finished_syncs'] = isset($data['concurrent_ttl_after_finished_syncs']) ? $data['concurrent_ttl_after_finished_syncs'] : null;
+        $this->container['endpoint_slice_updates_batch_period'] = isset($data['endpoint_slice_updates_batch_period']) ? $data['endpoint_slice_updates_batch_period'] : null;
+        $this->container['endpoint_updates_batch_period'] = isset($data['endpoint_updates_batch_period']) ? $data['endpoint_updates_batch_period'] : null;
         $this->container['feature_gates'] = isset($data['feature_gates']) ? $data['feature_gates'] : null;
+        $this->container['horizontal_pod_autoscaler_cpu_initialization_period'] = isset($data['horizontal_pod_autoscaler_cpu_initialization_period']) ? $data['horizontal_pod_autoscaler_cpu_initialization_period'] : null;
+        $this->container['horizontal_pod_autoscaler_downscale_stabilization'] = isset($data['horizontal_pod_autoscaler_downscale_stabilization']) ? $data['horizontal_pod_autoscaler_downscale_stabilization'] : null;
+        $this->container['horizontal_pod_autoscaler_initial_readiness_delay'] = isset($data['horizontal_pod_autoscaler_initial_readiness_delay']) ? $data['horizontal_pod_autoscaler_initial_readiness_delay'] : null;
         $this->container['horizontal_pod_autoscaler_sync_period'] = isset($data['horizontal_pod_autoscaler_sync_period']) ? $data['horizontal_pod_autoscaler_sync_period'] : null;
         $this->container['horizontal_pod_autoscaler_tolerance'] = isset($data['horizontal_pod_autoscaler_tolerance']) ? $data['horizontal_pod_autoscaler_tolerance'] : null;
         $this->container['kube_api_burst'] = isset($data['kube_api_burst']) ? $data['kube_api_burst'] : null;
@@ -208,6 +278,8 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
         $this->container['large_cluster_size_threshold'] = isset($data['large_cluster_size_threshold']) ? $data['large_cluster_size_threshold'] : null;
         $this->container['node_eviction_rate'] = isset($data['node_eviction_rate']) ? $data['node_eviction_rate'] : null;
         $this->container['node_monitor_grace_period'] = isset($data['node_monitor_grace_period']) ? $data['node_monitor_grace_period'] : null;
+        $this->container['node_startup_grace_period'] = isset($data['node_startup_grace_period']) ? $data['node_startup_grace_period'] : null;
+        $this->container['resource_quota_sync_period'] = isset($data['resource_quota_sync_period']) ? $data['resource_quota_sync_period'] : null;
         $this->container['secondary_node_eviction_rate'] = isset($data['secondary_node_eviction_rate']) ? $data['secondary_node_eviction_rate'] : null;
         $this->container['terminated_pod_gc_threshold'] = isset($data['terminated_pod_gc_threshold']) ? $data['terminated_pod_gc_threshold'] : null;
         $this->container['unhealthy_zone_threshold'] = isset($data['unhealthy_zone_threshold']) ? $data['unhealthy_zone_threshold'] : null;
@@ -238,6 +310,54 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
 
 
     /**
+     * Gets concurrent_cron_job_syncs
+     *
+     * @return int
+     */
+    public function getConcurrentCronJobSyncs()
+    {
+        return $this->container['concurrent_cron_job_syncs'];
+    }
+
+    /**
+     * Sets concurrent_cron_job_syncs
+     *
+     * @param int $concurrent_cron_job_syncs concurrent_cron_job_syncs
+     *
+     * @return $this
+     */
+    public function setConcurrentCronJobSyncs($concurrent_cron_job_syncs)
+    {
+        $this->container['concurrent_cron_job_syncs'] = $concurrent_cron_job_syncs;
+
+        return $this;
+    }
+
+    /**
+     * Gets concurrent_ephemeral_volume_syncs
+     *
+     * @return int
+     */
+    public function getConcurrentEphemeralVolumeSyncs()
+    {
+        return $this->container['concurrent_ephemeral_volume_syncs'];
+    }
+
+    /**
+     * Sets concurrent_ephemeral_volume_syncs
+     *
+     * @param int $concurrent_ephemeral_volume_syncs concurrent_ephemeral_volume_syncs
+     *
+     * @return $this
+     */
+    public function setConcurrentEphemeralVolumeSyncs($concurrent_ephemeral_volume_syncs)
+    {
+        $this->container['concurrent_ephemeral_volume_syncs'] = $concurrent_ephemeral_volume_syncs;
+
+        return $this;
+    }
+
+    /**
      * Gets concurrent_horizontal_pod_autoscaler_syncs
      *
      * @return int
@@ -257,6 +377,78 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
     public function setConcurrentHorizontalPodAutoscalerSyncs($concurrent_horizontal_pod_autoscaler_syncs)
     {
         $this->container['concurrent_horizontal_pod_autoscaler_syncs'] = $concurrent_horizontal_pod_autoscaler_syncs;
+
+        return $this;
+    }
+
+    /**
+     * Gets concurrent_job_syncs
+     *
+     * @return int
+     */
+    public function getConcurrentJobSyncs()
+    {
+        return $this->container['concurrent_job_syncs'];
+    }
+
+    /**
+     * Sets concurrent_job_syncs
+     *
+     * @param int $concurrent_job_syncs concurrent_job_syncs
+     *
+     * @return $this
+     */
+    public function setConcurrentJobSyncs($concurrent_job_syncs)
+    {
+        $this->container['concurrent_job_syncs'] = $concurrent_job_syncs;
+
+        return $this;
+    }
+
+    /**
+     * Gets concurrent_resource_quota_syncs
+     *
+     * @return int
+     */
+    public function getConcurrentResourceQuotaSyncs()
+    {
+        return $this->container['concurrent_resource_quota_syncs'];
+    }
+
+    /**
+     * Sets concurrent_resource_quota_syncs
+     *
+     * @param int $concurrent_resource_quota_syncs concurrent_resource_quota_syncs
+     *
+     * @return $this
+     */
+    public function setConcurrentResourceQuotaSyncs($concurrent_resource_quota_syncs)
+    {
+        $this->container['concurrent_resource_quota_syncs'] = $concurrent_resource_quota_syncs;
+
+        return $this;
+    }
+
+    /**
+     * Gets concurrent_service_account_token_syncs
+     *
+     * @return int
+     */
+    public function getConcurrentServiceAccountTokenSyncs()
+    {
+        return $this->container['concurrent_service_account_token_syncs'];
+    }
+
+    /**
+     * Sets concurrent_service_account_token_syncs
+     *
+     * @param int $concurrent_service_account_token_syncs concurrent_service_account_token_syncs
+     *
+     * @return $this
+     */
+    public function setConcurrentServiceAccountTokenSyncs($concurrent_service_account_token_syncs)
+    {
+        $this->container['concurrent_service_account_token_syncs'] = $concurrent_service_account_token_syncs;
 
         return $this;
     }
@@ -286,6 +478,54 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
     }
 
     /**
+     * Gets endpoint_slice_updates_batch_period
+     *
+     * @return string
+     */
+    public function getEndpointSliceUpdatesBatchPeriod()
+    {
+        return $this->container['endpoint_slice_updates_batch_period'];
+    }
+
+    /**
+     * Sets endpoint_slice_updates_batch_period
+     *
+     * @param string $endpoint_slice_updates_batch_period endpoint_slice_updates_batch_period
+     *
+     * @return $this
+     */
+    public function setEndpointSliceUpdatesBatchPeriod($endpoint_slice_updates_batch_period)
+    {
+        $this->container['endpoint_slice_updates_batch_period'] = $endpoint_slice_updates_batch_period;
+
+        return $this;
+    }
+
+    /**
+     * Gets endpoint_updates_batch_period
+     *
+     * @return string
+     */
+    public function getEndpointUpdatesBatchPeriod()
+    {
+        return $this->container['endpoint_updates_batch_period'];
+    }
+
+    /**
+     * Sets endpoint_updates_batch_period
+     *
+     * @param string $endpoint_updates_batch_period endpoint_updates_batch_period
+     *
+     * @return $this
+     */
+    public function setEndpointUpdatesBatchPeriod($endpoint_updates_batch_period)
+    {
+        $this->container['endpoint_updates_batch_period'] = $endpoint_updates_batch_period;
+
+        return $this;
+    }
+
+    /**
      * Gets feature_gates
      *
      * @return \Volcengine\Vke\Model\ConvertFeatureGatesForUpdateClusterConfigInput
@@ -305,6 +545,78 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
     public function setFeatureGates($feature_gates)
     {
         $this->container['feature_gates'] = $feature_gates;
+
+        return $this;
+    }
+
+    /**
+     * Gets horizontal_pod_autoscaler_cpu_initialization_period
+     *
+     * @return string
+     */
+    public function getHorizontalPodAutoscalerCpuInitializationPeriod()
+    {
+        return $this->container['horizontal_pod_autoscaler_cpu_initialization_period'];
+    }
+
+    /**
+     * Sets horizontal_pod_autoscaler_cpu_initialization_period
+     *
+     * @param string $horizontal_pod_autoscaler_cpu_initialization_period horizontal_pod_autoscaler_cpu_initialization_period
+     *
+     * @return $this
+     */
+    public function setHorizontalPodAutoscalerCpuInitializationPeriod($horizontal_pod_autoscaler_cpu_initialization_period)
+    {
+        $this->container['horizontal_pod_autoscaler_cpu_initialization_period'] = $horizontal_pod_autoscaler_cpu_initialization_period;
+
+        return $this;
+    }
+
+    /**
+     * Gets horizontal_pod_autoscaler_downscale_stabilization
+     *
+     * @return string
+     */
+    public function getHorizontalPodAutoscalerDownscaleStabilization()
+    {
+        return $this->container['horizontal_pod_autoscaler_downscale_stabilization'];
+    }
+
+    /**
+     * Sets horizontal_pod_autoscaler_downscale_stabilization
+     *
+     * @param string $horizontal_pod_autoscaler_downscale_stabilization horizontal_pod_autoscaler_downscale_stabilization
+     *
+     * @return $this
+     */
+    public function setHorizontalPodAutoscalerDownscaleStabilization($horizontal_pod_autoscaler_downscale_stabilization)
+    {
+        $this->container['horizontal_pod_autoscaler_downscale_stabilization'] = $horizontal_pod_autoscaler_downscale_stabilization;
+
+        return $this;
+    }
+
+    /**
+     * Gets horizontal_pod_autoscaler_initial_readiness_delay
+     *
+     * @return string
+     */
+    public function getHorizontalPodAutoscalerInitialReadinessDelay()
+    {
+        return $this->container['horizontal_pod_autoscaler_initial_readiness_delay'];
+    }
+
+    /**
+     * Sets horizontal_pod_autoscaler_initial_readiness_delay
+     *
+     * @param string $horizontal_pod_autoscaler_initial_readiness_delay horizontal_pod_autoscaler_initial_readiness_delay
+     *
+     * @return $this
+     */
+    public function setHorizontalPodAutoscalerInitialReadinessDelay($horizontal_pod_autoscaler_initial_readiness_delay)
+    {
+        $this->container['horizontal_pod_autoscaler_initial_readiness_delay'] = $horizontal_pod_autoscaler_initial_readiness_delay;
 
         return $this;
     }
@@ -473,6 +785,54 @@ class KubeControllerManagerConfigForUpdateClusterConfigInput implements ModelInt
     public function setNodeMonitorGracePeriod($node_monitor_grace_period)
     {
         $this->container['node_monitor_grace_period'] = $node_monitor_grace_period;
+
+        return $this;
+    }
+
+    /**
+     * Gets node_startup_grace_period
+     *
+     * @return string
+     */
+    public function getNodeStartupGracePeriod()
+    {
+        return $this->container['node_startup_grace_period'];
+    }
+
+    /**
+     * Sets node_startup_grace_period
+     *
+     * @param string $node_startup_grace_period node_startup_grace_period
+     *
+     * @return $this
+     */
+    public function setNodeStartupGracePeriod($node_startup_grace_period)
+    {
+        $this->container['node_startup_grace_period'] = $node_startup_grace_period;
+
+        return $this;
+    }
+
+    /**
+     * Gets resource_quota_sync_period
+     *
+     * @return string
+     */
+    public function getResourceQuotaSyncPeriod()
+    {
+        return $this->container['resource_quota_sync_period'];
+    }
+
+    /**
+     * Sets resource_quota_sync_period
+     *
+     * @param string $resource_quota_sync_period resource_quota_sync_period
+     *
+     * @return $this
+     */
+    public function setResourceQuotaSyncPeriod($resource_quota_sync_period)
+    {
+        $this->container['resource_quota_sync_period'] = $resource_quota_sync_period;
 
         return $this;
     }

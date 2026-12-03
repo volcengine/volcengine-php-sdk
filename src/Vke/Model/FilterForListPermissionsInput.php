@@ -44,7 +44,7 @@ class FilterForListPermissionsInput implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'cluster_ids' => null,
-        'grantee_ids' => 'int32',
+        'grantee_ids' => 'int64',
         'grantee_type' => null,
         'ids' => null,
         'namespaces' => null,
@@ -151,6 +151,7 @@ class FilterForListPermissionsInput implements ModelInterface, ArrayAccess
 
     const GRANTEE_TYPE_USER = 'User';
     const GRANTEE_TYPE_ROLE = 'Role';
+    const GRANTEE_TYPE_ACCOUNT = 'Account';
     const GRANTEE_TYPE_ALL = 'All';
     const STATUS_PENDING = 'Pending';
     const STATUS_PARTIAL_SUCCESS = 'PartialSuccess';
@@ -169,6 +170,7 @@ class FilterForListPermissionsInput implements ModelInterface, ArrayAccess
         return [
             self::GRANTEE_TYPE_USER,
             self::GRANTEE_TYPE_ROLE,
+            self::GRANTEE_TYPE_ACCOUNT,
             self::GRANTEE_TYPE_ALL,
         ];
     }

@@ -146,6 +146,8 @@ class ListTagsForResourcesRequest implements ModelInterface, ArrayAccess
 
     const RESOURCE_TYPE_CLUSTER = 'Cluster';
     const RESOURCE_TYPE_NODE_POOL = 'NodePool';
+    const RESOURCE_TYPE_VCI_INSTANCE = 'vci_instance';
+    const RESOURCE_TYPE_IMAGECACHE = 'imagecache';
     const RESOURCE_TYPE_BARE_MACHINE = 'BareMachine';
     const TYPE_SYSTEM = 'System';
     const TYPE_CUSTOM = 'Custom';
@@ -162,6 +164,8 @@ class ListTagsForResourcesRequest implements ModelInterface, ArrayAccess
         return [
             self::RESOURCE_TYPE_CLUSTER,
             self::RESOURCE_TYPE_NODE_POOL,
+            self::RESOURCE_TYPE_VCI_INSTANCE,
+            self::RESOURCE_TYPE_IMAGECACHE,
             self::RESOURCE_TYPE_BARE_MACHINE,
         ];
     }

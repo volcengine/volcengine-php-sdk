@@ -131,6 +131,10 @@ class ComponentConfigForListClustersOutput implements ModelInterface, ArrayAcces
     const NAME_ETCD = 'Etcd';
     const NAME_CLUSTER_AUTOSCALER = 'ClusterAutoscaler';
     const NAME_KUBE_INSIGHTS = 'KubeInsights';
+    const NAME_FSX_SET_CONTROLLER = 'FsxSetController';
+    const NAME_ALB_INGRESS_CONTROLLER = 'AlbIngressController';
+    const NAME_KARPENTER = 'Karpenter';
+    const NAME_POD_IDENTITY_WEBHOOK = 'pod-identity-webhook';
     const NAME_KUBE_BRAIN = 'KubeBrain';
     const NAME_GODEL_SCHEDULER = 'GodelScheduler';
     const NAME_GODEL_DISPATCHER = 'GodelDispatcher';
@@ -153,6 +157,10 @@ class ComponentConfigForListClustersOutput implements ModelInterface, ArrayAcces
             self::NAME_ETCD,
             self::NAME_CLUSTER_AUTOSCALER,
             self::NAME_KUBE_INSIGHTS,
+            self::NAME_FSX_SET_CONTROLLER,
+            self::NAME_ALB_INGRESS_CONTROLLER,
+            self::NAME_KARPENTER,
+            self::NAME_POD_IDENTITY_WEBHOOK,
             self::NAME_KUBE_BRAIN,
             self::NAME_GODEL_SCHEDULER,
             self::NAME_GODEL_DISPATCHER,

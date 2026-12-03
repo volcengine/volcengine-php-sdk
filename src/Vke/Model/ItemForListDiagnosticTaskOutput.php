@@ -34,6 +34,7 @@ class ItemForListDiagnosticTaskOutput implements ModelInterface, ArrayAccess
         'reason' => 'string',
         'resources_summaries' => '\Volcengine\Vke\Model\ResourcesSummaryForListDiagnosticTaskOutput[]',
         'result_summaries' => '\Volcengine\Vke\Model\ResultSummaryForListDiagnosticTaskOutput[]',
+        'rule_names' => 'string[]',
         'start_time' => 'string',
         'status' => 'int',
         'suggestion' => 'string',
@@ -53,6 +54,7 @@ class ItemForListDiagnosticTaskOutput implements ModelInterface, ArrayAccess
         'reason' => null,
         'resources_summaries' => null,
         'result_summaries' => null,
+        'rule_names' => null,
         'start_time' => null,
         'status' => 'int32',
         'suggestion' => null,
@@ -93,6 +95,7 @@ class ItemForListDiagnosticTaskOutput implements ModelInterface, ArrayAccess
         'reason' => 'Reason',
         'resources_summaries' => 'ResourcesSummaries',
         'result_summaries' => 'ResultSummaries',
+        'rule_names' => 'RuleNames',
         'start_time' => 'StartTime',
         'status' => 'Status',
         'suggestion' => 'Suggestion',
@@ -112,6 +115,7 @@ class ItemForListDiagnosticTaskOutput implements ModelInterface, ArrayAccess
         'reason' => 'setReason',
         'resources_summaries' => 'setResourcesSummaries',
         'result_summaries' => 'setResultSummaries',
+        'rule_names' => 'setRuleNames',
         'start_time' => 'setStartTime',
         'status' => 'setStatus',
         'suggestion' => 'setSuggestion',
@@ -131,6 +135,7 @@ class ItemForListDiagnosticTaskOutput implements ModelInterface, ArrayAccess
         'reason' => 'getReason',
         'resources_summaries' => 'getResourcesSummaries',
         'result_summaries' => 'getResultSummaries',
+        'rule_names' => 'getRuleNames',
         'start_time' => 'getStartTime',
         'status' => 'getStatus',
         'suggestion' => 'getSuggestion',
@@ -194,6 +199,7 @@ class ItemForListDiagnosticTaskOutput implements ModelInterface, ArrayAccess
         $this->container['reason'] = isset($data['reason']) ? $data['reason'] : null;
         $this->container['resources_summaries'] = isset($data['resources_summaries']) ? $data['resources_summaries'] : null;
         $this->container['result_summaries'] = isset($data['result_summaries']) ? $data['result_summaries'] : null;
+        $this->container['rule_names'] = isset($data['rule_names']) ? $data['rule_names'] : null;
         $this->container['start_time'] = isset($data['start_time']) ? $data['start_time'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
         $this->container['suggestion'] = isset($data['suggestion']) ? $data['suggestion'] : null;
@@ -365,6 +371,30 @@ class ItemForListDiagnosticTaskOutput implements ModelInterface, ArrayAccess
     public function setResultSummaries($result_summaries)
     {
         $this->container['result_summaries'] = $result_summaries;
+
+        return $this;
+    }
+
+    /**
+     * Gets rule_names
+     *
+     * @return string[]
+     */
+    public function getRuleNames()
+    {
+        return $this->container['rule_names'];
+    }
+
+    /**
+     * Sets rule_names
+     *
+     * @param string[] $rule_names rule_names
+     *
+     * @return $this
+     */
+    public function setRuleNames($rule_names)
+    {
+        $this->container['rule_names'] = $rule_names;
 
         return $this;
     }

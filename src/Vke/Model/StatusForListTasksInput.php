@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
+class StatusForListTasksInput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'HeaderForForwardKubernetesApiInput';
+    protected static $swaggerModelName = 'StatusForListTasksInput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,8 +28,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'key' => 'string',
-        'value' => 'string'
+        'phase' => 'string'
     ];
 
     /**
@@ -38,8 +37,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'key' => null,
-        'value' => null
+        'phase' => null
     ];
 
     /**
@@ -69,8 +67,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'key' => 'Key',
-        'value' => 'Value'
+        'phase' => 'Phase'
     ];
 
     /**
@@ -79,8 +76,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'key' => 'setKey',
-        'value' => 'setValue'
+        'phase' => 'setPhase'
     ];
 
     /**
@@ -89,8 +85,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'key' => 'getKey',
-        'value' => 'getValue'
+        'phase' => 'getPhase'
     ];
 
     /**
@@ -124,8 +119,35 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const PHASE_RUNNING = 'Running';
+    const PHASE_SUCCEEDED = 'Succeeded';
+    const PHASE_FAILED = 'Failed';
+    const PHASE_ABORTED = 'Aborted';
+    const PHASE_PAUSED = 'Paused';
+    const PHASE_PENDING = 'Pending';
+    const PHASE_APPROVING = 'Approving';
+    const PHASE_WAITING = 'Waiting';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPhaseAllowableValues()
+    {
+        return [
+            self::PHASE_RUNNING,
+            self::PHASE_SUCCEEDED,
+            self::PHASE_FAILED,
+            self::PHASE_ABORTED,
+            self::PHASE_PAUSED,
+            self::PHASE_PENDING,
+            self::PHASE_APPROVING,
+            self::PHASE_WAITING,
+        ];
+    }
     
 
     /**
@@ -143,8 +165,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['key'] = isset($data['key']) ? $data['key'] : null;
-        $this->container['value'] = isset($data['value']) ? $data['value'] : null;
+        $this->container['phase'] = isset($data['phase']) ? $data['phase'] : null;
     }
 
     /**
@@ -155,6 +176,14 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getPhaseAllowableValues();
+        if (!is_null($this->container['phase']) && !in_array($this->container['phase'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'phase', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -172,49 +201,34 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets key
+     * Gets phase
      *
      * @return string
      */
-    public function getKey()
+    public function getPhase()
     {
-        return $this->container['key'];
+        return $this->container['phase'];
     }
 
     /**
-     * Sets key
+     * Sets phase
      *
-     * @param string $key key
+     * @param string $phase phase
      *
      * @return $this
      */
-    public function setKey($key)
+    public function setPhase($phase)
     {
-        $this->container['key'] = $key;
-
-        return $this;
-    }
-
-    /**
-     * Gets value
-     *
-     * @return string
-     */
-    public function getValue()
-    {
-        return $this->container['value'];
-    }
-
-    /**
-     * Sets value
-     *
-     * @param string $value value
-     *
-     * @return $this
-     */
-    public function setValue($value)
-    {
-        $this->container['value'] = $value;
+        $allowedValues = $this->getPhaseAllowableValues();
+        if (!is_null($phase) && !in_array($phase, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'phase', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['phase'] = $phase;
 
         return $this;
     }

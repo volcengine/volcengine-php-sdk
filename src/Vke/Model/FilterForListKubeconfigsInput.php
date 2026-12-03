@@ -43,9 +43,9 @@ class FilterForListKubeconfigsInput implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'cluster_ids' => null,
         'ids' => null,
-        'role_ids' => 'int32',
+        'role_ids' => 'int64',
         'types' => null,
-        'user_ids' => 'int32'
+        'user_ids' => 'int64'
     ];
 
     /**
