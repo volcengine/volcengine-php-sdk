@@ -28,8 +28,12 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'batch_interval' => 'int',
         'max_failed' => 'int',
-        'max_unavailable' => 'int'
+        'max_failed_percentage' => 'int',
+        'max_unavailable' => 'int',
+        'max_unavailable_percentage' => 'int',
+        'pause_policy' => 'string'
     ];
 
     /**
@@ -38,8 +42,12 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'batch_interval' => 'int32',
         'max_failed' => 'int32',
-        'max_unavailable' => 'int32'
+        'max_failed_percentage' => 'int32',
+        'max_unavailable' => 'int32',
+        'max_unavailable_percentage' => 'int32',
+        'pause_policy' => null
     ];
 
     /**
@@ -69,8 +77,12 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $attributeMap = [
+        'batch_interval' => 'BatchInterval',
         'max_failed' => 'MaxFailed',
-        'max_unavailable' => 'MaxUnavailable'
+        'max_failed_percentage' => 'MaxFailedPercentage',
+        'max_unavailable' => 'MaxUnavailable',
+        'max_unavailable_percentage' => 'MaxUnavailablePercentage',
+        'pause_policy' => 'PausePolicy'
     ];
 
     /**
@@ -79,8 +91,12 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $setters = [
+        'batch_interval' => 'setBatchInterval',
         'max_failed' => 'setMaxFailed',
-        'max_unavailable' => 'setMaxUnavailable'
+        'max_failed_percentage' => 'setMaxFailedPercentage',
+        'max_unavailable' => 'setMaxUnavailable',
+        'max_unavailable_percentage' => 'setMaxUnavailablePercentage',
+        'pause_policy' => 'setPausePolicy'
     ];
 
     /**
@@ -89,8 +105,12 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $getters = [
+        'batch_interval' => 'getBatchInterval',
         'max_failed' => 'getMaxFailed',
-        'max_unavailable' => 'getMaxUnavailable'
+        'max_failed_percentage' => 'getMaxFailedPercentage',
+        'max_unavailable' => 'getMaxUnavailable',
+        'max_unavailable_percentage' => 'getMaxUnavailablePercentage',
+        'pause_policy' => 'getPausePolicy'
     ];
 
     /**
@@ -124,8 +144,25 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
         return self::$getters;
     }
 
+    const PAUSE_POLICY_FIRST_BATCH = 'FirstBatch';
+    const PAUSE_POLICY_EVERY_BATCH = 'EveryBatch';
+    const PAUSE_POLICY_NOT_PAUSE = 'NotPause';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPausePolicyAllowableValues()
+    {
+        return [
+            self::PAUSE_POLICY_FIRST_BATCH,
+            self::PAUSE_POLICY_EVERY_BATCH,
+            self::PAUSE_POLICY_NOT_PAUSE,
+        ];
+    }
     
 
     /**
@@ -143,8 +180,12 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
      */
     public function __construct($data = null)
     {
+        $this->container['batch_interval'] = isset($data['batch_interval']) ? $data['batch_interval'] : null;
         $this->container['max_failed'] = isset($data['max_failed']) ? $data['max_failed'] : null;
+        $this->container['max_failed_percentage'] = isset($data['max_failed_percentage']) ? $data['max_failed_percentage'] : null;
         $this->container['max_unavailable'] = isset($data['max_unavailable']) ? $data['max_unavailable'] : null;
+        $this->container['max_unavailable_percentage'] = isset($data['max_unavailable_percentage']) ? $data['max_unavailable_percentage'] : null;
+        $this->container['pause_policy'] = isset($data['pause_policy']) ? $data['pause_policy'] : null;
     }
 
     /**
@@ -155,6 +196,14 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getPausePolicyAllowableValues();
+        if (!is_null($this->container['pause_policy']) && !in_array($this->container['pause_policy'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'pause_policy', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -170,6 +219,30 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets batch_interval
+     *
+     * @return int
+     */
+    public function getBatchInterval()
+    {
+        return $this->container['batch_interval'];
+    }
+
+    /**
+     * Sets batch_interval
+     *
+     * @param int $batch_interval batch_interval
+     *
+     * @return $this
+     */
+    public function setBatchInterval($batch_interval)
+    {
+        $this->container['batch_interval'] = $batch_interval;
+
+        return $this;
+    }
 
     /**
      * Gets max_failed
@@ -196,6 +269,30 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
     }
 
     /**
+     * Gets max_failed_percentage
+     *
+     * @return int
+     */
+    public function getMaxFailedPercentage()
+    {
+        return $this->container['max_failed_percentage'];
+    }
+
+    /**
+     * Sets max_failed_percentage
+     *
+     * @param int $max_failed_percentage max_failed_percentage
+     *
+     * @return $this
+     */
+    public function setMaxFailedPercentage($max_failed_percentage)
+    {
+        $this->container['max_failed_percentage'] = $max_failed_percentage;
+
+        return $this;
+    }
+
+    /**
      * Gets max_unavailable
      *
      * @return int
@@ -215,6 +312,63 @@ class UpgradePolicyForUpgradeNodePoolsInput implements ModelInterface, ArrayAcce
     public function setMaxUnavailable($max_unavailable)
     {
         $this->container['max_unavailable'] = $max_unavailable;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_unavailable_percentage
+     *
+     * @return int
+     */
+    public function getMaxUnavailablePercentage()
+    {
+        return $this->container['max_unavailable_percentage'];
+    }
+
+    /**
+     * Sets max_unavailable_percentage
+     *
+     * @param int $max_unavailable_percentage max_unavailable_percentage
+     *
+     * @return $this
+     */
+    public function setMaxUnavailablePercentage($max_unavailable_percentage)
+    {
+        $this->container['max_unavailable_percentage'] = $max_unavailable_percentage;
+
+        return $this;
+    }
+
+    /**
+     * Gets pause_policy
+     *
+     * @return string
+     */
+    public function getPausePolicy()
+    {
+        return $this->container['pause_policy'];
+    }
+
+    /**
+     * Sets pause_policy
+     *
+     * @param string $pause_policy pause_policy
+     *
+     * @return $this
+     */
+    public function setPausePolicy($pause_policy)
+    {
+        $allowedValues = $this->getPausePolicyAllowableValues();
+        if (!is_null($pause_policy) && !in_array($pause_policy, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'pause_policy', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['pause_policy'] = $pause_policy;
 
         return $this;
     }

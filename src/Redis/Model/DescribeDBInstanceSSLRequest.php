@@ -5,13 +5,13 @@
  * Do not edit the class manually.
  */
 
-namespace Volcengine\Vke\Model;
+namespace Volcengine\Redis\Model;
 
 use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
+class DescribeDBInstanceSSLRequest implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'HeaderForForwardKubernetesApiInput';
+    protected static $swaggerModelName = 'DescribeDBInstanceSSLRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,8 +28,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'key' => 'string',
-        'value' => 'string'
+        'instance_id' => 'string'
     ];
 
     /**
@@ -38,8 +37,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'key' => null,
-        'value' => null
+        'instance_id' => null
     ];
 
     /**
@@ -69,8 +67,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'key' => 'Key',
-        'value' => 'Value'
+        'instance_id' => 'InstanceId'
     ];
 
     /**
@@ -79,8 +76,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'key' => 'setKey',
-        'value' => 'setValue'
+        'instance_id' => 'setInstanceId'
     ];
 
     /**
@@ -89,8 +85,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'key' => 'getKey',
-        'value' => 'getValue'
+        'instance_id' => 'getInstanceId'
     ];
 
     /**
@@ -143,8 +138,7 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['key'] = isset($data['key']) ? $data['key'] : null;
-        $this->container['value'] = isset($data['value']) ? $data['value'] : null;
+        $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
     }
 
     /**
@@ -172,49 +166,25 @@ class HeaderForForwardKubernetesApiInput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets key
+     * Gets instance_id
      *
      * @return string
      */
-    public function getKey()
+    public function getInstanceId()
     {
-        return $this->container['key'];
+        return $this->container['instance_id'];
     }
 
     /**
-     * Sets key
+     * Sets instance_id
      *
-     * @param string $key key
+     * @param string $instance_id instance_id
      *
      * @return $this
      */
-    public function setKey($key)
+    public function setInstanceId($instance_id)
     {
-        $this->container['key'] = $key;
-
-        return $this;
-    }
-
-    /**
-     * Gets value
-     *
-     * @return string
-     */
-    public function getValue()
-    {
-        return $this->container['value'];
-    }
-
-    /**
-     * Sets value
-     *
-     * @param string $value value
-     *
-     * @return $this
-     */
-    public function setValue($value)
-    {
-        $this->container['value'] = $value;
+        $this->container['instance_id'] = $instance_id;
 
         return $this;
     }

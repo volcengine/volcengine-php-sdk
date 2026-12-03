@@ -32,6 +32,7 @@ class CreateScalingPolicyRequest implements ModelInterface, ArrayAccess
         'client_token' => 'string',
         'cluster_id' => 'string',
         'enabled' => 'bool',
+        'name' => 'string',
         'node_pool_id' => 'string',
         'scheduled_instance_policy' => '\Volcengine\Vke\Model\ScheduledInstancePolicyForCreateScalingPolicyInput',
         'scheduled_policy' => '\Volcengine\Vke\Model\ScheduledPolicyForCreateScalingPolicyInput',
@@ -48,6 +49,7 @@ class CreateScalingPolicyRequest implements ModelInterface, ArrayAccess
         'client_token' => null,
         'cluster_id' => null,
         'enabled' => null,
+        'name' => null,
         'node_pool_id' => null,
         'scheduled_instance_policy' => null,
         'scheduled_policy' => null,
@@ -85,6 +87,7 @@ class CreateScalingPolicyRequest implements ModelInterface, ArrayAccess
         'client_token' => 'ClientToken',
         'cluster_id' => 'ClusterId',
         'enabled' => 'Enabled',
+        'name' => 'Name',
         'node_pool_id' => 'NodePoolId',
         'scheduled_instance_policy' => 'ScheduledInstancePolicy',
         'scheduled_policy' => 'ScheduledPolicy',
@@ -101,6 +104,7 @@ class CreateScalingPolicyRequest implements ModelInterface, ArrayAccess
         'client_token' => 'setClientToken',
         'cluster_id' => 'setClusterId',
         'enabled' => 'setEnabled',
+        'name' => 'setName',
         'node_pool_id' => 'setNodePoolId',
         'scheduled_instance_policy' => 'setScheduledInstancePolicy',
         'scheduled_policy' => 'setScheduledPolicy',
@@ -117,6 +121,7 @@ class CreateScalingPolicyRequest implements ModelInterface, ArrayAccess
         'client_token' => 'getClientToken',
         'cluster_id' => 'getClusterId',
         'enabled' => 'getEnabled',
+        'name' => 'getName',
         'node_pool_id' => 'getNodePoolId',
         'scheduled_instance_policy' => 'getScheduledInstancePolicy',
         'scheduled_policy' => 'getScheduledPolicy',
@@ -192,6 +197,7 @@ class CreateScalingPolicyRequest implements ModelInterface, ArrayAccess
         $this->container['client_token'] = isset($data['client_token']) ? $data['client_token'] : null;
         $this->container['cluster_id'] = isset($data['cluster_id']) ? $data['cluster_id'] : null;
         $this->container['enabled'] = isset($data['enabled']) ? $data['enabled'] : null;
+        $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['node_pool_id'] = isset($data['node_pool_id']) ? $data['node_pool_id'] : null;
         $this->container['scheduled_instance_policy'] = isset($data['scheduled_instance_policy']) ? $data['scheduled_instance_policy'] : null;
         $this->container['scheduled_policy'] = isset($data['scheduled_policy']) ? $data['scheduled_policy'] : null;
@@ -334,6 +340,30 @@ class CreateScalingPolicyRequest implements ModelInterface, ArrayAccess
     public function setEnabled($enabled)
     {
         $this->container['enabled'] = $enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets name
+     *
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->container['name'];
+    }
+
+    /**
+     * Sets name
+     *
+     * @param string $name name
+     *
+     * @return $this
+     */
+    public function setName($name)
+    {
+        $this->container['name'] = $name;
 
         return $this;
     }

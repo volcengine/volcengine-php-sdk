@@ -124,8 +124,31 @@ class StatusForListAddonsOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const PHASE_RUNNING = 'Running';
+    const PHASE_FAILED = 'Failed';
+    const PHASE_CREATING = 'Creating';
+    const PHASE_DELETING = 'Deleting';
+    const PHASE_UPDATING = 'Updating';
+    const PHASE_NONE = 'None';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPhaseAllowableValues()
+    {
+        return [
+            self::PHASE_RUNNING,
+            self::PHASE_FAILED,
+            self::PHASE_CREATING,
+            self::PHASE_DELETING,
+            self::PHASE_UPDATING,
+            self::PHASE_NONE,
+        ];
+    }
     
 
     /**
@@ -155,6 +178,14 @@ class StatusForListAddonsOutput implements ModelInterface, ArrayAccess
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getPhaseAllowableValues();
+        if (!is_null($this->container['phase']) && !in_array($this->container['phase'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'phase', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -214,6 +245,15 @@ class StatusForListAddonsOutput implements ModelInterface, ArrayAccess
      */
     public function setPhase($phase)
     {
+        $allowedValues = $this->getPhaseAllowableValues();
+        if (!is_null($phase) && !in_array($phase, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'phase', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['phase'] = $phase;
 
         return $this;

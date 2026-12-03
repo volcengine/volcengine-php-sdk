@@ -30,6 +30,7 @@ class CreateDiagnosticTaskRequest implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'client_token' => 'string',
         'params' => '\Volcengine\Vke\Model\ParamForCreateDiagnosticTaskInput[]',
+        'rule_names' => 'string[]',
         'target_resources' => '\Volcengine\Vke\Model\TargetResourceForCreateDiagnosticTaskInput[]',
         'type' => 'string'
     ];
@@ -42,6 +43,7 @@ class CreateDiagnosticTaskRequest implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'client_token' => null,
         'params' => null,
+        'rule_names' => null,
         'target_resources' => null,
         'type' => null
     ];
@@ -75,6 +77,7 @@ class CreateDiagnosticTaskRequest implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'client_token' => 'ClientToken',
         'params' => 'Params',
+        'rule_names' => 'RuleNames',
         'target_resources' => 'TargetResources',
         'type' => 'Type'
     ];
@@ -87,6 +90,7 @@ class CreateDiagnosticTaskRequest implements ModelInterface, ArrayAccess
     protected static $setters = [
         'client_token' => 'setClientToken',
         'params' => 'setParams',
+        'rule_names' => 'setRuleNames',
         'target_resources' => 'setTargetResources',
         'type' => 'setType'
     ];
@@ -99,6 +103,7 @@ class CreateDiagnosticTaskRequest implements ModelInterface, ArrayAccess
     protected static $getters = [
         'client_token' => 'getClientToken',
         'params' => 'getParams',
+        'rule_names' => 'getRuleNames',
         'target_resources' => 'getTargetResources',
         'type' => 'getType'
     ];
@@ -155,6 +160,7 @@ class CreateDiagnosticTaskRequest implements ModelInterface, ArrayAccess
     {
         $this->container['client_token'] = isset($data['client_token']) ? $data['client_token'] : null;
         $this->container['params'] = isset($data['params']) ? $data['params'] : null;
+        $this->container['rule_names'] = isset($data['rule_names']) ? $data['rule_names'] : null;
         $this->container['target_resources'] = isset($data['target_resources']) ? $data['target_resources'] : null;
         $this->container['type'] = isset($data['type']) ? $data['type'] : null;
     }
@@ -230,6 +236,30 @@ class CreateDiagnosticTaskRequest implements ModelInterface, ArrayAccess
     public function setParams($params)
     {
         $this->container['params'] = $params;
+
+        return $this;
+    }
+
+    /**
+     * Gets rule_names
+     *
+     * @return string[]
+     */
+    public function getRuleNames()
+    {
+        return $this->container['rule_names'];
+    }
+
+    /**
+     * Sets rule_names
+     *
+     * @param string[] $rule_names rule_names
+     *
+     * @return $this
+     */
+    public function setRuleNames($rule_names)
+    {
+        $this->container['rule_names'] = $rule_names;
 
         return $this;
     }

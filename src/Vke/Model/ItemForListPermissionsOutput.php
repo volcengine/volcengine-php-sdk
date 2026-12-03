@@ -202,9 +202,11 @@ class ItemForListPermissionsOutput implements ModelInterface, ArrayAccess
     const AUTHORIZER_TYPE_USER = 'User';
     const AUTHORIZER_TYPE_ROLE = 'Role';
     const AUTHORIZER_TYPE_ACCOUNT = 'Account';
+    const AUTHORIZER_TYPE_ALL = 'All';
     const GRANTEE_TYPE_USER = 'User';
     const GRANTEE_TYPE_ROLE = 'Role';
     const GRANTEE_TYPE_ACCOUNT = 'Account';
+    const GRANTEE_TYPE_ALL = 'All';
     const STATUS_PENDING = 'Pending';
     const STATUS_PARTIAL_SUCCESS = 'PartialSuccess';
     const STATUS_SUCCESS = 'Success';
@@ -223,6 +225,7 @@ class ItemForListPermissionsOutput implements ModelInterface, ArrayAccess
             self::AUTHORIZER_TYPE_USER,
             self::AUTHORIZER_TYPE_ROLE,
             self::AUTHORIZER_TYPE_ACCOUNT,
+            self::AUTHORIZER_TYPE_ALL,
         ];
     }
     
@@ -237,6 +240,7 @@ class ItemForListPermissionsOutput implements ModelInterface, ArrayAccess
             self::GRANTEE_TYPE_USER,
             self::GRANTEE_TYPE_ROLE,
             self::GRANTEE_TYPE_ACCOUNT,
+            self::GRANTEE_TYPE_ALL,
         ];
     }
     

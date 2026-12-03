@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
+class DrainForCreateRemedyRuleInput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ForwardKubernetesApiResponse';
+    protected static $swaggerModelName = 'DrainForCreateRemedyRuleInput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,8 +28,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'body' => 'string',
-        'code' => 'int'
+        'wait_for' => 'int'
     ];
 
     /**
@@ -38,8 +37,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'body' => null,
-        'code' => 'int32'
+        'wait_for' => 'int32'
     ];
 
     /**
@@ -69,8 +67,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'body' => 'Body',
-        'code' => 'Code'
+        'wait_for' => 'WaitFor'
     ];
 
     /**
@@ -79,8 +76,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'body' => 'setBody',
-        'code' => 'setCode'
+        'wait_for' => 'setWaitFor'
     ];
 
     /**
@@ -89,8 +85,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'body' => 'getBody',
-        'code' => 'getCode'
+        'wait_for' => 'getWaitFor'
     ];
 
     /**
@@ -143,8 +138,7 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['body'] = isset($data['body']) ? $data['body'] : null;
-        $this->container['code'] = isset($data['code']) ? $data['code'] : null;
+        $this->container['wait_for'] = isset($data['wait_for']) ? $data['wait_for'] : null;
     }
 
     /**
@@ -172,49 +166,25 @@ class ForwardKubernetesApiResponse implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets body
-     *
-     * @return string
-     */
-    public function getBody()
-    {
-        return $this->container['body'];
-    }
-
-    /**
-     * Sets body
-     *
-     * @param string $body body
-     *
-     * @return $this
-     */
-    public function setBody($body)
-    {
-        $this->container['body'] = $body;
-
-        return $this;
-    }
-
-    /**
-     * Gets code
+     * Gets wait_for
      *
      * @return int
      */
-    public function getCode()
+    public function getWaitFor()
     {
-        return $this->container['code'];
+        return $this->container['wait_for'];
     }
 
     /**
-     * Sets code
+     * Sets wait_for
      *
-     * @param int $code code
+     * @param int $wait_for wait_for
      *
      * @return $this
      */
-    public function setCode($code)
+    public function setWaitFor($wait_for)
     {
-        $this->container['code'] = $code;
+        $this->container['wait_for'] = $wait_for;
 
         return $this;
     }

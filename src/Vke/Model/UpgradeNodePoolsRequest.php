@@ -30,11 +30,14 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'client_token' => 'string',
         'cluster_id' => 'string',
+        'gpu_driver_config' => '\Volcengine\Vke\Model\GpuDriverConfigForUpgradeNodePoolsInput',
         'ignore_precheck_warning' => 'bool',
+        'image_id' => 'string',
         'kubernetes_version' => 'string',
         'node_pools' => '\Volcengine\Vke\Model\NodePoolForUpgradeNodePoolsInput[]',
         'operation' => 'string',
         'runtime' => '\Volcengine\Vke\Model\RuntimeForUpgradeNodePoolsInput',
+        'strategy' => 'string',
         'upgrade_policy' => '\Volcengine\Vke\Model\UpgradePolicyForUpgradeNodePoolsInput'
     ];
 
@@ -46,11 +49,14 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'client_token' => null,
         'cluster_id' => null,
+        'gpu_driver_config' => null,
         'ignore_precheck_warning' => null,
+        'image_id' => null,
         'kubernetes_version' => null,
         'node_pools' => null,
         'operation' => null,
         'runtime' => null,
+        'strategy' => null,
         'upgrade_policy' => null
     ];
 
@@ -83,11 +89,14 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'client_token' => 'ClientToken',
         'cluster_id' => 'ClusterId',
+        'gpu_driver_config' => 'GpuDriverConfig',
         'ignore_precheck_warning' => 'IgnorePrecheckWarning',
+        'image_id' => 'ImageId',
         'kubernetes_version' => 'KubernetesVersion',
         'node_pools' => 'NodePools',
         'operation' => 'Operation',
         'runtime' => 'Runtime',
+        'strategy' => 'Strategy',
         'upgrade_policy' => 'UpgradePolicy'
     ];
 
@@ -99,11 +108,14 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     protected static $setters = [
         'client_token' => 'setClientToken',
         'cluster_id' => 'setClusterId',
+        'gpu_driver_config' => 'setGpuDriverConfig',
         'ignore_precheck_warning' => 'setIgnorePrecheckWarning',
+        'image_id' => 'setImageId',
         'kubernetes_version' => 'setKubernetesVersion',
         'node_pools' => 'setNodePools',
         'operation' => 'setOperation',
         'runtime' => 'setRuntime',
+        'strategy' => 'setStrategy',
         'upgrade_policy' => 'setUpgradePolicy'
     ];
 
@@ -115,11 +127,14 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     protected static $getters = [
         'client_token' => 'getClientToken',
         'cluster_id' => 'getClusterId',
+        'gpu_driver_config' => 'getGpuDriverConfig',
         'ignore_precheck_warning' => 'getIgnorePrecheckWarning',
+        'image_id' => 'getImageId',
         'kubernetes_version' => 'getKubernetesVersion',
         'node_pools' => 'getNodePools',
         'operation' => 'getOperation',
         'runtime' => 'getRuntime',
+        'strategy' => 'getStrategy',
         'upgrade_policy' => 'getUpgradePolicy'
     ];
 
@@ -159,6 +174,8 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     const OPERATION_PAUSE = 'Pause';
     const OPERATION_RESUME = 'Resume';
     const OPERATION_ABORT = 'Abort';
+    const STRATEGY_INPLACE = 'Inplace';
+    const STRATEGY_REINSTALLATION = 'Reinstallation';
     
 
     
@@ -175,6 +192,19 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
             self::OPERATION_PAUSE,
             self::OPERATION_RESUME,
             self::OPERATION_ABORT,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getStrategyAllowableValues()
+    {
+        return [
+            self::STRATEGY_INPLACE,
+            self::STRATEGY_REINSTALLATION,
         ];
     }
     
@@ -196,11 +226,14 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     {
         $this->container['client_token'] = isset($data['client_token']) ? $data['client_token'] : null;
         $this->container['cluster_id'] = isset($data['cluster_id']) ? $data['cluster_id'] : null;
+        $this->container['gpu_driver_config'] = isset($data['gpu_driver_config']) ? $data['gpu_driver_config'] : null;
         $this->container['ignore_precheck_warning'] = isset($data['ignore_precheck_warning']) ? $data['ignore_precheck_warning'] : null;
+        $this->container['image_id'] = isset($data['image_id']) ? $data['image_id'] : null;
         $this->container['kubernetes_version'] = isset($data['kubernetes_version']) ? $data['kubernetes_version'] : null;
         $this->container['node_pools'] = isset($data['node_pools']) ? $data['node_pools'] : null;
         $this->container['operation'] = isset($data['operation']) ? $data['operation'] : null;
         $this->container['runtime'] = isset($data['runtime']) ? $data['runtime'] : null;
+        $this->container['strategy'] = isset($data['strategy']) ? $data['strategy'] : null;
         $this->container['upgrade_policy'] = isset($data['upgrade_policy']) ? $data['upgrade_policy'] : null;
     }
 
@@ -220,6 +253,14 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
         if (!is_null($this->container['operation']) && !in_array($this->container['operation'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value for 'operation', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getStrategyAllowableValues();
+        if (!is_null($this->container['strategy']) && !in_array($this->container['strategy'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'strategy', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -288,6 +329,30 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets gpu_driver_config
+     *
+     * @return \Volcengine\Vke\Model\GpuDriverConfigForUpgradeNodePoolsInput
+     */
+    public function getGpuDriverConfig()
+    {
+        return $this->container['gpu_driver_config'];
+    }
+
+    /**
+     * Sets gpu_driver_config
+     *
+     * @param \Volcengine\Vke\Model\GpuDriverConfigForUpgradeNodePoolsInput $gpu_driver_config gpu_driver_config
+     *
+     * @return $this
+     */
+    public function setGpuDriverConfig($gpu_driver_config)
+    {
+        $this->container['gpu_driver_config'] = $gpu_driver_config;
+
+        return $this;
+    }
+
+    /**
      * Gets ignore_precheck_warning
      *
      * @return bool
@@ -307,6 +372,30 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     public function setIgnorePrecheckWarning($ignore_precheck_warning)
     {
         $this->container['ignore_precheck_warning'] = $ignore_precheck_warning;
+
+        return $this;
+    }
+
+    /**
+     * Gets image_id
+     *
+     * @return string
+     */
+    public function getImageId()
+    {
+        return $this->container['image_id'];
+    }
+
+    /**
+     * Sets image_id
+     *
+     * @param string $image_id image_id
+     *
+     * @return $this
+     */
+    public function setImageId($image_id)
+    {
+        $this->container['image_id'] = $image_id;
 
         return $this;
     }
@@ -412,6 +501,39 @@ class UpgradeNodePoolsRequest implements ModelInterface, ArrayAccess
     public function setRuntime($runtime)
     {
         $this->container['runtime'] = $runtime;
+
+        return $this;
+    }
+
+    /**
+     * Gets strategy
+     *
+     * @return string
+     */
+    public function getStrategy()
+    {
+        return $this->container['strategy'];
+    }
+
+    /**
+     * Sets strategy
+     *
+     * @param string $strategy strategy
+     *
+     * @return $this
+     */
+    public function setStrategy($strategy)
+    {
+        $allowedValues = $this->getStrategyAllowableValues();
+        if (!is_null($strategy) && !in_array($strategy, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'strategy', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['strategy'] = $strategy;
 
         return $this;
     }

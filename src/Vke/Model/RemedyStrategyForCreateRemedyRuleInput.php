@@ -28,6 +28,7 @@ class RemedyStrategyForCreateRemedyRuleInput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'config' => '\Volcengine\Vke\Model\ConfigForCreateRemedyRuleInput',
         'type' => 'string'
     ];
 
@@ -37,6 +38,7 @@ class RemedyStrategyForCreateRemedyRuleInput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'config' => null,
         'type' => null
     ];
 
@@ -67,6 +69,7 @@ class RemedyStrategyForCreateRemedyRuleInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $attributeMap = [
+        'config' => 'Config',
         'type' => 'Type'
     ];
 
@@ -76,6 +79,7 @@ class RemedyStrategyForCreateRemedyRuleInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $setters = [
+        'config' => 'setConfig',
         'type' => 'setType'
     ];
 
@@ -85,6 +89,7 @@ class RemedyStrategyForCreateRemedyRuleInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $getters = [
+        'config' => 'getConfig',
         'type' => 'getType'
     ];
 
@@ -138,6 +143,7 @@ class RemedyStrategyForCreateRemedyRuleInput implements ModelInterface, ArrayAcc
      */
     public function __construct($data = null)
     {
+        $this->container['config'] = isset($data['config']) ? $data['config'] : null;
         $this->container['type'] = isset($data['type']) ? $data['type'] : null;
     }
 
@@ -164,6 +170,30 @@ class RemedyStrategyForCreateRemedyRuleInput implements ModelInterface, ArrayAcc
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets config
+     *
+     * @return \Volcengine\Vke\Model\ConfigForCreateRemedyRuleInput
+     */
+    public function getConfig()
+    {
+        return $this->container['config'];
+    }
+
+    /**
+     * Sets config
+     *
+     * @param \Volcengine\Vke\Model\ConfigForCreateRemedyRuleInput $config config
+     *
+     * @return $this
+     */
+    public function setConfig($config)
+    {
+        $this->container['config'] = $config;
+
+        return $this;
+    }
 
     /**
      * Gets type

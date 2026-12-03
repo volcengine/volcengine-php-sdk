@@ -139,8 +139,44 @@ class ResourceTagForListTagsForResourcesOutput implements ModelInterface, ArrayA
         return self::$getters;
     }
 
+    const RESOURCE_TYPE_CLUSTER = 'Cluster';
+    const RESOURCE_TYPE_NODE_POOL = 'NodePool';
+    const RESOURCE_TYPE_VCI_INSTANCE = 'vci_instance';
+    const RESOURCE_TYPE_IMAGECACHE = 'imagecache';
+    const RESOURCE_TYPE_BARE_MACHINE = 'BareMachine';
+    const TYPE_SYSTEM = 'System';
+    const TYPE_CUSTOM = 'Custom';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getResourceTypeAllowableValues()
+    {
+        return [
+            self::RESOURCE_TYPE_CLUSTER,
+            self::RESOURCE_TYPE_NODE_POOL,
+            self::RESOURCE_TYPE_VCI_INSTANCE,
+            self::RESOURCE_TYPE_IMAGECACHE,
+            self::RESOURCE_TYPE_BARE_MACHINE,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTypeAllowableValues()
+    {
+        return [
+            self::TYPE_SYSTEM,
+            self::TYPE_CUSTOM,
+        ];
+    }
     
 
     /**
@@ -173,6 +209,22 @@ class ResourceTagForListTagsForResourcesOutput implements ModelInterface, ArrayA
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getResourceTypeAllowableValues();
+        if (!is_null($this->container['resource_type']) && !in_array($this->container['resource_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'resource_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -232,6 +284,15 @@ class ResourceTagForListTagsForResourcesOutput implements ModelInterface, ArrayA
      */
     public function setResourceType($resource_type)
     {
+        $allowedValues = $this->getResourceTypeAllowableValues();
+        if (!is_null($resource_type) && !in_array($resource_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'resource_type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['resource_type'] = $resource_type;
 
         return $this;
@@ -304,6 +365,15 @@ class ResourceTagForListTagsForResourcesOutput implements ModelInterface, ArrayA
      */
     public function setType($type)
     {
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($type) && !in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['type'] = $type;
 
         return $this;

@@ -28,9 +28,11 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'create_time' => 'string',
         'db_name' => 'string',
         'key_info' => 'string',
         'key_type' => 'string',
+        'shard_id' => 'string',
         'value_len' => 'string',
         'value_size' => 'string'
     ];
@@ -41,9 +43,11 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'create_time' => null,
         'db_name' => null,
         'key_info' => null,
         'key_type' => null,
+        'shard_id' => null,
         'value_len' => null,
         'value_size' => null
     ];
@@ -75,9 +79,11 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'create_time' => 'CreateTime',
         'db_name' => 'DBName',
         'key_info' => 'KeyInfo',
         'key_type' => 'KeyType',
+        'shard_id' => 'ShardId',
         'value_len' => 'ValueLen',
         'value_size' => 'ValueSize'
     ];
@@ -88,9 +94,11 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'create_time' => 'setCreateTime',
         'db_name' => 'setDbName',
         'key_info' => 'setKeyInfo',
         'key_type' => 'setKeyType',
+        'shard_id' => 'setShardId',
         'value_len' => 'setValueLen',
         'value_size' => 'setValueSize'
     ];
@@ -101,9 +109,11 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'create_time' => 'getCreateTime',
         'db_name' => 'getDbName',
         'key_info' => 'getKeyInfo',
         'key_type' => 'getKeyType',
+        'shard_id' => 'getShardId',
         'value_len' => 'getValueLen',
         'value_size' => 'getValueSize'
     ];
@@ -158,9 +168,11 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['create_time'] = isset($data['create_time']) ? $data['create_time'] : null;
         $this->container['db_name'] = isset($data['db_name']) ? $data['db_name'] : null;
         $this->container['key_info'] = isset($data['key_info']) ? $data['key_info'] : null;
         $this->container['key_type'] = isset($data['key_type']) ? $data['key_type'] : null;
+        $this->container['shard_id'] = isset($data['shard_id']) ? $data['shard_id'] : null;
         $this->container['value_len'] = isset($data['value_len']) ? $data['value_len'] : null;
         $this->container['value_size'] = isset($data['value_size']) ? $data['value_size'] : null;
     }
@@ -188,6 +200,30 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets create_time
+     *
+     * @return string
+     */
+    public function getCreateTime()
+    {
+        return $this->container['create_time'];
+    }
+
+    /**
+     * Sets create_time
+     *
+     * @param string $create_time create_time
+     *
+     * @return $this
+     */
+    public function setCreateTime($create_time)
+    {
+        $this->container['create_time'] = $create_time;
+
+        return $this;
+    }
 
     /**
      * Gets db_name
@@ -257,6 +293,30 @@ class BigKeyForDescribeBigKeysOutput implements ModelInterface, ArrayAccess
     public function setKeyType($key_type)
     {
         $this->container['key_type'] = $key_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets shard_id
+     *
+     * @return string
+     */
+    public function getShardId()
+    {
+        return $this->container['shard_id'];
+    }
+
+    /**
+     * Sets shard_id
+     *
+     * @param string $shard_id shard_id
+     *
+     * @return $this
+     */
+    public function setShardId($shard_id)
+    {
+        $this->container['shard_id'] = $shard_id;
 
         return $this;
     }

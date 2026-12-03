@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
+class StatusForListTasksInput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ForwardKubernetesApiRequest';
+    protected static $swaggerModelName = 'StatusForListTasksInput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,11 +28,7 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'body' => 'string',
-        'cluster_id' => 'string',
-        'headers' => '\Volcengine\Vke\Model\HeaderForForwardKubernetesApiInput[]',
-        'method' => 'string',
-        'path' => 'string'
+        'phase' => 'string'
     ];
 
     /**
@@ -41,11 +37,7 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'body' => null,
-        'cluster_id' => null,
-        'headers' => null,
-        'method' => null,
-        'path' => null
+        'phase' => null
     ];
 
     /**
@@ -75,11 +67,7 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'body' => 'Body',
-        'cluster_id' => 'ClusterId',
-        'headers' => 'Headers',
-        'method' => 'Method',
-        'path' => 'Path'
+        'phase' => 'Phase'
     ];
 
     /**
@@ -88,11 +76,7 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'body' => 'setBody',
-        'cluster_id' => 'setClusterId',
-        'headers' => 'setHeaders',
-        'method' => 'setMethod',
-        'path' => 'setPath'
+        'phase' => 'setPhase'
     ];
 
     /**
@@ -101,11 +85,7 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'body' => 'getBody',
-        'cluster_id' => 'getClusterId',
-        'headers' => 'getHeaders',
-        'method' => 'getMethod',
-        'path' => 'getPath'
+        'phase' => 'getPhase'
     ];
 
     /**
@@ -139,8 +119,35 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const PHASE_RUNNING = 'Running';
+    const PHASE_SUCCEEDED = 'Succeeded';
+    const PHASE_FAILED = 'Failed';
+    const PHASE_ABORTED = 'Aborted';
+    const PHASE_PAUSED = 'Paused';
+    const PHASE_PENDING = 'Pending';
+    const PHASE_APPROVING = 'Approving';
+    const PHASE_WAITING = 'Waiting';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPhaseAllowableValues()
+    {
+        return [
+            self::PHASE_RUNNING,
+            self::PHASE_SUCCEEDED,
+            self::PHASE_FAILED,
+            self::PHASE_ABORTED,
+            self::PHASE_PAUSED,
+            self::PHASE_PENDING,
+            self::PHASE_APPROVING,
+            self::PHASE_WAITING,
+        ];
+    }
     
 
     /**
@@ -158,11 +165,7 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['body'] = isset($data['body']) ? $data['body'] : null;
-        $this->container['cluster_id'] = isset($data['cluster_id']) ? $data['cluster_id'] : null;
-        $this->container['headers'] = isset($data['headers']) ? $data['headers'] : null;
-        $this->container['method'] = isset($data['method']) ? $data['method'] : null;
-        $this->container['path'] = isset($data['path']) ? $data['path'] : null;
+        $this->container['phase'] = isset($data['phase']) ? $data['phase'] : null;
     }
 
     /**
@@ -174,15 +177,14 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['cluster_id'] === null) {
-            $invalidProperties[] = "'cluster_id' can't be null";
+        $allowedValues = $this->getPhaseAllowableValues();
+        if (!is_null($this->container['phase']) && !in_array($this->container['phase'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'phase', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
         }
-        if ($this->container['method'] === null) {
-            $invalidProperties[] = "'method' can't be null";
-        }
-        if ($this->container['path'] === null) {
-            $invalidProperties[] = "'path' can't be null";
-        }
+
         return $invalidProperties;
     }
 
@@ -199,121 +201,34 @@ class ForwardKubernetesApiRequest implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets body
+     * Gets phase
      *
      * @return string
      */
-    public function getBody()
+    public function getPhase()
     {
-        return $this->container['body'];
+        return $this->container['phase'];
     }
 
     /**
-     * Sets body
+     * Sets phase
      *
-     * @param string $body body
+     * @param string $phase phase
      *
      * @return $this
      */
-    public function setBody($body)
+    public function setPhase($phase)
     {
-        $this->container['body'] = $body;
-
-        return $this;
-    }
-
-    /**
-     * Gets cluster_id
-     *
-     * @return string
-     */
-    public function getClusterId()
-    {
-        return $this->container['cluster_id'];
-    }
-
-    /**
-     * Sets cluster_id
-     *
-     * @param string $cluster_id cluster_id
-     *
-     * @return $this
-     */
-    public function setClusterId($cluster_id)
-    {
-        $this->container['cluster_id'] = $cluster_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets headers
-     *
-     * @return \Volcengine\Vke\Model\HeaderForForwardKubernetesApiInput[]
-     */
-    public function getHeaders()
-    {
-        return $this->container['headers'];
-    }
-
-    /**
-     * Sets headers
-     *
-     * @param \Volcengine\Vke\Model\HeaderForForwardKubernetesApiInput[] $headers headers
-     *
-     * @return $this
-     */
-    public function setHeaders($headers)
-    {
-        $this->container['headers'] = $headers;
-
-        return $this;
-    }
-
-    /**
-     * Gets method
-     *
-     * @return string
-     */
-    public function getMethod()
-    {
-        return $this->container['method'];
-    }
-
-    /**
-     * Sets method
-     *
-     * @param string $method method
-     *
-     * @return $this
-     */
-    public function setMethod($method)
-    {
-        $this->container['method'] = $method;
-
-        return $this;
-    }
-
-    /**
-     * Gets path
-     *
-     * @return string
-     */
-    public function getPath()
-    {
-        return $this->container['path'];
-    }
-
-    /**
-     * Sets path
-     *
-     * @param string $path path
-     *
-     * @return $this
-     */
-    public function setPath($path)
-    {
-        $this->container['path'] = $path;
+        $allowedValues = $this->getPhaseAllowableValues();
+        if (!is_null($phase) && !in_array($phase, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'phase', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['phase'] = $phase;
 
         return $this;
     }

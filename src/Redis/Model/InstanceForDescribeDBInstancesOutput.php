@@ -52,7 +52,9 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
         'status' => 'string',
         'tags' => '\Volcengine\Redis\Model\TagForDescribeDBInstancesOutput[]',
         'vip' => 'string',
+        'vips_msplb' => '\Volcengine\Redis\Model\VIPsMsplbForDescribeDBInstancesOutput[]',
         'vipv6' => 'string',
+        'vipv6s_msplb' => '\Volcengine\Redis\Model\VIPv6sMsplbForDescribeDBInstancesOutput[]',
         'vpc_id' => 'string',
         'zone_ids' => 'string[]'
     ];
@@ -87,7 +89,9 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
         'status' => null,
         'tags' => null,
         'vip' => null,
+        'vips_msplb' => null,
         'vipv6' => null,
+        'vipv6s_msplb' => null,
         'vpc_id' => null,
         'zone_ids' => null
     ];
@@ -143,7 +147,9 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
         'status' => 'Status',
         'tags' => 'Tags',
         'vip' => 'VIP',
+        'vips_msplb' => 'VIPs_msplb',
         'vipv6' => 'VIPv6',
+        'vipv6s_msplb' => 'VIPv6s_msplb',
         'vpc_id' => 'VpcId',
         'zone_ids' => 'ZoneIds'
     ];
@@ -178,7 +184,9 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
         'status' => 'setStatus',
         'tags' => 'setTags',
         'vip' => 'setVip',
+        'vips_msplb' => 'setVipsMsplb',
         'vipv6' => 'setVipv6',
+        'vipv6s_msplb' => 'setVipv6sMsplb',
         'vpc_id' => 'setVpcId',
         'zone_ids' => 'setZoneIds'
     ];
@@ -213,7 +221,9 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
         'status' => 'getStatus',
         'tags' => 'getTags',
         'vip' => 'getVip',
+        'vips_msplb' => 'getVipsMsplb',
         'vipv6' => 'getVipv6',
+        'vipv6s_msplb' => 'getVipv6sMsplb',
         'vpc_id' => 'getVpcId',
         'zone_ids' => 'getZoneIds'
     ];
@@ -292,7 +302,9 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
         $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
         $this->container['vip'] = isset($data['vip']) ? $data['vip'] : null;
+        $this->container['vips_msplb'] = isset($data['vips_msplb']) ? $data['vips_msplb'] : null;
         $this->container['vipv6'] = isset($data['vipv6']) ? $data['vipv6'] : null;
+        $this->container['vipv6s_msplb'] = isset($data['vipv6s_msplb']) ? $data['vipv6s_msplb'] : null;
         $this->container['vpc_id'] = isset($data['vpc_id']) ? $data['vpc_id'] : null;
         $this->container['zone_ids'] = isset($data['zone_ids']) ? $data['zone_ids'] : null;
     }
@@ -898,6 +910,30 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
     }
 
     /**
+     * Gets vips_msplb
+     *
+     * @return \Volcengine\Redis\Model\VIPsMsplbForDescribeDBInstancesOutput[]
+     */
+    public function getVipsMsplb()
+    {
+        return $this->container['vips_msplb'];
+    }
+
+    /**
+     * Sets vips_msplb
+     *
+     * @param \Volcengine\Redis\Model\VIPsMsplbForDescribeDBInstancesOutput[] $vips_msplb vips_msplb
+     *
+     * @return $this
+     */
+    public function setVipsMsplb($vips_msplb)
+    {
+        $this->container['vips_msplb'] = $vips_msplb;
+
+        return $this;
+    }
+
+    /**
      * Gets vipv6
      *
      * @return string
@@ -917,6 +953,30 @@ class InstanceForDescribeDBInstancesOutput implements ModelInterface, ArrayAcces
     public function setVipv6($vipv6)
     {
         $this->container['vipv6'] = $vipv6;
+
+        return $this;
+    }
+
+    /**
+     * Gets vipv6s_msplb
+     *
+     * @return \Volcengine\Redis\Model\VIPv6sMsplbForDescribeDBInstancesOutput[]
+     */
+    public function getVipv6sMsplb()
+    {
+        return $this->container['vipv6s_msplb'];
+    }
+
+    /**
+     * Sets vipv6s_msplb
+     *
+     * @param \Volcengine\Redis\Model\VIPv6sMsplbForDescribeDBInstancesOutput[] $vipv6s_msplb vipv6s_msplb
+     *
+     * @return $this
+     */
+    public function setVipv6sMsplb($vipv6s_msplb)
+    {
+        $this->container['vipv6s_msplb'] = $vipv6s_msplb;
 
         return $this;
     }
