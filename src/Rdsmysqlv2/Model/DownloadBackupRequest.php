@@ -29,7 +29,11 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'backup_id' => 'string',
-        'instance_id' => 'string'
+        'export_format' => 'string',
+        'export_time' => 'string',
+        'instance_id' => 'string',
+        'tos_bucket' => 'string',
+        'tos_prefix' => 'string'
     ];
 
     /**
@@ -39,7 +43,11 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'backup_id' => null,
-        'instance_id' => null
+        'export_format' => null,
+        'export_time' => null,
+        'instance_id' => null,
+        'tos_bucket' => null,
+        'tos_prefix' => null
     ];
 
     /**
@@ -70,7 +78,11 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'backup_id' => 'BackupId',
-        'instance_id' => 'InstanceId'
+        'export_format' => 'ExportFormat',
+        'export_time' => 'ExportTime',
+        'instance_id' => 'InstanceId',
+        'tos_bucket' => 'TosBucket',
+        'tos_prefix' => 'TosPrefix'
     ];
 
     /**
@@ -80,7 +92,11 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'backup_id' => 'setBackupId',
-        'instance_id' => 'setInstanceId'
+        'export_format' => 'setExportFormat',
+        'export_time' => 'setExportTime',
+        'instance_id' => 'setInstanceId',
+        'tos_bucket' => 'setTosBucket',
+        'tos_prefix' => 'setTosPrefix'
     ];
 
     /**
@@ -90,7 +106,11 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'backup_id' => 'getBackupId',
-        'instance_id' => 'getInstanceId'
+        'export_format' => 'getExportFormat',
+        'export_time' => 'getExportTime',
+        'instance_id' => 'getInstanceId',
+        'tos_bucket' => 'getTosBucket',
+        'tos_prefix' => 'getTosPrefix'
     ];
 
     /**
@@ -144,7 +164,11 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['backup_id'] = isset($data['backup_id']) ? $data['backup_id'] : null;
+        $this->container['export_format'] = isset($data['export_format']) ? $data['export_format'] : null;
+        $this->container['export_time'] = isset($data['export_time']) ? $data['export_time'] : null;
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
+        $this->container['tos_bucket'] = isset($data['tos_bucket']) ? $data['tos_bucket'] : null;
+        $this->container['tos_prefix'] = isset($data['tos_prefix']) ? $data['tos_prefix'] : null;
     }
 
     /**
@@ -202,6 +226,54 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets export_format
+     *
+     * @return string
+     */
+    public function getExportFormat()
+    {
+        return $this->container['export_format'];
+    }
+
+    /**
+     * Sets export_format
+     *
+     * @param string $export_format export_format
+     *
+     * @return $this
+     */
+    public function setExportFormat($export_format)
+    {
+        $this->container['export_format'] = $export_format;
+
+        return $this;
+    }
+
+    /**
+     * Gets export_time
+     *
+     * @return string
+     */
+    public function getExportTime()
+    {
+        return $this->container['export_time'];
+    }
+
+    /**
+     * Sets export_time
+     *
+     * @param string $export_time export_time
+     *
+     * @return $this
+     */
+    public function setExportTime($export_time)
+    {
+        $this->container['export_time'] = $export_time;
+
+        return $this;
+    }
+
+    /**
      * Gets instance_id
      *
      * @return string
@@ -221,6 +293,54 @@ class DownloadBackupRequest implements ModelInterface, ArrayAccess
     public function setInstanceId($instance_id)
     {
         $this->container['instance_id'] = $instance_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets tos_bucket
+     *
+     * @return string
+     */
+    public function getTosBucket()
+    {
+        return $this->container['tos_bucket'];
+    }
+
+    /**
+     * Sets tos_bucket
+     *
+     * @param string $tos_bucket tos_bucket
+     *
+     * @return $this
+     */
+    public function setTosBucket($tos_bucket)
+    {
+        $this->container['tos_bucket'] = $tos_bucket;
+
+        return $this;
+    }
+
+    /**
+     * Gets tos_prefix
+     *
+     * @return string
+     */
+    public function getTosPrefix()
+    {
+        return $this->container['tos_prefix'];
+    }
+
+    /**
+     * Sets tos_prefix
+     *
+     * @param string $tos_prefix tos_prefix
+     *
+     * @return $this
+     */
+    public function setTosPrefix($tos_prefix)
+    {
+        $this->container['tos_prefix'] = $tos_prefix;
 
         return $this;
     }

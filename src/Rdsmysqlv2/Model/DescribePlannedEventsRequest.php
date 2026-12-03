@@ -33,6 +33,8 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
         'event_id' => 'string',
         'event_type' => 'string[]',
         'instance_id' => 'string',
+        'limit' => 'int',
+        'offset' => 'int',
         'status' => 'string[]'
     ];
 
@@ -47,6 +49,8 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
         'event_id' => null,
         'event_type' => null,
         'instance_id' => null,
+        'limit' => 'int32',
+        'offset' => 'int32',
         'status' => null
     ];
 
@@ -82,6 +86,8 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
         'event_id' => 'EventId',
         'event_type' => 'EventType',
         'instance_id' => 'InstanceId',
+        'limit' => 'Limit',
+        'offset' => 'Offset',
         'status' => 'Status'
     ];
 
@@ -96,6 +102,8 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
         'event_id' => 'setEventId',
         'event_type' => 'setEventType',
         'instance_id' => 'setInstanceId',
+        'limit' => 'setLimit',
+        'offset' => 'setOffset',
         'status' => 'setStatus'
     ];
 
@@ -110,6 +118,8 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
         'event_id' => 'getEventId',
         'event_type' => 'getEventType',
         'instance_id' => 'getInstanceId',
+        'limit' => 'getLimit',
+        'offset' => 'getOffset',
         'status' => 'getStatus'
     ];
 
@@ -168,6 +178,8 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
         $this->container['event_id'] = isset($data['event_id']) ? $data['event_id'] : null;
         $this->container['event_type'] = isset($data['event_type']) ? $data['event_type'] : null;
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
+        $this->container['limit'] = isset($data['limit']) ? $data['limit'] : null;
+        $this->container['offset'] = isset($data['offset']) ? $data['offset'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
     }
 
@@ -180,6 +192,12 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['limit'] === null) {
+            $invalidProperties[] = "'limit' can't be null";
+        }
+        if ($this->container['offset'] === null) {
+            $invalidProperties[] = "'offset' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -311,6 +329,54 @@ class DescribePlannedEventsRequest implements ModelInterface, ArrayAccess
     public function setInstanceId($instance_id)
     {
         $this->container['instance_id'] = $instance_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets limit
+     *
+     * @return int
+     */
+    public function getLimit()
+    {
+        return $this->container['limit'];
+    }
+
+    /**
+     * Sets limit
+     *
+     * @param int $limit limit
+     *
+     * @return $this
+     */
+    public function setLimit($limit)
+    {
+        $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int $offset offset
+     *
+     * @return $this
+     */
+    public function setOffset($offset)
+    {
+        $this->container['offset'] = $offset;
 
         return $this;
     }

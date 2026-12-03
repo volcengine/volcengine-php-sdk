@@ -31,6 +31,7 @@ class ModifyDBEndpointRequest implements ModelInterface, ArrayAccess
         'auto_add_new_nodes' => 'bool',
         'connect_all_slave_nodes' => 'bool',
         'connection_pool_type' => 'string',
+        'consistent_read_config' => '\Volcengine\Rdsmysqlv2\Model\ConsistentReadConfigForModifyDBEndpointInput',
         'custom_route_strategy' => '\Volcengine\Rdsmysqlv2\Model\CustomRouteStrategyForModifyDBEndpointInput',
         'description' => 'string',
         'enable_connection_persistent' => 'bool',
@@ -60,6 +61,7 @@ class ModifyDBEndpointRequest implements ModelInterface, ArrayAccess
         'auto_add_new_nodes' => null,
         'connect_all_slave_nodes' => null,
         'connection_pool_type' => null,
+        'consistent_read_config' => null,
         'custom_route_strategy' => null,
         'description' => null,
         'enable_connection_persistent' => null,
@@ -110,6 +112,7 @@ class ModifyDBEndpointRequest implements ModelInterface, ArrayAccess
         'auto_add_new_nodes' => 'AutoAddNewNodes',
         'connect_all_slave_nodes' => 'ConnectAllSlaveNodes',
         'connection_pool_type' => 'ConnectionPoolType',
+        'consistent_read_config' => 'ConsistentReadConfig',
         'custom_route_strategy' => 'CustomRouteStrategy',
         'description' => 'Description',
         'enable_connection_persistent' => 'EnableConnectionPersistent',
@@ -139,6 +142,7 @@ class ModifyDBEndpointRequest implements ModelInterface, ArrayAccess
         'auto_add_new_nodes' => 'setAutoAddNewNodes',
         'connect_all_slave_nodes' => 'setConnectAllSlaveNodes',
         'connection_pool_type' => 'setConnectionPoolType',
+        'consistent_read_config' => 'setConsistentReadConfig',
         'custom_route_strategy' => 'setCustomRouteStrategy',
         'description' => 'setDescription',
         'enable_connection_persistent' => 'setEnableConnectionPersistent',
@@ -168,6 +172,7 @@ class ModifyDBEndpointRequest implements ModelInterface, ArrayAccess
         'auto_add_new_nodes' => 'getAutoAddNewNodes',
         'connect_all_slave_nodes' => 'getConnectAllSlaveNodes',
         'connection_pool_type' => 'getConnectionPoolType',
+        'consistent_read_config' => 'getConsistentReadConfig',
         'custom_route_strategy' => 'getCustomRouteStrategy',
         'description' => 'getDescription',
         'enable_connection_persistent' => 'getEnableConnectionPersistent',
@@ -241,6 +246,7 @@ class ModifyDBEndpointRequest implements ModelInterface, ArrayAccess
         $this->container['auto_add_new_nodes'] = isset($data['auto_add_new_nodes']) ? $data['auto_add_new_nodes'] : null;
         $this->container['connect_all_slave_nodes'] = isset($data['connect_all_slave_nodes']) ? $data['connect_all_slave_nodes'] : null;
         $this->container['connection_pool_type'] = isset($data['connection_pool_type']) ? $data['connection_pool_type'] : null;
+        $this->container['consistent_read_config'] = isset($data['consistent_read_config']) ? $data['consistent_read_config'] : null;
         $this->container['custom_route_strategy'] = isset($data['custom_route_strategy']) ? $data['custom_route_strategy'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['enable_connection_persistent'] = isset($data['enable_connection_persistent']) ? $data['enable_connection_persistent'] : null;
@@ -359,6 +365,30 @@ class ModifyDBEndpointRequest implements ModelInterface, ArrayAccess
     public function setConnectionPoolType($connection_pool_type)
     {
         $this->container['connection_pool_type'] = $connection_pool_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets consistent_read_config
+     *
+     * @return \Volcengine\Rdsmysqlv2\Model\ConsistentReadConfigForModifyDBEndpointInput
+     */
+    public function getConsistentReadConfig()
+    {
+        return $this->container['consistent_read_config'];
+    }
+
+    /**
+     * Sets consistent_read_config
+     *
+     * @param \Volcengine\Rdsmysqlv2\Model\ConsistentReadConfigForModifyDBEndpointInput $consistent_read_config consistent_read_config
+     *
+     * @return $this
+     */
+    public function setConsistentReadConfig($consistent_read_config)
+    {
+        $this->container['consistent_read_config'] = $consistent_read_config;
 
         return $this;
     }
