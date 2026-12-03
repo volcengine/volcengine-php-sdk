@@ -29,6 +29,7 @@ class ListPhoneTemplateRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'aosp_version' => 'string',
+        'is_public' => 'bool',
         'max_results' => 'int',
         'next_token' => 'string',
         'phone_template_id' => 'string',
@@ -44,6 +45,7 @@ class ListPhoneTemplateRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'aosp_version' => null,
+        'is_public' => null,
         'max_results' => 'int32',
         'next_token' => null,
         'phone_template_id' => null,
@@ -80,6 +82,7 @@ class ListPhoneTemplateRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'aosp_version' => 'AospVersion',
+        'is_public' => 'IsPublic',
         'max_results' => 'MaxResults',
         'next_token' => 'NextToken',
         'phone_template_id' => 'PhoneTemplateId',
@@ -95,6 +98,7 @@ class ListPhoneTemplateRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'aosp_version' => 'setAospVersion',
+        'is_public' => 'setIsPublic',
         'max_results' => 'setMaxResults',
         'next_token' => 'setNextToken',
         'phone_template_id' => 'setPhoneTemplateId',
@@ -110,6 +114,7 @@ class ListPhoneTemplateRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'aosp_version' => 'getAospVersion',
+        'is_public' => 'getIsPublic',
         'max_results' => 'getMaxResults',
         'next_token' => 'getNextToken',
         'phone_template_id' => 'getPhoneTemplateId',
@@ -169,6 +174,7 @@ class ListPhoneTemplateRequest implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['aosp_version'] = isset($data['aosp_version']) ? $data['aosp_version'] : null;
+        $this->container['is_public'] = isset($data['is_public']) ? $data['is_public'] : null;
         $this->container['max_results'] = isset($data['max_results']) ? $data['max_results'] : null;
         $this->container['next_token'] = isset($data['next_token']) ? $data['next_token'] : null;
         $this->container['phone_template_id'] = isset($data['phone_template_id']) ? $data['phone_template_id'] : null;
@@ -221,6 +227,30 @@ class ListPhoneTemplateRequest implements ModelInterface, ArrayAccess
     public function setAospVersion($aosp_version)
     {
         $this->container['aosp_version'] = $aosp_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_public
+     *
+     * @return bool
+     */
+    public function getIsPublic()
+    {
+        return $this->container['is_public'];
+    }
+
+    /**
+     * Sets is_public
+     *
+     * @param bool $is_public is_public
+     *
+     * @return $this
+     */
+    public function setIsPublic($is_public)
+    {
+        $this->container['is_public'] = $is_public;
 
         return $this;
     }
