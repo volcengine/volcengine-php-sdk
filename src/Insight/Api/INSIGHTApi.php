@@ -130,6 +130,378 @@ class INSIGHTApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function confirmBrandProfile($body = null)
+    {
+        list($response) = $this->confirmBrandProfileWithHttpInfo($body);
+        return $response;
+    }
+
+    public function confirmBrandProfileWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ConfirmBrandProfileResponse';
+        $request = $this->confirmBrandProfileRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function confirmBrandProfileAsync($body = null)
+    {
+        return $this->confirmBrandProfileAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function confirmBrandProfileAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ConfirmBrandProfileResponse';
+        $request = $this->confirmBrandProfileRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function confirmBrandProfileRequest($body)
+    {
+        $resourcePath = '/ConfirmBrandProfile/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createBrand($body = null)
+    {
+        list($response) = $this->createBrandWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createBrandWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreateBrandResponse';
+        $request = $this->createBrandRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createBrandAsync($body = null)
+    {
+        return $this->createBrandAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createBrandAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreateBrandResponse';
+        $request = $this->createBrandRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createBrandRequest($body)
+    {
+        $resourcePath = '/CreateBrand/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createHistoryBackfill($body = null)
+    {
+        list($response) = $this->createHistoryBackfillWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createHistoryBackfillWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreateHistoryBackfillResponse';
+        $request = $this->createHistoryBackfillRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createHistoryBackfillAsync($body = null)
+    {
+        return $this->createHistoryBackfillAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createHistoryBackfillAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreateHistoryBackfillResponse';
+        $request = $this->createHistoryBackfillRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createHistoryBackfillRequest($body)
+    {
+        $resourcePath = '/CreateHistoryBackfill/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createMonitorTask($body = null)
+    {
+        list($response) = $this->createMonitorTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createMonitorTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreateMonitorTaskResponse';
+        $request = $this->createMonitorTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createMonitorTaskAsync($body = null)
+    {
+        return $this->createMonitorTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createMonitorTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreateMonitorTaskResponse';
+        $request = $this->createMonitorTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createMonitorTaskRequest($body)
+    {
+        $resourcePath = '/CreateMonitorTask/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createPublishingTask($body = null)
+    {
+        list($response) = $this->createPublishingTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createPublishingTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreatePublishingTaskResponse';
+        $request = $this->createPublishingTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createPublishingTaskAsync($body = null)
+    {
+        return $this->createPublishingTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createPublishingTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\CreatePublishingTaskResponse';
+        $request = $this->createPublishingTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createPublishingTaskRequest($body)
+    {
+        $resourcePath = '/CreatePublishingTask/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteBrand($body = null)
+    {
+        list($response) = $this->deleteBrandWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteBrandWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\DeleteBrandResponse';
+        $request = $this->deleteBrandRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteBrandAsync($body = null)
+    {
+        return $this->deleteBrandAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteBrandAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\DeleteBrandResponse';
+        $request = $this->deleteBrandRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteBrandRequest($body)
+    {
+        $resourcePath = '/DeleteBrand/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function expertInvokeAPI($body = null)
     {
         list($response) = $this->expertInvokeAPIWithHttpInfo($body);
@@ -164,6 +536,316 @@ class INSIGHTApi
     protected function expertInvokeAPIRequest($body)
     {
         $resourcePath = '/ExpertInvokeAPI/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getBrand($body = null)
+    {
+        list($response) = $this->getBrandWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getBrandWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetBrandResponse';
+        $request = $this->getBrandRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getBrandAsync($body = null)
+    {
+        return $this->getBrandAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getBrandAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetBrandResponse';
+        $request = $this->getBrandRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getBrandRequest($body)
+    {
+        $resourcePath = '/GetBrand/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getDiagnosisInstance($body = null)
+    {
+        list($response) = $this->getDiagnosisInstanceWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getDiagnosisInstanceWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetDiagnosisInstanceResponse';
+        $request = $this->getDiagnosisInstanceRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getDiagnosisInstanceAsync($body = null)
+    {
+        return $this->getDiagnosisInstanceAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getDiagnosisInstanceAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetDiagnosisInstanceResponse';
+        $request = $this->getDiagnosisInstanceRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getDiagnosisInstanceRequest($body)
+    {
+        $resourcePath = '/GetDiagnosisInstance/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getMonitorTask($body = null)
+    {
+        list($response) = $this->getMonitorTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getMonitorTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetMonitorTaskResponse';
+        $request = $this->getMonitorTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getMonitorTaskAsync($body = null)
+    {
+        return $this->getMonitorTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getMonitorTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetMonitorTaskResponse';
+        $request = $this->getMonitorTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getMonitorTaskRequest($body)
+    {
+        $resourcePath = '/GetMonitorTask/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getPostEngagement($body = null)
+    {
+        list($response) = $this->getPostEngagementWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPostEngagementWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetPostEngagementResponse';
+        $request = $this->getPostEngagementRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPostEngagementAsync($body = null)
+    {
+        return $this->getPostEngagementAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPostEngagementAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetPostEngagementResponse';
+        $request = $this->getPostEngagementRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPostEngagementRequest($body)
+    {
+        $resourcePath = '/GetPostEngagement/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getPublishingTask($body = null)
+    {
+        list($response) = $this->getPublishingTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPublishingTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetPublishingTaskResponse';
+        $request = $this->getPublishingTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPublishingTaskAsync($body = null)
+    {
+        return $this->getPublishingTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPublishingTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\GetPublishingTaskResponse';
+        $request = $this->getPublishingTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPublishingTaskRequest($body)
+    {
+        $resourcePath = '/GetPublishingTask/2025-09-05/insight/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -316,6 +998,68 @@ class INSIGHTApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function listBrand($body = null)
+    {
+        list($response) = $this->listBrandWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listBrandWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ListBrandResponse';
+        $request = $this->listBrandRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listBrandAsync($body = null)
+    {
+        return $this->listBrandAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listBrandAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ListBrandResponse';
+        $request = $this->listBrandRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listBrandRequest($body)
+    {
+        $resourcePath = '/ListBrand/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function listCustomSubsTask($body = null)
     {
         list($response) = $this->listCustomSubsTaskWithHttpInfo($body);
@@ -356,6 +1100,130 @@ class INSIGHTApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listDiagnosisInstances($body = null)
+    {
+        list($response) = $this->listDiagnosisInstancesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listDiagnosisInstancesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ListDiagnosisInstancesResponse';
+        $request = $this->listDiagnosisInstancesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listDiagnosisInstancesAsync($body = null)
+    {
+        return $this->listDiagnosisInstancesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listDiagnosisInstancesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ListDiagnosisInstancesResponse';
+        $request = $this->listDiagnosisInstancesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listDiagnosisInstancesRequest($body)
+    {
+        $resourcePath = '/ListDiagnosisInstances/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPublishingChannels($body = null)
+    {
+        list($response) = $this->listPublishingChannelsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPublishingChannelsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ListPublishingChannelsResponse';
+        $request = $this->listPublishingChannelsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPublishingChannelsAsync($body = null)
+    {
+        return $this->listPublishingChannelsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPublishingChannelsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\ListPublishingChannelsResponse';
+        $request = $this->listPublishingChannelsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPublishingChannelsRequest($body)
+    {
+        $resourcePath = '/ListPublishingChannels/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];
@@ -542,6 +1410,316 @@ class INSIGHTApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function refreshPostEngagement($body = null)
+    {
+        list($response) = $this->refreshPostEngagementWithHttpInfo($body);
+        return $response;
+    }
+
+    public function refreshPostEngagementWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\RefreshPostEngagementResponse';
+        $request = $this->refreshPostEngagementRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function refreshPostEngagementAsync($body = null)
+    {
+        return $this->refreshPostEngagementAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function refreshPostEngagementAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\RefreshPostEngagementResponse';
+        $request = $this->refreshPostEngagementRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function refreshPostEngagementRequest($body)
+    {
+        $resourcePath = '/RefreshPostEngagement/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function submitDiagnosisInstanceWithTopQuery($body = null)
+    {
+        list($response) = $this->submitDiagnosisInstanceWithTopQueryWithHttpInfo($body);
+        return $response;
+    }
+
+    public function submitDiagnosisInstanceWithTopQueryWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\SubmitDiagnosisInstanceWithTopQueryResponse';
+        $request = $this->submitDiagnosisInstanceWithTopQueryRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function submitDiagnosisInstanceWithTopQueryAsync($body = null)
+    {
+        return $this->submitDiagnosisInstanceWithTopQueryAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function submitDiagnosisInstanceWithTopQueryAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\SubmitDiagnosisInstanceWithTopQueryResponse';
+        $request = $this->submitDiagnosisInstanceWithTopQueryRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function submitDiagnosisInstanceWithTopQueryRequest($body)
+    {
+        $resourcePath = '/SubmitDiagnosisInstanceWithTopQuery/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateBrand($body = null)
+    {
+        list($response) = $this->updateBrandWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateBrandWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\UpdateBrandResponse';
+        $request = $this->updateBrandRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateBrandAsync($body = null)
+    {
+        return $this->updateBrandAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateBrandAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\UpdateBrandResponse';
+        $request = $this->updateBrandRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateBrandRequest($body)
+    {
+        $resourcePath = '/UpdateBrand/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateMonitorTaskConfig($body = null)
+    {
+        list($response) = $this->updateMonitorTaskConfigWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateMonitorTaskConfigWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\UpdateMonitorTaskConfigResponse';
+        $request = $this->updateMonitorTaskConfigRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateMonitorTaskConfigAsync($body = null)
+    {
+        return $this->updateMonitorTaskConfigAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateMonitorTaskConfigAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\UpdateMonitorTaskConfigResponse';
+        $request = $this->updateMonitorTaskConfigRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateMonitorTaskConfigRequest($body)
+    {
+        $resourcePath = '/UpdateMonitorTaskConfig/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateMonitorTaskStatus($body = null)
+    {
+        list($response) = $this->updateMonitorTaskStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateMonitorTaskStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\UpdateMonitorTaskStatusResponse';
+        $request = $this->updateMonitorTaskStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateMonitorTaskStatusAsync($body = null)
+    {
+        return $this->updateMonitorTaskStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateMonitorTaskStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\UpdateMonitorTaskStatusResponse';
+        $request = $this->updateMonitorTaskStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateMonitorTaskStatusRequest($body)
+    {
+        $resourcePath = '/UpdateMonitorTaskStatus/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];
