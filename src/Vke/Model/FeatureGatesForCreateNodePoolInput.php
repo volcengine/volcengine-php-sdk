@@ -28,7 +28,10 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'cluster_trust_bundle' => 'bool',
+        'cluster_trust_bundle_projection' => 'bool',
         'in_place_pod_vertical_scaling' => 'bool',
+        'pod_certificate_request' => 'bool',
         'qo_s_resource_manager' => 'bool'
     ];
 
@@ -38,7 +41,10 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'cluster_trust_bundle' => null,
+        'cluster_trust_bundle_projection' => null,
         'in_place_pod_vertical_scaling' => null,
+        'pod_certificate_request' => null,
         'qo_s_resource_manager' => null
     ];
 
@@ -69,7 +75,10 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_trust_bundle' => 'ClusterTrustBundle',
+        'cluster_trust_bundle_projection' => 'ClusterTrustBundleProjection',
         'in_place_pod_vertical_scaling' => 'InPlacePodVerticalScaling',
+        'pod_certificate_request' => 'PodCertificateRequest',
         'qo_s_resource_manager' => 'QoSResourceManager'
     ];
 
@@ -79,7 +88,10 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'cluster_trust_bundle' => 'setClusterTrustBundle',
+        'cluster_trust_bundle_projection' => 'setClusterTrustBundleProjection',
         'in_place_pod_vertical_scaling' => 'setInPlacePodVerticalScaling',
+        'pod_certificate_request' => 'setPodCertificateRequest',
         'qo_s_resource_manager' => 'setQoSResourceManager'
     ];
 
@@ -89,7 +101,10 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'cluster_trust_bundle' => 'getClusterTrustBundle',
+        'cluster_trust_bundle_projection' => 'getClusterTrustBundleProjection',
         'in_place_pod_vertical_scaling' => 'getInPlacePodVerticalScaling',
+        'pod_certificate_request' => 'getPodCertificateRequest',
         'qo_s_resource_manager' => 'getQoSResourceManager'
     ];
 
@@ -143,7 +158,10 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['cluster_trust_bundle'] = isset($data['cluster_trust_bundle']) ? $data['cluster_trust_bundle'] : null;
+        $this->container['cluster_trust_bundle_projection'] = isset($data['cluster_trust_bundle_projection']) ? $data['cluster_trust_bundle_projection'] : null;
         $this->container['in_place_pod_vertical_scaling'] = isset($data['in_place_pod_vertical_scaling']) ? $data['in_place_pod_vertical_scaling'] : null;
+        $this->container['pod_certificate_request'] = isset($data['pod_certificate_request']) ? $data['pod_certificate_request'] : null;
         $this->container['qo_s_resource_manager'] = isset($data['qo_s_resource_manager']) ? $data['qo_s_resource_manager'] : null;
     }
 
@@ -172,6 +190,54 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
 
 
     /**
+     * Gets cluster_trust_bundle
+     *
+     * @return bool
+     */
+    public function getClusterTrustBundle()
+    {
+        return $this->container['cluster_trust_bundle'];
+    }
+
+    /**
+     * Sets cluster_trust_bundle
+     *
+     * @param bool $cluster_trust_bundle cluster_trust_bundle
+     *
+     * @return $this
+     */
+    public function setClusterTrustBundle($cluster_trust_bundle)
+    {
+        $this->container['cluster_trust_bundle'] = $cluster_trust_bundle;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_trust_bundle_projection
+     *
+     * @return bool
+     */
+    public function getClusterTrustBundleProjection()
+    {
+        return $this->container['cluster_trust_bundle_projection'];
+    }
+
+    /**
+     * Sets cluster_trust_bundle_projection
+     *
+     * @param bool $cluster_trust_bundle_projection cluster_trust_bundle_projection
+     *
+     * @return $this
+     */
+    public function setClusterTrustBundleProjection($cluster_trust_bundle_projection)
+    {
+        $this->container['cluster_trust_bundle_projection'] = $cluster_trust_bundle_projection;
+
+        return $this;
+    }
+
+    /**
      * Gets in_place_pod_vertical_scaling
      *
      * @return bool
@@ -191,6 +257,30 @@ class FeatureGatesForCreateNodePoolInput implements ModelInterface, ArrayAccess
     public function setInPlacePodVerticalScaling($in_place_pod_vertical_scaling)
     {
         $this->container['in_place_pod_vertical_scaling'] = $in_place_pod_vertical_scaling;
+
+        return $this;
+    }
+
+    /**
+     * Gets pod_certificate_request
+     *
+     * @return bool
+     */
+    public function getPodCertificateRequest()
+    {
+        return $this->container['pod_certificate_request'];
+    }
+
+    /**
+     * Sets pod_certificate_request
+     *
+     * @param bool $pod_certificate_request pod_certificate_request
+     *
+     * @return $this
+     */
+    public function setPodCertificateRequest($pod_certificate_request)
+    {
+        $this->container['pod_certificate_request'] = $pod_certificate_request;
 
         return $this;
     }

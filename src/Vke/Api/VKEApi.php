@@ -3850,6 +3850,68 @@ class VKEApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function updateNodePoolNodesConfig($body = null)
+    {
+        list($response) = $this->updateNodePoolNodesConfigWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateNodePoolNodesConfigWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vke\Model\UpdateNodePoolNodesConfigResponse';
+        $request = $this->updateNodePoolNodesConfigRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateNodePoolNodesConfigAsync($body = null)
+    {
+        return $this->updateNodePoolNodesConfigAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateNodePoolNodesConfigAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vke\Model\UpdateNodePoolNodesConfigResponse';
+        $request = $this->updateNodePoolNodesConfigRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateNodePoolNodesConfigRequest($body)
+    {
+        $resourcePath = '/UpdateNodePoolNodesConfig/2022-05-12/vke/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function updateRemedyRule($body = null)
     {
         list($response) = $this->updateRemedyRuleWithHttpInfo($body);

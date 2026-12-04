@@ -1,0 +1,12 @@
+{
+  "actions": [
+    "UpdateNodePoolNodesConfig",
+    "UpdateNodePoolConfig",
+    "UpdateClusterConfig",
+    "CreateNodePool",
+    "ListNodePools"
+  ],
+  "description": "VKE: 新增 UpdateNodePoolNodesConfig；修改 UpdateNodePoolConfig, UpdateClusterConfig, CreateNodePool, ListNodePools",
+  "modules": "service/vke",
+  "type": "breaking-change"
+}
