@@ -68,6 +68,502 @@ class DATALEAP20260301Api
         return $this->config;
     }
 
+    public function abortAdhocInstanceStatus($body = null)
+    {
+        list($response) = $this->abortAdhocInstanceStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function abortAdhocInstanceStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AbortAdhocInstanceStatusResponse';
+        $request = $this->abortAdhocInstanceStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function abortAdhocInstanceStatusAsync($body = null)
+    {
+        return $this->abortAdhocInstanceStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function abortAdhocInstanceStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AbortAdhocInstanceStatusResponse';
+        $request = $this->abortAdhocInstanceStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function abortAdhocInstanceStatusRequest($body)
+    {
+        $resourcePath = '/AbortAdhocInstanceStatus/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function abortTaskDebugInstanceStatus($body = null)
+    {
+        list($response) = $this->abortTaskDebugInstanceStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function abortTaskDebugInstanceStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AbortTaskDebugInstanceStatusResponse';
+        $request = $this->abortTaskDebugInstanceStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function abortTaskDebugInstanceStatusAsync($body = null)
+    {
+        return $this->abortTaskDebugInstanceStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function abortTaskDebugInstanceStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AbortTaskDebugInstanceStatusResponse';
+        $request = $this->abortTaskDebugInstanceStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function abortTaskDebugInstanceStatusRequest($body)
+    {
+        $resourcePath = '/AbortTaskDebugInstanceStatus/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function addSecurityUserGroupMembers($body = null)
+    {
+        list($response) = $this->addSecurityUserGroupMembersWithHttpInfo($body);
+        return $response;
+    }
+
+    public function addSecurityUserGroupMembersWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AddSecurityUserGroupMembersResponse';
+        $request = $this->addSecurityUserGroupMembersRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function addSecurityUserGroupMembersAsync($body = null)
+    {
+        return $this->addSecurityUserGroupMembersAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function addSecurityUserGroupMembersAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AddSecurityUserGroupMembersResponse';
+        $request = $this->addSecurityUserGroupMembersRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function addSecurityUserGroupMembersRequest($body)
+    {
+        $resourcePath = '/AddSecurityUserGroupMembers/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function asyncLaunchBackfill($body = null)
+    {
+        list($response) = $this->asyncLaunchBackfillWithHttpInfo($body);
+        return $response;
+    }
+
+    public function asyncLaunchBackfillWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AsyncLaunchBackfillResponse';
+        $request = $this->asyncLaunchBackfillRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function asyncLaunchBackfillAsync($body = null)
+    {
+        return $this->asyncLaunchBackfillAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function asyncLaunchBackfillAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AsyncLaunchBackfillResponse';
+        $request = $this->asyncLaunchBackfillRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function asyncLaunchBackfillRequest($body)
+    {
+        $resourcePath = '/AsyncLaunchBackfill/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function attachEngineToProject($body = null)
+    {
+        list($response) = $this->attachEngineToProjectWithHttpInfo($body);
+        return $response;
+    }
+
+    public function attachEngineToProjectWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AttachEngineToProjectResponse';
+        $request = $this->attachEngineToProjectRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function attachEngineToProjectAsync($body = null)
+    {
+        return $this->attachEngineToProjectAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function attachEngineToProjectAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\AttachEngineToProjectResponse';
+        $request = $this->attachEngineToProjectRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function attachEngineToProjectRequest($body)
+    {
+        $resourcePath = '/AttachEngineToProject/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createAdHocTask($body = null)
+    {
+        list($response) = $this->createAdHocTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createAdHocTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateAdHocTaskResponse';
+        $request = $this->createAdHocTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createAdHocTaskAsync($body = null)
+    {
+        return $this->createAdHocTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createAdHocTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateAdHocTaskResponse';
+        $request = $this->createAdHocTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createAdHocTaskRequest($body)
+    {
+        $resourcePath = '/CreateAdHocTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createAndSaveDevelop($body = null)
+    {
+        list($response) = $this->createAndSaveDevelopWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createAndSaveDevelopWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateAndSaveDevelopResponse';
+        $request = $this->createAndSaveDevelopRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createAndSaveDevelopAsync($body = null)
+    {
+        return $this->createAndSaveDevelopAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createAndSaveDevelopAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateAndSaveDevelopResponse';
+        $request = $this->createAndSaveDevelopRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createAndSaveDevelopRequest($body)
+    {
+        $resourcePath = '/CreateAndSaveDevelop/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createDataRepositories($body = null)
+    {
+        list($response) = $this->createDataRepositoriesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createDataRepositoriesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDataRepositoriesResponse';
+        $request = $this->createDataRepositoriesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createDataRepositoriesAsync($body = null)
+    {
+        return $this->createDataRepositoriesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createDataRepositoriesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDataRepositoriesResponse';
+        $request = $this->createDataRepositoriesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createDataRepositoriesRequest($body)
+    {
+        $resourcePath = '/CreateDataRepositories/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function createDataSource($body = null)
     {
         list($response) = $this->createDataSourceWithHttpInfo($body);
@@ -102,6 +598,192 @@ class DATALEAP20260301Api
     protected function createDataSourceRequest($body)
     {
         $resourcePath = '/CreateDataSource/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createDataStore($body = null)
+    {
+        list($response) = $this->createDataStoreWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createDataStoreWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDataStoreResponse';
+        $request = $this->createDataStoreRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createDataStoreAsync($body = null)
+    {
+        return $this->createDataStoreAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createDataStoreAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDataStoreResponse';
+        $request = $this->createDataStoreRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createDataStoreRequest($body)
+    {
+        $resourcePath = '/CreateDataStore/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createDeployParameter($body = null)
+    {
+        list($response) = $this->createDeployParameterWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createDeployParameterWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDeployParameterResponse';
+        $request = $this->createDeployParameterRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createDeployParameterAsync($body = null)
+    {
+        return $this->createDeployParameterAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createDeployParameterAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDeployParameterResponse';
+        $request = $this->createDeployParameterRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createDeployParameterRequest($body)
+    {
+        $resourcePath = '/CreateDeployParameter/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createDraftTask($body = null)
+    {
+        list($response) = $this->createDraftTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createDraftTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDraftTaskResponse';
+        $request = $this->createDraftTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createDraftTaskAsync($body = null)
+    {
+        return $this->createDraftTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createDraftTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateDraftTaskResponse';
+        $request = $this->createDraftTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createDraftTaskRequest($body)
+    {
+        $resourcePath = '/CreateDraftTask/2026-03-01/dataleap/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -254,6 +936,440 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function createFolder($body = null)
+    {
+        list($response) = $this->createFolderWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createFolderWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateFolderResponse';
+        $request = $this->createFolderRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createFolderAsync($body = null)
+    {
+        return $this->createFolderAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createFolderAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateFolderResponse';
+        $request = $this->createFolderRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createFolderRequest($body)
+    {
+        $resourcePath = '/CreateFolder/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createPipelineAlarmRule($body = null)
+    {
+        list($response) = $this->createPipelineAlarmRuleWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createPipelineAlarmRuleWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreatePipelineAlarmRuleResponse';
+        $request = $this->createPipelineAlarmRuleRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createPipelineAlarmRuleAsync($body = null)
+    {
+        return $this->createPipelineAlarmRuleAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createPipelineAlarmRuleAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreatePipelineAlarmRuleResponse';
+        $request = $this->createPipelineAlarmRuleRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createPipelineAlarmRuleRequest($body)
+    {
+        $resourcePath = '/CreatePipelineAlarmRule/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createProfile($body = null)
+    {
+        list($response) = $this->createProfileWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createProfileWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProfileResponse';
+        $request = $this->createProfileRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createProfileAsync($body = null)
+    {
+        return $this->createProfileAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createProfileAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProfileResponse';
+        $request = $this->createProfileRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createProfileRequest($body)
+    {
+        $resourcePath = '/CreateProfile/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createProject($body = null)
+    {
+        list($response) = $this->createProjectWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createProjectWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProjectResponse';
+        $request = $this->createProjectRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createProjectAsync($body = null)
+    {
+        return $this->createProjectAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createProjectAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProjectResponse';
+        $request = $this->createProjectRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createProjectRequest($body)
+    {
+        $resourcePath = '/CreateProject/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createProjectMember($body = null)
+    {
+        list($response) = $this->createProjectMemberWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createProjectMemberWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProjectMemberResponse';
+        $request = $this->createProjectMemberRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createProjectMemberAsync($body = null)
+    {
+        return $this->createProjectMemberAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createProjectMemberAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProjectMemberResponse';
+        $request = $this->createProjectMemberRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createProjectMemberRequest($body)
+    {
+        $resourcePath = '/CreateProjectMember/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createProjectParam($body = null)
+    {
+        list($response) = $this->createProjectParamWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createProjectParamWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProjectParamResponse';
+        $request = $this->createProjectParamRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createProjectParamAsync($body = null)
+    {
+        return $this->createProjectParamAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createProjectParamAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateProjectParamResponse';
+        $request = $this->createProjectParamRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createProjectParamRequest($body)
+    {
+        $resourcePath = '/CreateProjectParam/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createSecurityApplications($body = null)
+    {
+        list($response) = $this->createSecurityApplicationsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createSecurityApplicationsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateSecurityApplicationsResponse';
+        $request = $this->createSecurityApplicationsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createSecurityApplicationsAsync($body = null)
+    {
+        return $this->createSecurityApplicationsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createSecurityApplicationsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\CreateSecurityApplicationsResponse';
+        $request = $this->createSecurityApplicationsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createSecurityApplicationsRequest($body)
+    {
+        $resourcePath = '/CreateSecurityApplications/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function createSolution($body = null)
     {
         list($response) = $this->createSolutionWithHttpInfo($body);
@@ -288,6 +1404,192 @@ class DATALEAP20260301Api
     protected function createSolutionRequest($body)
     {
         $resourcePath = '/CreateSolution/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function debugDraftTask($body = null)
+    {
+        list($response) = $this->debugDraftTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function debugDraftTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DebugDraftTaskResponse';
+        $request = $this->debugDraftTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function debugDraftTaskAsync($body = null)
+    {
+        return $this->debugDraftTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function debugDraftTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DebugDraftTaskResponse';
+        $request = $this->debugDraftTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function debugDraftTaskRequest($body)
+    {
+        $resourcePath = '/DebugDraftTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function debugDraftTaskById($body = null)
+    {
+        list($response) = $this->debugDraftTaskByIdWithHttpInfo($body);
+        return $response;
+    }
+
+    public function debugDraftTaskByIdWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DebugDraftTaskByIdResponse';
+        $request = $this->debugDraftTaskByIdRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function debugDraftTaskByIdAsync($body = null)
+    {
+        return $this->debugDraftTaskByIdAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function debugDraftTaskByIdAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DebugDraftTaskByIdResponse';
+        $request = $this->debugDraftTaskByIdRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function debugDraftTaskByIdRequest($body)
+    {
+        $resourcePath = '/DebugDraftTaskById/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteAdHocTask($body = null)
+    {
+        list($response) = $this->deleteAdHocTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteAdHocTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteAdHocTaskResponse';
+        $request = $this->deleteAdHocTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteAdHocTaskAsync($body = null)
+    {
+        return $this->deleteAdHocTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteAdHocTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteAdHocTaskResponse';
+        $request = $this->deleteAdHocTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteAdHocTaskRequest($body)
+    {
+        $resourcePath = '/DeleteAdHocTask/2026-03-01/dataleap/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -356,6 +1658,68 @@ class DATALEAP20260301Api
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteDeployParameter($body = null)
+    {
+        list($response) = $this->deleteDeployParameterWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteDeployParameterWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteDeployParameterResponse';
+        $request = $this->deleteDeployParameterRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteDeployParameterAsync($body = null)
+    {
+        return $this->deleteDeployParameterAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteDeployParameterAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteDeployParameterResponse';
+        $request = $this->deleteDeployParameterRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteDeployParameterRequest($body)
+    {
+        $resourcePath = '/DeleteDeployParameter/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];
@@ -626,6 +1990,378 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function deleteFolder($body = null)
+    {
+        list($response) = $this->deleteFolderWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteFolderWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteFolderResponse';
+        $request = $this->deleteFolderRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteFolderAsync($body = null)
+    {
+        return $this->deleteFolderAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteFolderAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteFolderResponse';
+        $request = $this->deleteFolderRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteFolderRequest($body)
+    {
+        $resourcePath = '/DeleteFolder/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deletePipelineAlarmRule($body = null)
+    {
+        list($response) = $this->deletePipelineAlarmRuleWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deletePipelineAlarmRuleWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeletePipelineAlarmRuleResponse';
+        $request = $this->deletePipelineAlarmRuleRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deletePipelineAlarmRuleAsync($body = null)
+    {
+        return $this->deletePipelineAlarmRuleAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deletePipelineAlarmRuleAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeletePipelineAlarmRuleResponse';
+        $request = $this->deletePipelineAlarmRuleRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deletePipelineAlarmRuleRequest($body)
+    {
+        $resourcePath = '/DeletePipelineAlarmRule/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteProfile($body = null)
+    {
+        list($response) = $this->deleteProfileWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteProfileWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProfileResponse';
+        $request = $this->deleteProfileRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteProfileAsync($body = null)
+    {
+        return $this->deleteProfileAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteProfileAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProfileResponse';
+        $request = $this->deleteProfileRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteProfileRequest($body)
+    {
+        $resourcePath = '/DeleteProfile/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteProject($body = null)
+    {
+        list($response) = $this->deleteProjectWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteProjectWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProjectResponse';
+        $request = $this->deleteProjectRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteProjectAsync($body = null)
+    {
+        return $this->deleteProjectAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteProjectAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProjectResponse';
+        $request = $this->deleteProjectRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteProjectRequest($body)
+    {
+        $resourcePath = '/DeleteProject/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteProjectMember($body = null)
+    {
+        list($response) = $this->deleteProjectMemberWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteProjectMemberWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProjectMemberResponse';
+        $request = $this->deleteProjectMemberRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteProjectMemberAsync($body = null)
+    {
+        return $this->deleteProjectMemberAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteProjectMemberAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProjectMemberResponse';
+        $request = $this->deleteProjectMemberRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteProjectMemberRequest($body)
+    {
+        $resourcePath = '/DeleteProjectMember/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteProjectParam($body = null)
+    {
+        list($response) = $this->deleteProjectParamWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteProjectParamWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProjectParamResponse';
+        $request = $this->deleteProjectParamRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteProjectParamAsync($body = null)
+    {
+        return $this->deleteProjectParamAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteProjectParamAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteProjectParamResponse';
+        $request = $this->deleteProjectParamRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteProjectParamRequest($body)
+    {
+        $resourcePath = '/DeleteProjectParam/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function deleteSolution($body = null)
     {
         list($response) = $this->deleteSolutionWithHttpInfo($body);
@@ -666,6 +2402,750 @@ class DATALEAP20260301Api
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deleteTask($body = null)
+    {
+        list($response) = $this->deleteTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteTaskResponse';
+        $request = $this->deleteTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteTaskAsync($body = null)
+    {
+        return $this->deleteTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeleteTaskResponse';
+        $request = $this->deleteTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteTaskRequest($body)
+    {
+        $resourcePath = '/DeleteTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deployPipelineAsync($body = null)
+    {
+        list($response) = $this->deployPipelineAsyncWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deployPipelineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeployPipelineAsyncResponse';
+        $request = $this->deployPipelineAsyncRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deployPipelineAsyncAsync($body = null)
+    {
+        return $this->deployPipelineAsyncAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deployPipelineAsyncAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeployPipelineAsyncResponse';
+        $request = $this->deployPipelineAsyncRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deployPipelineAsyncRequest($body)
+    {
+        $resourcePath = '/DeployPipelineAsync/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deployTask($body = null)
+    {
+        list($response) = $this->deployTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deployTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeployTaskResponse';
+        $request = $this->deployTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deployTaskAsync($body = null)
+    {
+        return $this->deployTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deployTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DeployTaskResponse';
+        $request = $this->deployTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deployTaskRequest($body)
+    {
+        $resourcePath = '/DeployTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function describeSecurityPermissionRenewal($body = null)
+    {
+        list($response) = $this->describeSecurityPermissionRenewalWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeSecurityPermissionRenewalWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DescribeSecurityPermissionRenewalResponse';
+        $request = $this->describeSecurityPermissionRenewalRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeSecurityPermissionRenewalAsync($body = null)
+    {
+        return $this->describeSecurityPermissionRenewalAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeSecurityPermissionRenewalAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DescribeSecurityPermissionRenewalResponse';
+        $request = $this->describeSecurityPermissionRenewalRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeSecurityPermissionRenewalRequest($body)
+    {
+        $resourcePath = '/DescribeSecurityPermissionRenewal/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function disableTask($body = null)
+    {
+        list($response) = $this->disableTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function disableTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DisableTaskResponse';
+        $request = $this->disableTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function disableTaskAsync($body = null)
+    {
+        return $this->disableTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function disableTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\DisableTaskResponse';
+        $request = $this->disableTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function disableTaskRequest($body)
+    {
+        $resourcePath = '/DisableTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function enableTask($body = null)
+    {
+        list($response) = $this->enableTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function enableTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\EnableTaskResponse';
+        $request = $this->enableTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function enableTaskAsync($body = null)
+    {
+        return $this->enableTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function enableTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\EnableTaskResponse';
+        $request = $this->enableTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function enableTaskRequest($body)
+    {
+        $resourcePath = '/EnableTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function explainTaskSQL($body = null)
+    {
+        list($response) = $this->explainTaskSQLWithHttpInfo($body);
+        return $response;
+    }
+
+    public function explainTaskSQLWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ExplainTaskSQLResponse';
+        $request = $this->explainTaskSQLRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function explainTaskSQLAsync($body = null)
+    {
+        return $this->explainTaskSQLAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function explainTaskSQLAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ExplainTaskSQLResponse';
+        $request = $this->explainTaskSQLRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function explainTaskSQLRequest($body)
+    {
+        $resourcePath = '/ExplainTaskSQL/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function forceInstanceSuc($body = null)
+    {
+        list($response) = $this->forceInstanceSucWithHttpInfo($body);
+        return $response;
+    }
+
+    public function forceInstanceSucWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ForceInstanceSucResponse';
+        $request = $this->forceInstanceSucRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function forceInstanceSucAsync($body = null)
+    {
+        return $this->forceInstanceSucAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function forceInstanceSucAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ForceInstanceSucResponse';
+        $request = $this->forceInstanceSucRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function forceInstanceSucRequest($body)
+    {
+        $resourcePath = '/ForceInstanceSuc/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getAdHocTask($body = null)
+    {
+        list($response) = $this->getAdHocTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getAdHocTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdHocTaskResponse';
+        $request = $this->getAdHocTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getAdHocTaskAsync($body = null)
+    {
+        return $this->getAdHocTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getAdHocTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdHocTaskResponse';
+        $request = $this->getAdHocTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getAdHocTaskRequest($body)
+    {
+        $resourcePath = '/GetAdHocTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getAdHocTaskRunResult($body = null)
+    {
+        list($response) = $this->getAdHocTaskRunResultWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getAdHocTaskRunResultWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdHocTaskRunResultResponse';
+        $request = $this->getAdHocTaskRunResultRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getAdHocTaskRunResultAsync($body = null)
+    {
+        return $this->getAdHocTaskRunResultAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getAdHocTaskRunResultAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdHocTaskRunResultResponse';
+        $request = $this->getAdHocTaskRunResultRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getAdHocTaskRunResultRequest($body)
+    {
+        $resourcePath = '/GetAdHocTaskRunResult/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getAdHocTaskRunResultDownloadUrl($body = null)
+    {
+        list($response) = $this->getAdHocTaskRunResultDownloadUrlWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getAdHocTaskRunResultDownloadUrlWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdHocTaskRunResultDownloadUrlResponse';
+        $request = $this->getAdHocTaskRunResultDownloadUrlRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getAdHocTaskRunResultDownloadUrlAsync($body = null)
+    {
+        return $this->getAdHocTaskRunResultDownloadUrlAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getAdHocTaskRunResultDownloadUrlAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdHocTaskRunResultDownloadUrlResponse';
+        $request = $this->getAdHocTaskRunResultDownloadUrlRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getAdHocTaskRunResultDownloadUrlRequest($body)
+    {
+        $resourcePath = '/GetAdHocTaskRunResultDownloadUrl/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getAdhocInstance($body = null)
+    {
+        list($response) = $this->getAdhocInstanceWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getAdhocInstanceWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdhocInstanceResponse';
+        $request = $this->getAdhocInstanceRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getAdhocInstanceAsync($body = null)
+    {
+        return $this->getAdhocInstanceAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getAdhocInstanceAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetAdhocInstanceResponse';
+        $request = $this->getAdhocInstanceRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getAdhocInstanceRequest($body)
+    {
+        $resourcePath = '/GetAdhocInstance/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
         );
 
         $defaultHeaders = [];
@@ -874,6 +3354,316 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function getDeployParameter($body = null)
+    {
+        list($response) = $this->getDeployParameterWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getDeployParameterWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeployParameterResponse';
+        $request = $this->getDeployParameterRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getDeployParameterAsync($body = null)
+    {
+        return $this->getDeployParameterAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getDeployParameterAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeployParameterResponse';
+        $request = $this->getDeployParameterRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getDeployParameterRequest($body)
+    {
+        $resourcePath = '/GetDeployParameter/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getDeployPipelineStatus($body = null)
+    {
+        list($response) = $this->getDeployPipelineStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getDeployPipelineStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeployPipelineStatusResponse';
+        $request = $this->getDeployPipelineStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getDeployPipelineStatusAsync($body = null)
+    {
+        return $this->getDeployPipelineStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getDeployPipelineStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeployPipelineStatusResponse';
+        $request = $this->getDeployPipelineStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getDeployPipelineStatusRequest($body)
+    {
+        $resourcePath = '/GetDeployPipelineStatus/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getDeployment($body = null)
+    {
+        list($response) = $this->getDeploymentWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getDeploymentWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeploymentResponse';
+        $request = $this->getDeploymentRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getDeploymentAsync($body = null)
+    {
+        return $this->getDeploymentAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getDeploymentAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeploymentResponse';
+        $request = $this->getDeploymentRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getDeploymentRequest($body)
+    {
+        $resourcePath = '/GetDeployment/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getDeploymentTaskDiff($body = null)
+    {
+        list($response) = $this->getDeploymentTaskDiffWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getDeploymentTaskDiffWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeploymentTaskDiffResponse';
+        $request = $this->getDeploymentTaskDiffRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getDeploymentTaskDiffAsync($body = null)
+    {
+        return $this->getDeploymentTaskDiffAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getDeploymentTaskDiffAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDeploymentTaskDiffResponse';
+        $request = $this->getDeploymentTaskDiffRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getDeploymentTaskDiffRequest($body)
+    {
+        $resourcePath = '/GetDeploymentTaskDiff/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getDraftTask($body = null)
+    {
+        list($response) = $this->getDraftTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getDraftTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDraftTaskResponse';
+        $request = $this->getDraftTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getDraftTaskAsync($body = null)
+    {
+        return $this->getDraftTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getDraftTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetDraftTaskResponse';
+        $request = $this->getDraftTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getDraftTaskRequest($body)
+    {
+        $resourcePath = '/GetDraftTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function getEmrAccountRelationByInternalId($body = null)
     {
         list($response) = $this->getEmrAccountRelationByInternalIdWithHttpInfo($body);
@@ -1060,6 +3850,626 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function getFolder($body = null)
+    {
+        list($response) = $this->getFolderWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getFolderWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetFolderResponse';
+        $request = $this->getFolderRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getFolderAsync($body = null)
+    {
+        return $this->getFolderAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getFolderAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetFolderResponse';
+        $request = $this->getFolderRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getFolderRequest($body)
+    {
+        $resourcePath = '/GetFolder/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getInstanceExecutionLog($body = null)
+    {
+        list($response) = $this->getInstanceExecutionLogWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getInstanceExecutionLogWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetInstanceExecutionLogResponse';
+        $request = $this->getInstanceExecutionLogRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getInstanceExecutionLogAsync($body = null)
+    {
+        return $this->getInstanceExecutionLogAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getInstanceExecutionLogAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetInstanceExecutionLogResponse';
+        $request = $this->getInstanceExecutionLogRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getInstanceExecutionLogRequest($body)
+    {
+        $resourcePath = '/GetInstanceExecutionLog/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getInstanceScheduleLog($body = null)
+    {
+        list($response) = $this->getInstanceScheduleLogWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getInstanceScheduleLogWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetInstanceScheduleLogResponse';
+        $request = $this->getInstanceScheduleLogRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getInstanceScheduleLogAsync($body = null)
+    {
+        return $this->getInstanceScheduleLogAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getInstanceScheduleLogAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetInstanceScheduleLogResponse';
+        $request = $this->getInstanceScheduleLogRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getInstanceScheduleLogRequest($body)
+    {
+        $resourcePath = '/GetInstanceScheduleLog/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getPipeline($body = null)
+    {
+        list($response) = $this->getPipelineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPipelineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPipelineResponse';
+        $request = $this->getPipelineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPipelineAsync($body = null)
+    {
+        return $this->getPipelineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPipelineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPipelineResponse';
+        $request = $this->getPipelineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPipelineRequest($body)
+    {
+        $resourcePath = '/GetPipeline/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getPipelineAlarmRule($body = null)
+    {
+        list($response) = $this->getPipelineAlarmRuleWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPipelineAlarmRuleWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPipelineAlarmRuleResponse';
+        $request = $this->getPipelineAlarmRuleRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPipelineAlarmRuleAsync($body = null)
+    {
+        return $this->getPipelineAlarmRuleAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPipelineAlarmRuleAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPipelineAlarmRuleResponse';
+        $request = $this->getPipelineAlarmRuleRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPipelineAlarmRuleRequest($body)
+    {
+        $resourcePath = '/GetPipelineAlarmRule/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getPreCheckPipelineStatus($body = null)
+    {
+        list($response) = $this->getPreCheckPipelineStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPreCheckPipelineStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPreCheckPipelineStatusResponse';
+        $request = $this->getPreCheckPipelineStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPreCheckPipelineStatusAsync($body = null)
+    {
+        return $this->getPreCheckPipelineStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPreCheckPipelineStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPreCheckPipelineStatusResponse';
+        $request = $this->getPreCheckPipelineStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPreCheckPipelineStatusRequest($body)
+    {
+        $resourcePath = '/GetPreCheckPipelineStatus/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getProject($body = null)
+    {
+        list($response) = $this->getProjectWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getProjectWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetProjectResponse';
+        $request = $this->getProjectRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getProjectAsync($body = null)
+    {
+        return $this->getProjectAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getProjectAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetProjectResponse';
+        $request = $this->getProjectRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getProjectRequest($body)
+    {
+        $resourcePath = '/GetProject/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getProjectMember($body = null)
+    {
+        list($response) = $this->getProjectMemberWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getProjectMemberWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetProjectMemberResponse';
+        $request = $this->getProjectMemberRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getProjectMemberAsync($body = null)
+    {
+        return $this->getProjectMemberAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getProjectMemberAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetProjectMemberResponse';
+        $request = $this->getProjectMemberRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getProjectMemberRequest($body)
+    {
+        $resourcePath = '/GetProjectMember/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getProjectParam($body = null)
+    {
+        list($response) = $this->getProjectParamWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getProjectParamWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetProjectParamResponse';
+        $request = $this->getProjectParamRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getProjectParamAsync($body = null)
+    {
+        return $this->getProjectParamAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getProjectParamAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetProjectParamResponse';
+        $request = $this->getProjectParamRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getProjectParamRequest($body)
+    {
+        $resourcePath = '/GetProjectParam/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getPublishPipelineStatus($body = null)
+    {
+        list($response) = $this->getPublishPipelineStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPublishPipelineStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPublishPipelineStatusResponse';
+        $request = $this->getPublishPipelineStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPublishPipelineStatusAsync($body = null)
+    {
+        return $this->getPublishPipelineStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPublishPipelineStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetPublishPipelineStatusResponse';
+        $request = $this->getPublishPipelineStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPublishPipelineStatusRequest($body)
+    {
+        $resourcePath = '/GetPublishPipelineStatus/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function getSolution($body = null)
     {
         list($response) = $this->getSolutionWithHttpInfo($body);
@@ -1184,6 +4594,626 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function getTask($body = null)
+    {
+        list($response) = $this->getTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskResponse';
+        $request = $this->getTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getTaskAsync($body = null)
+    {
+        return $this->getTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskResponse';
+        $request = $this->getTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getTaskRequest($body)
+    {
+        $resourcePath = '/GetTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getTaskDebugInstance($body = null)
+    {
+        list($response) = $this->getTaskDebugInstanceWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getTaskDebugInstanceWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskDebugInstanceResponse';
+        $request = $this->getTaskDebugInstanceRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getTaskDebugInstanceAsync($body = null)
+    {
+        return $this->getTaskDebugInstanceAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getTaskDebugInstanceAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskDebugInstanceResponse';
+        $request = $this->getTaskDebugInstanceRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getTaskDebugInstanceRequest($body)
+    {
+        $resourcePath = '/GetTaskDebugInstance/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getTaskDebugResult($body = null)
+    {
+        list($response) = $this->getTaskDebugResultWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getTaskDebugResultWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskDebugResultResponse';
+        $request = $this->getTaskDebugResultRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getTaskDebugResultAsync($body = null)
+    {
+        return $this->getTaskDebugResultAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getTaskDebugResultAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskDebugResultResponse';
+        $request = $this->getTaskDebugResultRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getTaskDebugResultRequest($body)
+    {
+        $resourcePath = '/GetTaskDebugResult/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getTaskDebugResultDownloadUrl($body = null)
+    {
+        list($response) = $this->getTaskDebugResultDownloadUrlWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getTaskDebugResultDownloadUrlWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskDebugResultDownloadUrlResponse';
+        $request = $this->getTaskDebugResultDownloadUrlRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getTaskDebugResultDownloadUrlAsync($body = null)
+    {
+        return $this->getTaskDebugResultDownloadUrlAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getTaskDebugResultDownloadUrlAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskDebugResultDownloadUrlResponse';
+        $request = $this->getTaskDebugResultDownloadUrlRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getTaskDebugResultDownloadUrlRequest($body)
+    {
+        $resourcePath = '/GetTaskDebugResultDownloadUrl/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getTaskInstance($body = null)
+    {
+        list($response) = $this->getTaskInstanceWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getTaskInstanceWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskInstanceResponse';
+        $request = $this->getTaskInstanceRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getTaskInstanceAsync($body = null)
+    {
+        return $this->getTaskInstanceAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getTaskInstanceAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskInstanceResponse';
+        $request = $this->getTaskInstanceRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getTaskInstanceRequest($body)
+    {
+        $resourcePath = '/GetTaskInstance/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getTaskInstanceDiagnosis($body = null)
+    {
+        list($response) = $this->getTaskInstanceDiagnosisWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getTaskInstanceDiagnosisWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskInstanceDiagnosisResponse';
+        $request = $this->getTaskInstanceDiagnosisRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getTaskInstanceDiagnosisAsync($body = null)
+    {
+        return $this->getTaskInstanceDiagnosisAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getTaskInstanceDiagnosisAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskInstanceDiagnosisResponse';
+        $request = $this->getTaskInstanceDiagnosisRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getTaskInstanceDiagnosisRequest($body)
+    {
+        $resourcePath = '/GetTaskInstanceDiagnosis/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getTaskInstanceTrackingUrls($body = null)
+    {
+        list($response) = $this->getTaskInstanceTrackingUrlsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getTaskInstanceTrackingUrlsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskInstanceTrackingUrlsResponse';
+        $request = $this->getTaskInstanceTrackingUrlsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getTaskInstanceTrackingUrlsAsync($body = null)
+    {
+        return $this->getTaskInstanceTrackingUrlsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getTaskInstanceTrackingUrlsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetTaskInstanceTrackingUrlsResponse';
+        $request = $this->getTaskInstanceTrackingUrlsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getTaskInstanceTrackingUrlsRequest($body)
+    {
+        $resourcePath = '/GetTaskInstanceTrackingUrls/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getUploadFilePresingedUrl($body = null)
+    {
+        list($response) = $this->getUploadFilePresingedUrlWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getUploadFilePresingedUrlWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetUploadFilePresingedUrlResponse';
+        $request = $this->getUploadFilePresingedUrlRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getUploadFilePresingedUrlAsync($body = null)
+    {
+        return $this->getUploadFilePresingedUrlAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getUploadFilePresingedUrlAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GetUploadFilePresingedUrlResponse';
+        $request = $this->getUploadFilePresingedUrlRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getUploadFilePresingedUrlRequest($body)
+    {
+        $resourcePath = '/GetUploadFilePresingedUrl/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function grantSecurityPermission($body = null)
+    {
+        list($response) = $this->grantSecurityPermissionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function grantSecurityPermissionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GrantSecurityPermissionResponse';
+        $request = $this->grantSecurityPermissionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function grantSecurityPermissionAsync($body = null)
+    {
+        return $this->grantSecurityPermissionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function grantSecurityPermissionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\GrantSecurityPermissionResponse';
+        $request = $this->grantSecurityPermissionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function grantSecurityPermissionRequest($body)
+    {
+        $resourcePath = '/GrantSecurityPermission/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function killInstance($body = null)
+    {
+        list($response) = $this->killInstanceWithHttpInfo($body);
+        return $response;
+    }
+
+    public function killInstanceWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\KillInstanceResponse';
+        $request = $this->killInstanceRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function killInstanceAsync($body = null)
+    {
+        return $this->killInstanceAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function killInstanceAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\KillInstanceResponse';
+        $request = $this->killInstanceRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function killInstanceRequest($body)
+    {
+        $resourcePath = '/KillInstance/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function launchBackfill($body = null)
     {
         list($response) = $this->launchBackfillWithHttpInfo($body);
@@ -1218,6 +5248,192 @@ class DATALEAP20260301Api
     protected function launchBackfillRequest($body)
     {
         $resourcePath = '/LaunchBackfill/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listAdHocTasks($body = null)
+    {
+        list($response) = $this->listAdHocTasksWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listAdHocTasksWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListAdHocTasksResponse';
+        $request = $this->listAdHocTasksRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listAdHocTasksAsync($body = null)
+    {
+        return $this->listAdHocTasksAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listAdHocTasksAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListAdHocTasksResponse';
+        $request = $this->listAdHocTasksRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listAdHocTasksRequest($body)
+    {
+        $resourcePath = '/ListAdHocTasks/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listAdhocInstances($body = null)
+    {
+        list($response) = $this->listAdhocInstancesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listAdhocInstancesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListAdhocInstancesResponse';
+        $request = $this->listAdhocInstancesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listAdhocInstancesAsync($body = null)
+    {
+        return $this->listAdhocInstancesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listAdhocInstancesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListAdhocInstancesResponse';
+        $request = $this->listAdhocInstancesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listAdhocInstancesRequest($body)
+    {
+        $resourcePath = '/ListAdhocInstances/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listBatchTasks($body = null)
+    {
+        list($response) = $this->listBatchTasksWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listBatchTasksWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListBatchTasksResponse';
+        $request = $this->listBatchTasksRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listBatchTasksAsync($body = null)
+    {
+        return $this->listBatchTasksAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listBatchTasksAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListBatchTasksResponse';
+        $request = $this->listBatchTasksRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listBatchTasksRequest($body)
+    {
+        $resourcePath = '/ListBatchTasks/2026-03-01/dataleap/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -1286,6 +5502,192 @@ class DATALEAP20260301Api
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listDeployParameters($body = null)
+    {
+        list($response) = $this->listDeployParametersWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listDeployParametersWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListDeployParametersResponse';
+        $request = $this->listDeployParametersRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listDeployParametersAsync($body = null)
+    {
+        return $this->listDeployParametersAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listDeployParametersAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListDeployParametersResponse';
+        $request = $this->listDeployParametersRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listDeployParametersRequest($body)
+    {
+        $resourcePath = '/ListDeployParameters/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listDeployments($body = null)
+    {
+        list($response) = $this->listDeploymentsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listDeploymentsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListDeploymentsResponse';
+        $request = $this->listDeploymentsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listDeploymentsAsync($body = null)
+    {
+        return $this->listDeploymentsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listDeploymentsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListDeploymentsResponse';
+        $request = $this->listDeploymentsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listDeploymentsRequest($body)
+    {
+        $resourcePath = '/ListDeployments/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listDraftTasks($body = null)
+    {
+        list($response) = $this->listDraftTasksWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listDraftTasksWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListDraftTasksResponse';
+        $request = $this->listDraftTasksRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listDraftTasksAsync($body = null)
+    {
+        return $this->listDraftTasksAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listDraftTasksAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListDraftTasksResponse';
+        $request = $this->listDraftTasksRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listDraftTasksRequest($body)
+    {
+        $resourcePath = '/ListDraftTasks/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];
@@ -1472,6 +5874,750 @@ class DATALEAP20260301Api
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listFolders($body = null)
+    {
+        list($response) = $this->listFoldersWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listFoldersWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListFoldersResponse';
+        $request = $this->listFoldersRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listFoldersAsync($body = null)
+    {
+        return $this->listFoldersAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listFoldersAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListFoldersResponse';
+        $request = $this->listFoldersRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listFoldersRequest($body)
+    {
+        $resourcePath = '/ListFolders/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listInstanceQueryByPage($body = null)
+    {
+        list($response) = $this->listInstanceQueryByPageWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listInstanceQueryByPageWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListInstanceQueryByPageResponse';
+        $request = $this->listInstanceQueryByPageRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listInstanceQueryByPageAsync($body = null)
+    {
+        return $this->listInstanceQueryByPageAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listInstanceQueryByPageAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListInstanceQueryByPageResponse';
+        $request = $this->listInstanceQueryByPageRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listInstanceQueryByPageRequest($body)
+    {
+        $resourcePath = '/ListInstanceQueryByPage/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPipelineAlarmInstances($body = null)
+    {
+        list($response) = $this->listPipelineAlarmInstancesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPipelineAlarmInstancesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListPipelineAlarmInstancesResponse';
+        $request = $this->listPipelineAlarmInstancesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPipelineAlarmInstancesAsync($body = null)
+    {
+        return $this->listPipelineAlarmInstancesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPipelineAlarmInstancesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListPipelineAlarmInstancesResponse';
+        $request = $this->listPipelineAlarmInstancesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPipelineAlarmInstancesRequest($body)
+    {
+        $resourcePath = '/ListPipelineAlarmInstances/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPipelineAlarmRules($body = null)
+    {
+        list($response) = $this->listPipelineAlarmRulesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPipelineAlarmRulesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListPipelineAlarmRulesResponse';
+        $request = $this->listPipelineAlarmRulesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPipelineAlarmRulesAsync($body = null)
+    {
+        return $this->listPipelineAlarmRulesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPipelineAlarmRulesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListPipelineAlarmRulesResponse';
+        $request = $this->listPipelineAlarmRulesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPipelineAlarmRulesRequest($body)
+    {
+        $resourcePath = '/ListPipelineAlarmRules/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPipelines($body = null)
+    {
+        list($response) = $this->listPipelinesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPipelinesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListPipelinesResponse';
+        $request = $this->listPipelinesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPipelinesAsync($body = null)
+    {
+        return $this->listPipelinesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPipelinesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListPipelinesResponse';
+        $request = $this->listPipelinesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPipelinesRequest($body)
+    {
+        $resourcePath = '/ListPipelines/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listProfileCategories($body = null)
+    {
+        list($response) = $this->listProfileCategoriesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listProfileCategoriesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProfileCategoriesResponse';
+        $request = $this->listProfileCategoriesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listProfileCategoriesAsync($body = null)
+    {
+        return $this->listProfileCategoriesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listProfileCategoriesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProfileCategoriesResponse';
+        $request = $this->listProfileCategoriesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listProfileCategoriesRequest($body)
+    {
+        $resourcePath = '/ListProfileCategories/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listProfiles($body = null)
+    {
+        list($response) = $this->listProfilesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listProfilesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProfilesResponse';
+        $request = $this->listProfilesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listProfilesAsync($body = null)
+    {
+        return $this->listProfilesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listProfilesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProfilesResponse';
+        $request = $this->listProfilesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listProfilesRequest($body)
+    {
+        $resourcePath = '/ListProfiles/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listProjectMembers($body = null)
+    {
+        list($response) = $this->listProjectMembersWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listProjectMembersWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProjectMembersResponse';
+        $request = $this->listProjectMembersRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listProjectMembersAsync($body = null)
+    {
+        return $this->listProjectMembersAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listProjectMembersAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProjectMembersResponse';
+        $request = $this->listProjectMembersRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listProjectMembersRequest($body)
+    {
+        $resourcePath = '/ListProjectMembers/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listProjectParams($body = null)
+    {
+        list($response) = $this->listProjectParamsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listProjectParamsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProjectParamsResponse';
+        $request = $this->listProjectParamsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listProjectParamsAsync($body = null)
+    {
+        return $this->listProjectParamsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listProjectParamsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProjectParamsResponse';
+        $request = $this->listProjectParamsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listProjectParamsRequest($body)
+    {
+        $resourcePath = '/ListProjectParams/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listProjects($body = null)
+    {
+        list($response) = $this->listProjectsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listProjectsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProjectsResponse';
+        $request = $this->listProjectsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listProjectsAsync($body = null)
+    {
+        return $this->listProjectsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listProjectsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListProjectsResponse';
+        $request = $this->listProjectsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listProjectsRequest($body)
+    {
+        $resourcePath = '/ListProjects/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listSecurityGranteePermissions($body = null)
+    {
+        list($response) = $this->listSecurityGranteePermissionsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listSecurityGranteePermissionsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListSecurityGranteePermissionsResponse';
+        $request = $this->listSecurityGranteePermissionsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listSecurityGranteePermissionsAsync($body = null)
+    {
+        return $this->listSecurityGranteePermissionsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listSecurityGranteePermissionsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListSecurityGranteePermissionsResponse';
+        $request = $this->listSecurityGranteePermissionsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listSecurityGranteePermissionsRequest($body)
+    {
+        $resourcePath = '/ListSecurityGranteePermissions/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listSecurityResourcePermissions($body = null)
+    {
+        list($response) = $this->listSecurityResourcePermissionsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listSecurityResourcePermissionsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListSecurityResourcePermissionsResponse';
+        $request = $this->listSecurityResourcePermissionsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listSecurityResourcePermissionsAsync($body = null)
+    {
+        return $this->listSecurityResourcePermissionsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listSecurityResourcePermissionsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListSecurityResourcePermissionsResponse';
+        $request = $this->listSecurityResourcePermissionsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listSecurityResourcePermissionsRequest($body)
+    {
+        $resourcePath = '/ListSecurityResourcePermissions/2026-03-01/dataleap/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
         );
 
         $defaultHeaders = [];
@@ -1742,6 +6888,254 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function listStreamTasks($body = null)
+    {
+        list($response) = $this->listStreamTasksWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listStreamTasksWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListStreamTasksResponse';
+        $request = $this->listStreamTasksRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listStreamTasksAsync($body = null)
+    {
+        return $this->listStreamTasksAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listStreamTasksAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListStreamTasksResponse';
+        $request = $this->listStreamTasksRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listStreamTasksRequest($body)
+    {
+        $resourcePath = '/ListStreamTasks/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listTaskDebugInstances($body = null)
+    {
+        list($response) = $this->listTaskDebugInstancesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listTaskDebugInstancesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListTaskDebugInstancesResponse';
+        $request = $this->listTaskDebugInstancesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listTaskDebugInstancesAsync($body = null)
+    {
+        return $this->listTaskDebugInstancesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listTaskDebugInstancesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListTaskDebugInstancesResponse';
+        $request = $this->listTaskDebugInstancesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listTaskDebugInstancesRequest($body)
+    {
+        $resourcePath = '/ListTaskDebugInstances/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listTaskInstances($body = null)
+    {
+        list($response) = $this->listTaskInstancesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listTaskInstancesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListTaskInstancesResponse';
+        $request = $this->listTaskInstancesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listTaskInstancesAsync($body = null)
+    {
+        return $this->listTaskInstancesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listTaskInstancesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListTaskInstancesResponse';
+        $request = $this->listTaskInstancesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listTaskInstancesRequest($body)
+    {
+        $resourcePath = '/ListTaskInstances/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listTaskVersion($body = null)
+    {
+        list($response) = $this->listTaskVersionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listTaskVersionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListTaskVersionResponse';
+        $request = $this->listTaskVersionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listTaskVersionAsync($body = null)
+    {
+        return $this->listTaskVersionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listTaskVersionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ListTaskVersionResponse';
+        $request = $this->listTaskVersionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listTaskVersionRequest($body)
+    {
+        $resourcePath = '/ListTaskVersion/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function modifyEmrAccountRelation($body = null)
     {
         list($response) = $this->modifyEmrAccountRelationWithHttpInfo($body);
@@ -1776,6 +7170,564 @@ class DATALEAP20260301Api
     protected function modifyEmrAccountRelationRequest($body)
     {
         $resourcePath = '/ModifyEmrAccountRelation/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function modifyTaskInstanceStatus($body = null)
+    {
+        list($response) = $this->modifyTaskInstanceStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyTaskInstanceStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ModifyTaskInstanceStatusResponse';
+        $request = $this->modifyTaskInstanceStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyTaskInstanceStatusAsync($body = null)
+    {
+        return $this->modifyTaskInstanceStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyTaskInstanceStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ModifyTaskInstanceStatusResponse';
+        $request = $this->modifyTaskInstanceStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyTaskInstanceStatusRequest($body)
+    {
+        $resourcePath = '/ModifyTaskInstanceStatus/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function preCheckPipelineAsync($body = null)
+    {
+        list($response) = $this->preCheckPipelineAsyncWithHttpInfo($body);
+        return $response;
+    }
+
+    public function preCheckPipelineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\PreCheckPipelineAsyncResponse';
+        $request = $this->preCheckPipelineAsyncRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function preCheckPipelineAsyncAsync($body = null)
+    {
+        return $this->preCheckPipelineAsyncAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function preCheckPipelineAsyncAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\PreCheckPipelineAsyncResponse';
+        $request = $this->preCheckPipelineAsyncRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function preCheckPipelineAsyncRequest($body)
+    {
+        $resourcePath = '/PreCheckPipelineAsync/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function publishPipeline($body = null)
+    {
+        list($response) = $this->publishPipelineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function publishPipelineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\PublishPipelineResponse';
+        $request = $this->publishPipelineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function publishPipelineAsync($body = null)
+    {
+        return $this->publishPipelineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function publishPipelineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\PublishPipelineResponse';
+        $request = $this->publishPipelineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function publishPipelineRequest($body)
+    {
+        $resourcePath = '/PublishPipeline/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function queryBackfillInstances($body = null)
+    {
+        list($response) = $this->queryBackfillInstancesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function queryBackfillInstancesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\QueryBackfillInstancesResponse';
+        $request = $this->queryBackfillInstancesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function queryBackfillInstancesAsync($body = null)
+    {
+        return $this->queryBackfillInstancesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function queryBackfillInstancesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\QueryBackfillInstancesResponse';
+        $request = $this->queryBackfillInstancesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function queryBackfillInstancesRequest($body)
+    {
+        $resourcePath = '/QueryBackfillInstances/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function renameFolder($body = null)
+    {
+        list($response) = $this->renameFolderWithHttpInfo($body);
+        return $response;
+    }
+
+    public function renameFolderWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RenameFolderResponse';
+        $request = $this->renameFolderRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function renameFolderAsync($body = null)
+    {
+        return $this->renameFolderAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function renameFolderAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RenameFolderResponse';
+        $request = $this->renameFolderRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function renameFolderRequest($body)
+    {
+        $resourcePath = '/RenameFolder/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function renewSecurityPermission($body = null)
+    {
+        list($response) = $this->renewSecurityPermissionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function renewSecurityPermissionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RenewSecurityPermissionResponse';
+        $request = $this->renewSecurityPermissionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function renewSecurityPermissionAsync($body = null)
+    {
+        return $this->renewSecurityPermissionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function renewSecurityPermissionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RenewSecurityPermissionResponse';
+        $request = $this->renewSecurityPermissionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function renewSecurityPermissionRequest($body)
+    {
+        $resourcePath = '/RenewSecurityPermission/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function reviewDeployment($body = null)
+    {
+        list($response) = $this->reviewDeploymentWithHttpInfo($body);
+        return $response;
+    }
+
+    public function reviewDeploymentWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ReviewDeploymentResponse';
+        $request = $this->reviewDeploymentRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function reviewDeploymentAsync($body = null)
+    {
+        return $this->reviewDeploymentAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function reviewDeploymentAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\ReviewDeploymentResponse';
+        $request = $this->reviewDeploymentRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function reviewDeploymentRequest($body)
+    {
+        $resourcePath = '/ReviewDeployment/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function revokeSecurityPermission($body = null)
+    {
+        list($response) = $this->revokeSecurityPermissionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function revokeSecurityPermissionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RevokeSecurityPermissionResponse';
+        $request = $this->revokeSecurityPermissionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function revokeSecurityPermissionAsync($body = null)
+    {
+        return $this->revokeSecurityPermissionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function revokeSecurityPermissionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RevokeSecurityPermissionResponse';
+        $request = $this->revokeSecurityPermissionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function revokeSecurityPermissionRequest($body)
+    {
+        $resourcePath = '/RevokeSecurityPermission/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function runAdHocTask($body = null)
+    {
+        list($response) = $this->runAdHocTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function runAdHocTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RunAdHocTaskResponse';
+        $request = $this->runAdHocTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function runAdHocTaskAsync($body = null)
+    {
+        return $this->runAdHocTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function runAdHocTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\RunAdHocTaskResponse';
+        $request = $this->runAdHocTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function runAdHocTaskRequest($body)
+    {
+        $resourcePath = '/RunAdHocTask/2026-03-01/dataleap/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -1928,6 +7880,68 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function studioListTaskBasicInfos($body = null)
+    {
+        list($response) = $this->studioListTaskBasicInfosWithHttpInfo($body);
+        return $response;
+    }
+
+    public function studioListTaskBasicInfosWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\StudioListTaskBasicInfosResponse';
+        $request = $this->studioListTaskBasicInfosRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function studioListTaskBasicInfosAsync($body = null)
+    {
+        return $this->studioListTaskBasicInfosAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function studioListTaskBasicInfosAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\StudioListTaskBasicInfosResponse';
+        $request = $this->studioListTaskBasicInfosRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function studioListTaskBasicInfosRequest($body)
+    {
+        $resourcePath = '/StudioListTaskBasicInfos/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function submitSolution($body = null)
     {
         list($response) = $this->submitSolutionWithHttpInfo($body);
@@ -1962,6 +7976,130 @@ class DATALEAP20260301Api
     protected function submitSolutionRequest($body)
     {
         $resourcePath = '/SubmitSolution/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function triggerPipeline($body = null)
+    {
+        list($response) = $this->triggerPipelineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function triggerPipelineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\TriggerPipelineResponse';
+        $request = $this->triggerPipelineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function triggerPipelineAsync($body = null)
+    {
+        return $this->triggerPipelineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function triggerPipelineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\TriggerPipelineResponse';
+        $request = $this->triggerPipelineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function triggerPipelineRequest($body)
+    {
+        $resourcePath = '/TriggerPipeline/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateAdHocTask($body = null)
+    {
+        list($response) = $this->updateAdHocTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateAdHocTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateAdHocTaskResponse';
+        $request = $this->updateAdHocTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateAdHocTaskAsync($body = null)
+    {
+        return $this->updateAdHocTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateAdHocTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateAdHocTaskResponse';
+        $request = $this->updateAdHocTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateAdHocTaskRequest($body)
+    {
+        $resourcePath = '/UpdateAdHocTask/2026-03-01/dataleap/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -2052,6 +8190,130 @@ class DATALEAP20260301Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function updateDeployParameter($body = null)
+    {
+        list($response) = $this->updateDeployParameterWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateDeployParameterWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateDeployParameterResponse';
+        $request = $this->updateDeployParameterRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateDeployParameterAsync($body = null)
+    {
+        return $this->updateDeployParameterAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateDeployParameterAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateDeployParameterResponse';
+        $request = $this->updateDeployParameterRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateDeployParameterRequest($body)
+    {
+        $resourcePath = '/UpdateDeployParameter/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateDraftTask($body = null)
+    {
+        list($response) = $this->updateDraftTaskWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateDraftTaskWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateDraftTaskResponse';
+        $request = $this->updateDraftTaskRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateDraftTaskAsync($body = null)
+    {
+        return $this->updateDraftTaskAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateDraftTaskAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateDraftTaskResponse';
+        $request = $this->updateDraftTaskRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateDraftTaskRequest($body)
+    {
+        $resourcePath = '/UpdateDraftTask/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function updateEntityTag($body = null)
     {
         list($response) = $this->updateEntityTagWithHttpInfo($body);
@@ -2086,6 +8348,316 @@ class DATALEAP20260301Api
     protected function updateEntityTagRequest($body)
     {
         $resourcePath = '/UpdateEntityTag/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updatePipelineAlarmRule($body = null)
+    {
+        list($response) = $this->updatePipelineAlarmRuleWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updatePipelineAlarmRuleWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdatePipelineAlarmRuleResponse';
+        $request = $this->updatePipelineAlarmRuleRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updatePipelineAlarmRuleAsync($body = null)
+    {
+        return $this->updatePipelineAlarmRuleAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updatePipelineAlarmRuleAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdatePipelineAlarmRuleResponse';
+        $request = $this->updatePipelineAlarmRuleRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updatePipelineAlarmRuleRequest($body)
+    {
+        $resourcePath = '/UpdatePipelineAlarmRule/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateProject($body = null)
+    {
+        list($response) = $this->updateProjectWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateProjectWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateProjectResponse';
+        $request = $this->updateProjectRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateProjectAsync($body = null)
+    {
+        return $this->updateProjectAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateProjectAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateProjectResponse';
+        $request = $this->updateProjectRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateProjectRequest($body)
+    {
+        $resourcePath = '/UpdateProject/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateProjectMember($body = null)
+    {
+        list($response) = $this->updateProjectMemberWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateProjectMemberWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateProjectMemberResponse';
+        $request = $this->updateProjectMemberRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateProjectMemberAsync($body = null)
+    {
+        return $this->updateProjectMemberAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateProjectMemberAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateProjectMemberResponse';
+        $request = $this->updateProjectMemberRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateProjectMemberRequest($body)
+    {
+        $resourcePath = '/UpdateProjectMember/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateProjectParam($body = null)
+    {
+        list($response) = $this->updateProjectParamWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateProjectParamWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateProjectParamResponse';
+        $request = $this->updateProjectParamRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateProjectParamAsync($body = null)
+    {
+        return $this->updateProjectParamAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateProjectParamAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateProjectParamResponse';
+        $request = $this->updateProjectParamRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateProjectParamRequest($body)
+    {
+        $resourcePath = '/UpdateProjectParam/2026-03-01/dataleap/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateSecurityResourceSetting($body = null)
+    {
+        list($response) = $this->updateSecurityResourceSettingWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateSecurityResourceSettingWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateSecurityResourceSettingResponse';
+        $request = $this->updateSecurityResourceSettingRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateSecurityResourceSettingAsync($body = null)
+    {
+        return $this->updateSecurityResourceSettingAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateSecurityResourceSettingAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dataleap20260301\Model\UpdateSecurityResourceSettingResponse';
+        $request = $this->updateSecurityResourceSettingRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateSecurityResourceSettingRequest($body)
+    {
+        $resourcePath = '/UpdateSecurityResourceSetting/2026-03-01/dataleap/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 

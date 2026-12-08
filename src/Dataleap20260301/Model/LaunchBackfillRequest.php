@@ -31,11 +31,14 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
         'backfill_scope' => 'string',
         'end_biz_day' => 'string',
         'exclude_self_dependency' => 'bool',
+        'look_back_engine_queues' => '\Volcengine\Dataleap20260301\Model\LookBackEngineQueueForLaunchBackfillInput[]',
+        'look_back_queue_mode' => 'string',
         'max_parallelism' => 'int',
         'message' => 'string',
         'project_id' => 'int',
         'root_task_ids' => 'int[]',
         'skip_root_check' => 'bool',
+        'specify_queue_for_lookback' => 'bool',
         'start_biz_day' => 'string',
         'trigger_type' => 'string'
     ];
@@ -49,11 +52,14 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
         'backfill_scope' => null,
         'end_biz_day' => null,
         'exclude_self_dependency' => null,
+        'look_back_engine_queues' => null,
+        'look_back_queue_mode' => null,
         'max_parallelism' => 'int32',
         'message' => null,
         'project_id' => 'int64',
         'root_task_ids' => 'int64',
         'skip_root_check' => null,
+        'specify_queue_for_lookback' => null,
         'start_biz_day' => null,
         'trigger_type' => null
     ];
@@ -88,11 +94,14 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
         'backfill_scope' => 'BackfillScope',
         'end_biz_day' => 'EndBizDay',
         'exclude_self_dependency' => 'ExcludeSelfDependency',
+        'look_back_engine_queues' => 'LookBackEngineQueues',
+        'look_back_queue_mode' => 'LookBackQueueMode',
         'max_parallelism' => 'MaxParallelism',
         'message' => 'Message',
         'project_id' => 'ProjectId',
         'root_task_ids' => 'RootTaskIds',
         'skip_root_check' => 'SkipRootCheck',
+        'specify_queue_for_lookback' => 'SpecifyQueueForLookback',
         'start_biz_day' => 'StartBizDay',
         'trigger_type' => 'TriggerType'
     ];
@@ -106,11 +115,14 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
         'backfill_scope' => 'setBackfillScope',
         'end_biz_day' => 'setEndBizDay',
         'exclude_self_dependency' => 'setExcludeSelfDependency',
+        'look_back_engine_queues' => 'setLookBackEngineQueues',
+        'look_back_queue_mode' => 'setLookBackQueueMode',
         'max_parallelism' => 'setMaxParallelism',
         'message' => 'setMessage',
         'project_id' => 'setProjectId',
         'root_task_ids' => 'setRootTaskIds',
         'skip_root_check' => 'setSkipRootCheck',
+        'specify_queue_for_lookback' => 'setSpecifyQueueForLookback',
         'start_biz_day' => 'setStartBizDay',
         'trigger_type' => 'setTriggerType'
     ];
@@ -124,11 +136,14 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
         'backfill_scope' => 'getBackfillScope',
         'end_biz_day' => 'getEndBizDay',
         'exclude_self_dependency' => 'getExcludeSelfDependency',
+        'look_back_engine_queues' => 'getLookBackEngineQueues',
+        'look_back_queue_mode' => 'getLookBackQueueMode',
         'max_parallelism' => 'getMaxParallelism',
         'message' => 'getMessage',
         'project_id' => 'getProjectId',
         'root_task_ids' => 'getRootTaskIds',
         'skip_root_check' => 'getSkipRootCheck',
+        'specify_queue_for_lookback' => 'getSpecifyQueueForLookback',
         'start_biz_day' => 'getStartBizDay',
         'trigger_type' => 'getTriggerType'
     ];
@@ -212,11 +227,14 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
         $this->container['backfill_scope'] = isset($data['backfill_scope']) ? $data['backfill_scope'] : null;
         $this->container['end_biz_day'] = isset($data['end_biz_day']) ? $data['end_biz_day'] : null;
         $this->container['exclude_self_dependency'] = isset($data['exclude_self_dependency']) ? $data['exclude_self_dependency'] : null;
+        $this->container['look_back_engine_queues'] = isset($data['look_back_engine_queues']) ? $data['look_back_engine_queues'] : null;
+        $this->container['look_back_queue_mode'] = isset($data['look_back_queue_mode']) ? $data['look_back_queue_mode'] : null;
         $this->container['max_parallelism'] = isset($data['max_parallelism']) ? $data['max_parallelism'] : null;
         $this->container['message'] = isset($data['message']) ? $data['message'] : null;
         $this->container['project_id'] = isset($data['project_id']) ? $data['project_id'] : null;
         $this->container['root_task_ids'] = isset($data['root_task_ids']) ? $data['root_task_ids'] : null;
         $this->container['skip_root_check'] = isset($data['skip_root_check']) ? $data['skip_root_check'] : null;
+        $this->container['specify_queue_for_lookback'] = isset($data['specify_queue_for_lookback']) ? $data['specify_queue_for_lookback'] : null;
         $this->container['start_biz_day'] = isset($data['start_biz_day']) ? $data['start_biz_day'] : null;
         $this->container['trigger_type'] = isset($data['trigger_type']) ? $data['trigger_type'] : null;
     }
@@ -358,6 +376,54 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets look_back_engine_queues
+     *
+     * @return \Volcengine\Dataleap20260301\Model\LookBackEngineQueueForLaunchBackfillInput[]
+     */
+    public function getLookBackEngineQueues()
+    {
+        return $this->container['look_back_engine_queues'];
+    }
+
+    /**
+     * Sets look_back_engine_queues
+     *
+     * @param \Volcengine\Dataleap20260301\Model\LookBackEngineQueueForLaunchBackfillInput[] $look_back_engine_queues look_back_engine_queues
+     *
+     * @return $this
+     */
+    public function setLookBackEngineQueues($look_back_engine_queues)
+    {
+        $this->container['look_back_engine_queues'] = $look_back_engine_queues;
+
+        return $this;
+    }
+
+    /**
+     * Gets look_back_queue_mode
+     *
+     * @return string
+     */
+    public function getLookBackQueueMode()
+    {
+        return $this->container['look_back_queue_mode'];
+    }
+
+    /**
+     * Sets look_back_queue_mode
+     *
+     * @param string $look_back_queue_mode look_back_queue_mode
+     *
+     * @return $this
+     */
+    public function setLookBackQueueMode($look_back_queue_mode)
+    {
+        $this->container['look_back_queue_mode'] = $look_back_queue_mode;
+
+        return $this;
+    }
+
+    /**
      * Gets max_parallelism
      *
      * @return int
@@ -473,6 +539,30 @@ class LaunchBackfillRequest implements ModelInterface, ArrayAccess
     public function setSkipRootCheck($skip_root_check)
     {
         $this->container['skip_root_check'] = $skip_root_check;
+
+        return $this;
+    }
+
+    /**
+     * Gets specify_queue_for_lookback
+     *
+     * @return bool
+     */
+    public function getSpecifyQueueForLookback()
+    {
+        return $this->container['specify_queue_for_lookback'];
+    }
+
+    /**
+     * Sets specify_queue_for_lookback
+     *
+     * @param bool $specify_queue_for_lookback specify_queue_for_lookback
+     *
+     * @return $this
+     */
+    public function setSpecifyQueueForLookback($specify_queue_for_lookback)
+    {
+        $this->container['specify_queue_for_lookback'] = $specify_queue_for_lookback;
 
         return $this;
     }

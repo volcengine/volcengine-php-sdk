@@ -28,7 +28,10 @@ class GetBackfillInstancesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'result' => '\Volcengine\Dataleap20260301\Model\ResultForGetBackfillInstancesOutput'
+        'list' => '\Volcengine\Dataleap20260301\Model\ListForGetBackfillInstancesOutput[]',
+        'page_num' => 'int',
+        'page_size' => 'int',
+        'total' => 'int'
     ];
 
     /**
@@ -37,7 +40,10 @@ class GetBackfillInstancesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'result' => null
+        'list' => null,
+        'page_num' => 'int32',
+        'page_size' => 'int32',
+        'total' => 'int64'
     ];
 
     /**
@@ -67,7 +73,10 @@ class GetBackfillInstancesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'result' => 'Result'
+        'list' => 'List',
+        'page_num' => 'PageNum',
+        'page_size' => 'PageSize',
+        'total' => 'Total'
     ];
 
     /**
@@ -76,7 +85,10 @@ class GetBackfillInstancesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'result' => 'setResult'
+        'list' => 'setList',
+        'page_num' => 'setPageNum',
+        'page_size' => 'setPageSize',
+        'total' => 'setTotal'
     ];
 
     /**
@@ -85,7 +97,10 @@ class GetBackfillInstancesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'result' => 'getResult'
+        'list' => 'getList',
+        'page_num' => 'getPageNum',
+        'page_size' => 'getPageSize',
+        'total' => 'getTotal'
     ];
 
     /**
@@ -138,7 +153,10 @@ class GetBackfillInstancesResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['result'] = isset($data['result']) ? $data['result'] : null;
+        $this->container['list'] = isset($data['list']) ? $data['list'] : null;
+        $this->container['page_num'] = isset($data['page_num']) ? $data['page_num'] : null;
+        $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
+        $this->container['total'] = isset($data['total']) ? $data['total'] : null;
     }
 
     /**
@@ -166,25 +184,97 @@ class GetBackfillInstancesResponse implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets result
+     * Gets list
      *
-     * @return \Volcengine\Dataleap20260301\Model\ResultForGetBackfillInstancesOutput
+     * @return \Volcengine\Dataleap20260301\Model\ListForGetBackfillInstancesOutput[]
      */
-    public function getResult()
+    public function getList()
     {
-        return $this->container['result'];
+        return $this->container['list'];
     }
 
     /**
-     * Sets result
+     * Sets list
      *
-     * @param \Volcengine\Dataleap20260301\Model\ResultForGetBackfillInstancesOutput $result result
+     * @param \Volcengine\Dataleap20260301\Model\ListForGetBackfillInstancesOutput[] $list list
      *
      * @return $this
      */
-    public function setResult($result)
+    public function setList($list)
     {
-        $this->container['result'] = $result;
+        $this->container['list'] = $list;
+
+        return $this;
+    }
+
+    /**
+     * Gets page_num
+     *
+     * @return int
+     */
+    public function getPageNum()
+    {
+        return $this->container['page_num'];
+    }
+
+    /**
+     * Sets page_num
+     *
+     * @param int $page_num page_num
+     *
+     * @return $this
+     */
+    public function setPageNum($page_num)
+    {
+        $this->container['page_num'] = $page_num;
+
+        return $this;
+    }
+
+    /**
+     * Gets page_size
+     *
+     * @return int
+     */
+    public function getPageSize()
+    {
+        return $this->container['page_size'];
+    }
+
+    /**
+     * Sets page_size
+     *
+     * @param int $page_size page_size
+     *
+     * @return $this
+     */
+    public function setPageSize($page_size)
+    {
+        $this->container['page_size'] = $page_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets total
+     *
+     * @return int
+     */
+    public function getTotal()
+    {
+        return $this->container['total'];
+    }
+
+    /**
+     * Sets total
+     *
+     * @param int $total total
+     *
+     * @return $this
+     */
+    public function setTotal($total)
+    {
+        $this->container['total'] = $total;
 
         return $this;
     }
