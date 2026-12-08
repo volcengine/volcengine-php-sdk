@@ -33,6 +33,7 @@ class DescribeIpamPoolsRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'string',
         'ipam_pool_owner_id' => 'string',
         'ipam_scope_id' => 'string',
+        'is_shared' => 'bool',
         'max_results' => 'int',
         'next_token' => 'string',
         'pool_region_id' => 'string',
@@ -52,6 +53,7 @@ class DescribeIpamPoolsRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => null,
         'ipam_pool_owner_id' => null,
         'ipam_scope_id' => null,
+        'is_shared' => null,
         'max_results' => null,
         'next_token' => null,
         'pool_region_id' => null,
@@ -92,6 +94,7 @@ class DescribeIpamPoolsRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'IpamPoolName',
         'ipam_pool_owner_id' => 'IpamPoolOwnerId',
         'ipam_scope_id' => 'IpamScopeId',
+        'is_shared' => 'IsShared',
         'max_results' => 'MaxResults',
         'next_token' => 'NextToken',
         'pool_region_id' => 'PoolRegionId',
@@ -111,6 +114,7 @@ class DescribeIpamPoolsRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'setIpamPoolName',
         'ipam_pool_owner_id' => 'setIpamPoolOwnerId',
         'ipam_scope_id' => 'setIpamScopeId',
+        'is_shared' => 'setIsShared',
         'max_results' => 'setMaxResults',
         'next_token' => 'setNextToken',
         'pool_region_id' => 'setPoolRegionId',
@@ -130,6 +134,7 @@ class DescribeIpamPoolsRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'getIpamPoolName',
         'ipam_pool_owner_id' => 'getIpamPoolOwnerId',
         'ipam_scope_id' => 'getIpamScopeId',
+        'is_shared' => 'getIsShared',
         'max_results' => 'getMaxResults',
         'next_token' => 'getNextToken',
         'pool_region_id' => 'getPoolRegionId',
@@ -193,6 +198,7 @@ class DescribeIpamPoolsRequest implements ModelInterface, ArrayAccess
         $this->container['ipam_pool_name'] = isset($data['ipam_pool_name']) ? $data['ipam_pool_name'] : null;
         $this->container['ipam_pool_owner_id'] = isset($data['ipam_pool_owner_id']) ? $data['ipam_pool_owner_id'] : null;
         $this->container['ipam_scope_id'] = isset($data['ipam_scope_id']) ? $data['ipam_scope_id'] : null;
+        $this->container['is_shared'] = isset($data['is_shared']) ? $data['is_shared'] : null;
         $this->container['max_results'] = isset($data['max_results']) ? $data['max_results'] : null;
         $this->container['next_token'] = isset($data['next_token']) ? $data['next_token'] : null;
         $this->container['pool_region_id'] = isset($data['pool_region_id']) ? $data['pool_region_id'] : null;
@@ -341,6 +347,30 @@ class DescribeIpamPoolsRequest implements ModelInterface, ArrayAccess
     public function setIpamScopeId($ipam_scope_id)
     {
         $this->container['ipam_scope_id'] = $ipam_scope_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_shared
+     *
+     * @return bool
+     */
+    public function getIsShared()
+    {
+        return $this->container['is_shared'];
+    }
+
+    /**
+     * Sets is_shared
+     *
+     * @param bool $is_shared is_shared
+     *
+     * @return $this
+     */
+    public function setIsShared($is_shared)
+    {
+        $this->container['is_shared'] = $is_shared;
 
         return $this;
     }

@@ -32,6 +32,7 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
         'associate_type' => 'string',
         'creation_time' => 'string',
         'description' => 'string',
+        'enable_propagation' => 'bool',
         'ipv4_gateway_id' => 'string',
         'ipv6_gateway_id' => 'string',
         'project_name' => 'string',
@@ -55,6 +56,7 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
         'associate_type' => null,
         'creation_time' => null,
         'description' => null,
+        'enable_propagation' => null,
         'ipv4_gateway_id' => null,
         'ipv6_gateway_id' => null,
         'project_name' => null,
@@ -99,6 +101,7 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
         'associate_type' => 'AssociateType',
         'creation_time' => 'CreationTime',
         'description' => 'Description',
+        'enable_propagation' => 'EnablePropagation',
         'ipv4_gateway_id' => 'Ipv4GatewayId',
         'ipv6_gateway_id' => 'Ipv6GatewayId',
         'project_name' => 'ProjectName',
@@ -122,6 +125,7 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
         'associate_type' => 'setAssociateType',
         'creation_time' => 'setCreationTime',
         'description' => 'setDescription',
+        'enable_propagation' => 'setEnablePropagation',
         'ipv4_gateway_id' => 'setIpv4GatewayId',
         'ipv6_gateway_id' => 'setIpv6GatewayId',
         'project_name' => 'setProjectName',
@@ -145,6 +149,7 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
         'associate_type' => 'getAssociateType',
         'creation_time' => 'getCreationTime',
         'description' => 'getDescription',
+        'enable_propagation' => 'getEnablePropagation',
         'ipv4_gateway_id' => 'getIpv4GatewayId',
         'ipv6_gateway_id' => 'getIpv6GatewayId',
         'project_name' => 'getProjectName',
@@ -227,6 +232,7 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
         $this->container['associate_type'] = isset($data['associate_type']) ? $data['associate_type'] : null;
         $this->container['creation_time'] = isset($data['creation_time']) ? $data['creation_time'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
+        $this->container['enable_propagation'] = isset($data['enable_propagation']) ? $data['enable_propagation'] : null;
         $this->container['ipv4_gateway_id'] = isset($data['ipv4_gateway_id']) ? $data['ipv4_gateway_id'] : null;
         $this->container['ipv6_gateway_id'] = isset($data['ipv6_gateway_id']) ? $data['ipv6_gateway_id'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
@@ -373,6 +379,30 @@ class RouterTableListForDescribeRouteTableListOutput implements ModelInterface, 
     public function setDescription($description)
     {
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets enable_propagation
+     *
+     * @return bool
+     */
+    public function getEnablePropagation()
+    {
+        return $this->container['enable_propagation'];
+    }
+
+    /**
+     * Sets enable_propagation
+     *
+     * @param bool $enable_propagation enable_propagation
+     *
+     * @return $this
+     */
+    public function setEnablePropagation($enable_propagation)
+    {
+        $this->container['enable_propagation'] = $enable_propagation;
 
         return $this;
     }

@@ -37,7 +37,8 @@ class CreateIpamPoolRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'string',
         'ipam_scope_id' => 'string',
         'pool_region_id' => 'string',
-        'source_ipam_pool_id' => 'string'
+        'source_ipam_pool_id' => 'string',
+        'tags' => '\Volcengine\Vpc\Model\TagForCreateIpamPoolInput[]'
     ];
 
     /**
@@ -55,7 +56,8 @@ class CreateIpamPoolRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => null,
         'ipam_scope_id' => null,
         'pool_region_id' => null,
-        'source_ipam_pool_id' => null
+        'source_ipam_pool_id' => null,
+        'tags' => null
     ];
 
     /**
@@ -94,7 +96,8 @@ class CreateIpamPoolRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'IpamPoolName',
         'ipam_scope_id' => 'IpamScopeId',
         'pool_region_id' => 'PoolRegionId',
-        'source_ipam_pool_id' => 'SourceIpamPoolId'
+        'source_ipam_pool_id' => 'SourceIpamPoolId',
+        'tags' => 'Tags'
     ];
 
     /**
@@ -112,7 +115,8 @@ class CreateIpamPoolRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'setIpamPoolName',
         'ipam_scope_id' => 'setIpamScopeId',
         'pool_region_id' => 'setPoolRegionId',
-        'source_ipam_pool_id' => 'setSourceIpamPoolId'
+        'source_ipam_pool_id' => 'setSourceIpamPoolId',
+        'tags' => 'setTags'
     ];
 
     /**
@@ -130,7 +134,8 @@ class CreateIpamPoolRequest implements ModelInterface, ArrayAccess
         'ipam_pool_name' => 'getIpamPoolName',
         'ipam_scope_id' => 'getIpamScopeId',
         'pool_region_id' => 'getPoolRegionId',
-        'source_ipam_pool_id' => 'getSourceIpamPoolId'
+        'source_ipam_pool_id' => 'getSourceIpamPoolId',
+        'tags' => 'getTags'
     ];
 
     /**
@@ -193,6 +198,7 @@ class CreateIpamPoolRequest implements ModelInterface, ArrayAccess
         $this->container['ipam_scope_id'] = isset($data['ipam_scope_id']) ? $data['ipam_scope_id'] : null;
         $this->container['pool_region_id'] = isset($data['pool_region_id']) ? $data['pool_region_id'] : null;
         $this->container['source_ipam_pool_id'] = isset($data['source_ipam_pool_id']) ? $data['source_ipam_pool_id'] : null;
+        $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
     }
 
     /**
@@ -461,6 +467,30 @@ class CreateIpamPoolRequest implements ModelInterface, ArrayAccess
     public function setSourceIpamPoolId($source_ipam_pool_id)
     {
         $this->container['source_ipam_pool_id'] = $source_ipam_pool_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets tags
+     *
+     * @return \Volcengine\Vpc\Model\TagForCreateIpamPoolInput[]
+     */
+    public function getTags()
+    {
+        return $this->container['tags'];
+    }
+
+    /**
+     * Sets tags
+     *
+     * @param \Volcengine\Vpc\Model\TagForCreateIpamPoolInput[] $tags tags
+     *
+     * @return $this
+     */
+    public function setTags($tags)
+    {
+        $this->container['tags'] = $tags;
 
         return $this;
     }

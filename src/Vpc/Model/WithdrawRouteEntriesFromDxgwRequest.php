@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, ArrayAccess
+class WithdrawRouteEntriesFromDxgwRequest implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
       *
       * @var string
       */
-    protected static $swaggerModelName = 'DescribeIpamCloudMonitorDimensionsRequest';
+    protected static $swaggerModelName = 'WithdrawRouteEntriesFromDxgwRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,8 +28,11 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'ipam_scope_id' => 'string',
-        'target_name' => 'string'
+        'client_token' => 'string',
+        'dxgw_id' => 'string',
+        'route_entry_ids' => 'string[]',
+        'route_table_id' => 'string',
+        'vpc_id' => 'string'
     ];
 
     /**
@@ -38,8 +41,11 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'ipam_scope_id' => null,
-        'target_name' => null
+        'client_token' => null,
+        'dxgw_id' => null,
+        'route_entry_ids' => null,
+        'route_table_id' => null,
+        'vpc_id' => null
     ];
 
     /**
@@ -69,8 +75,11 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
      * @var string[]
      */
     protected static $attributeMap = [
-        'ipam_scope_id' => 'IpamScopeId',
-        'target_name' => 'TargetName'
+        'client_token' => 'ClientToken',
+        'dxgw_id' => 'DxgwId',
+        'route_entry_ids' => 'RouteEntryIds',
+        'route_table_id' => 'RouteTableId',
+        'vpc_id' => 'VpcId'
     ];
 
     /**
@@ -79,8 +88,11 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
      * @var string[]
      */
     protected static $setters = [
-        'ipam_scope_id' => 'setIpamScopeId',
-        'target_name' => 'setTargetName'
+        'client_token' => 'setClientToken',
+        'dxgw_id' => 'setDxgwId',
+        'route_entry_ids' => 'setRouteEntryIds',
+        'route_table_id' => 'setRouteTableId',
+        'vpc_id' => 'setVpcId'
     ];
 
     /**
@@ -89,8 +101,11 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
      * @var string[]
      */
     protected static $getters = [
-        'ipam_scope_id' => 'getIpamScopeId',
-        'target_name' => 'getTargetName'
+        'client_token' => 'getClientToken',
+        'dxgw_id' => 'getDxgwId',
+        'route_entry_ids' => 'getRouteEntryIds',
+        'route_table_id' => 'getRouteTableId',
+        'vpc_id' => 'getVpcId'
     ];
 
     /**
@@ -143,8 +158,11 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
      */
     public function __construct($data = null)
     {
-        $this->container['ipam_scope_id'] = isset($data['ipam_scope_id']) ? $data['ipam_scope_id'] : null;
-        $this->container['target_name'] = isset($data['target_name']) ? $data['target_name'] : null;
+        $this->container['client_token'] = isset($data['client_token']) ? $data['client_token'] : null;
+        $this->container['dxgw_id'] = isset($data['dxgw_id']) ? $data['dxgw_id'] : null;
+        $this->container['route_entry_ids'] = isset($data['route_entry_ids']) ? $data['route_entry_ids'] : null;
+        $this->container['route_table_id'] = isset($data['route_table_id']) ? $data['route_table_id'] : null;
+        $this->container['vpc_id'] = isset($data['vpc_id']) ? $data['vpc_id'] : null;
     }
 
     /**
@@ -156,11 +174,17 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
     {
         $invalidProperties = [];
 
-        if ($this->container['ipam_scope_id'] === null) {
-            $invalidProperties[] = "'ipam_scope_id' can't be null";
+        if ($this->container['client_token'] === null) {
+            $invalidProperties[] = "'client_token' can't be null";
         }
-        if ($this->container['target_name'] === null) {
-            $invalidProperties[] = "'target_name' can't be null";
+        if ($this->container['dxgw_id'] === null) {
+            $invalidProperties[] = "'dxgw_id' can't be null";
+        }
+        if ($this->container['route_table_id'] === null) {
+            $invalidProperties[] = "'route_table_id' can't be null";
+        }
+        if ($this->container['vpc_id'] === null) {
+            $invalidProperties[] = "'vpc_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -178,49 +202,121 @@ class DescribeIpamCloudMonitorDimensionsRequest implements ModelInterface, Array
 
 
     /**
-     * Gets ipam_scope_id
+     * Gets client_token
      *
      * @return string
      */
-    public function getIpamScopeId()
+    public function getClientToken()
     {
-        return $this->container['ipam_scope_id'];
+        return $this->container['client_token'];
     }
 
     /**
-     * Sets ipam_scope_id
+     * Sets client_token
      *
-     * @param string $ipam_scope_id ipam_scope_id
+     * @param string $client_token client_token
      *
      * @return $this
      */
-    public function setIpamScopeId($ipam_scope_id)
+    public function setClientToken($client_token)
     {
-        $this->container['ipam_scope_id'] = $ipam_scope_id;
+        $this->container['client_token'] = $client_token;
 
         return $this;
     }
 
     /**
-     * Gets target_name
+     * Gets dxgw_id
      *
      * @return string
      */
-    public function getTargetName()
+    public function getDxgwId()
     {
-        return $this->container['target_name'];
+        return $this->container['dxgw_id'];
     }
 
     /**
-     * Sets target_name
+     * Sets dxgw_id
      *
-     * @param string $target_name target_name
+     * @param string $dxgw_id dxgw_id
      *
      * @return $this
      */
-    public function setTargetName($target_name)
+    public function setDxgwId($dxgw_id)
     {
-        $this->container['target_name'] = $target_name;
+        $this->container['dxgw_id'] = $dxgw_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets route_entry_ids
+     *
+     * @return string[]
+     */
+    public function getRouteEntryIds()
+    {
+        return $this->container['route_entry_ids'];
+    }
+
+    /**
+     * Sets route_entry_ids
+     *
+     * @param string[] $route_entry_ids route_entry_ids
+     *
+     * @return $this
+     */
+    public function setRouteEntryIds($route_entry_ids)
+    {
+        $this->container['route_entry_ids'] = $route_entry_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets route_table_id
+     *
+     * @return string
+     */
+    public function getRouteTableId()
+    {
+        return $this->container['route_table_id'];
+    }
+
+    /**
+     * Sets route_table_id
+     *
+     * @param string $route_table_id route_table_id
+     *
+     * @return $this
+     */
+    public function setRouteTableId($route_table_id)
+    {
+        $this->container['route_table_id'] = $route_table_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets vpc_id
+     *
+     * @return string
+     */
+    public function getVpcId()
+    {
+        return $this->container['vpc_id'];
+    }
+
+    /**
+     * Sets vpc_id
+     *
+     * @param string $vpc_id vpc_id
+     *
+     * @return $this
+     */
+    public function setVpcId($vpc_id)
+    {
+        $this->container['vpc_id'] = $vpc_id;
 
         return $this;
     }

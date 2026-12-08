@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface, ArrayAccess
+class TagFilterForDescribePortRangeListsInput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ValueForDescribeIpamCloudMonitorDimensionsOutput';
+    protected static $swaggerModelName = 'TagFilterForDescribePortRangeListsInput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,9 +28,8 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'description_cn' => 'string',
-        'description_en' => 'string',
-        'value' => 'string'
+        'key' => 'string',
+        'values' => 'string[]'
     ];
 
     /**
@@ -39,9 +38,8 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'description_cn' => null,
-        'description_en' => null,
-        'value' => null
+        'key' => null,
+        'values' => null
     ];
 
     /**
@@ -71,9 +69,8 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
      * @var string[]
      */
     protected static $attributeMap = [
-        'description_cn' => 'DescriptionCN',
-        'description_en' => 'DescriptionEN',
-        'value' => 'Value'
+        'key' => 'Key',
+        'values' => 'Values'
     ];
 
     /**
@@ -82,9 +79,8 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
      * @var string[]
      */
     protected static $setters = [
-        'description_cn' => 'setDescriptionCn',
-        'description_en' => 'setDescriptionEn',
-        'value' => 'setValue'
+        'key' => 'setKey',
+        'values' => 'setValues'
     ];
 
     /**
@@ -93,9 +89,8 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
      * @var string[]
      */
     protected static $getters = [
-        'description_cn' => 'getDescriptionCn',
-        'description_en' => 'getDescriptionEn',
-        'value' => 'getValue'
+        'key' => 'getKey',
+        'values' => 'getValues'
     ];
 
     /**
@@ -148,9 +143,8 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
      */
     public function __construct($data = null)
     {
-        $this->container['description_cn'] = isset($data['description_cn']) ? $data['description_cn'] : null;
-        $this->container['description_en'] = isset($data['description_en']) ? $data['description_en'] : null;
-        $this->container['value'] = isset($data['value']) ? $data['value'] : null;
+        $this->container['key'] = isset($data['key']) ? $data['key'] : null;
+        $this->container['values'] = isset($data['values']) ? $data['values'] : null;
     }
 
     /**
@@ -178,73 +172,49 @@ class ValueForDescribeIpamCloudMonitorDimensionsOutput implements ModelInterface
 
 
     /**
-     * Gets description_cn
+     * Gets key
      *
      * @return string
      */
-    public function getDescriptionCn()
+    public function getKey()
     {
-        return $this->container['description_cn'];
+        return $this->container['key'];
     }
 
     /**
-     * Sets description_cn
+     * Sets key
      *
-     * @param string $description_cn description_cn
+     * @param string $key key
      *
      * @return $this
      */
-    public function setDescriptionCn($description_cn)
+    public function setKey($key)
     {
-        $this->container['description_cn'] = $description_cn;
+        $this->container['key'] = $key;
 
         return $this;
     }
 
     /**
-     * Gets description_en
+     * Gets values
      *
-     * @return string
+     * @return string[]
      */
-    public function getDescriptionEn()
+    public function getValues()
     {
-        return $this->container['description_en'];
+        return $this->container['values'];
     }
 
     /**
-     * Sets description_en
+     * Sets values
      *
-     * @param string $description_en description_en
+     * @param string[] $values values
      *
      * @return $this
      */
-    public function setDescriptionEn($description_en)
+    public function setValues($values)
     {
-        $this->container['description_en'] = $description_en;
-
-        return $this;
-    }
-
-    /**
-     * Gets value
-     *
-     * @return string
-     */
-    public function getValue()
-    {
-        return $this->container['value'];
-    }
-
-    /**
-     * Sets value
-     *
-     * @param string $value value
-     *
-     * @return $this
-     */
-    public function setValue($value)
-    {
-        $this->container['value'] = $value;
+        $this->container['values'] = $values;
 
         return $this;
     }

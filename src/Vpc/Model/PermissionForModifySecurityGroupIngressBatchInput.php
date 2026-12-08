@@ -33,6 +33,7 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
         'local_cidr_ip' => 'string',
         'policy' => 'string',
         'port_end' => 'string',
+        'port_range_list_id' => 'string',
         'port_start' => 'string',
         'prefix_list_id' => 'string',
         'priority' => 'string',
@@ -54,6 +55,7 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
         'local_cidr_ip' => null,
         'policy' => null,
         'port_end' => null,
+        'port_range_list_id' => null,
         'port_start' => null,
         'prefix_list_id' => null,
         'priority' => null,
@@ -96,6 +98,7 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
         'local_cidr_ip' => 'LocalCidrIp',
         'policy' => 'Policy',
         'port_end' => 'PortEnd',
+        'port_range_list_id' => 'PortRangeListId',
         'port_start' => 'PortStart',
         'prefix_list_id' => 'PrefixListId',
         'priority' => 'Priority',
@@ -117,6 +120,7 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
         'local_cidr_ip' => 'setLocalCidrIp',
         'policy' => 'setPolicy',
         'port_end' => 'setPortEnd',
+        'port_range_list_id' => 'setPortRangeListId',
         'port_start' => 'setPortStart',
         'prefix_list_id' => 'setPrefixListId',
         'priority' => 'setPriority',
@@ -138,6 +142,7 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
         'local_cidr_ip' => 'getLocalCidrIp',
         'policy' => 'getPolicy',
         'port_end' => 'getPortEnd',
+        'port_range_list_id' => 'getPortRangeListId',
         'port_start' => 'getPortStart',
         'prefix_list_id' => 'getPrefixListId',
         'priority' => 'getPriority',
@@ -203,6 +208,7 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
         $this->container['local_cidr_ip'] = isset($data['local_cidr_ip']) ? $data['local_cidr_ip'] : null;
         $this->container['policy'] = isset($data['policy']) ? $data['policy'] : null;
         $this->container['port_end'] = isset($data['port_end']) ? $data['port_end'] : null;
+        $this->container['port_range_list_id'] = isset($data['port_range_list_id']) ? $data['port_range_list_id'] : null;
         $this->container['port_start'] = isset($data['port_start']) ? $data['port_start'] : null;
         $this->container['prefix_list_id'] = isset($data['prefix_list_id']) ? $data['prefix_list_id'] : null;
         $this->container['priority'] = isset($data['priority']) ? $data['priority'] : null;
@@ -222,12 +228,6 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
     {
         $invalidProperties = [];
 
-        if ($this->container['port_end'] === null) {
-            $invalidProperties[] = "'port_end' can't be null";
-        }
-        if ($this->container['port_start'] === null) {
-            $invalidProperties[] = "'port_start' can't be null";
-        }
         if ($this->container['protocol'] === null) {
             $invalidProperties[] = "'protocol' can't be null";
         }
@@ -365,6 +365,30 @@ class PermissionForModifySecurityGroupIngressBatchInput implements ModelInterfac
     public function setPortEnd($port_end)
     {
         $this->container['port_end'] = $port_end;
+
+        return $this;
+    }
+
+    /**
+     * Gets port_range_list_id
+     *
+     * @return string
+     */
+    public function getPortRangeListId()
+    {
+        return $this->container['port_range_list_id'];
+    }
+
+    /**
+     * Sets port_range_list_id
+     *
+     * @param string $port_range_list_id port_range_list_id
+     *
+     * @return $this
+     */
+    public function setPortRangeListId($port_range_list_id)
+    {
+        $this->container['port_range_list_id'] = $port_range_list_id;
 
         return $this;
     }
