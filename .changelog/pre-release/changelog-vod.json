@@ -1,0 +1,27 @@
+{
+  "actions": [
+    "QueryMoveObjectTaskInfo",
+    "UpdateDomainConfig",
+    "DescribeDomainConfig",
+    "RemoveDomainFromScheduler",
+    "UpdateUploadSpaceConfig",
+    "AddCallbackSubscription",
+    "UpdateDomainUrlAuthConfig",
+    "DeleteDomain",
+    "GetInnerAuditURLs",
+    "DescribeUploadSpaceConfig",
+    "GetFileInfos",
+    "StopDomain",
+    "ListFileMetaInfosByFileNames",
+    "UpdateDomainPlayRule",
+    "GetAdAuditResultByVid",
+    "StartDomain",
+    "SubmitMoveObjectTask",
+    "GetMediaInfos",
+    "AddDomainToScheduler",
+    "GetAvailableDomainBusinessType"
+  ],
+  "description": "VOD: 新增 QueryMoveObjectTaskInfo, UpdateDomainConfig, UpdateDomainUrlAuthConfig, DeleteDomain, GetMediaInfos, ListFileMetaInfosByFileNames, UpdateDomainPlayRule, DescribeDomainConfig, GetAdAuditResultByVid, GetInnerAuditURLs, DescribeUploadSpaceConfig, GetFileInfos, StopDomain, RemoveDomainFromScheduler, StartDomain, SubmitMoveObjectTask, UpdateUploadSpaceConfig, AddCallbackSubscription, AddDomainToScheduler, GetAvailableDomainBusinessType",
+  "modules": "service/vod",
+  "type": "feature"
+}
