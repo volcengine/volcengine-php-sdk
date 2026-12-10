@@ -44,6 +44,7 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         'lower_case_table_names' => 'string',
         'maintenance_window' => '\Volcengine\Rdsmysqlv2\Model\MaintenanceWindowForCreateDBInstanceInput',
         'node_info' => '\Volcengine\Rdsmysqlv2\Model\NodeInfoForCreateDBInstanceInput[]',
+        'password_policy' => '\Volcengine\Rdsmysqlv2\Model\PasswordPolicyForCreateDBInstanceInput',
         'port' => 'int',
         'private_ip_address' => 'string',
         'project_name' => 'string',
@@ -78,6 +79,7 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         'lower_case_table_names' => null,
         'maintenance_window' => null,
         'node_info' => null,
+        'password_policy' => null,
         'port' => 'int32',
         'private_ip_address' => null,
         'project_name' => null,
@@ -133,6 +135,7 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         'lower_case_table_names' => 'LowerCaseTableNames',
         'maintenance_window' => 'MaintenanceWindow',
         'node_info' => 'NodeInfo',
+        'password_policy' => 'PasswordPolicy',
         'port' => 'Port',
         'private_ip_address' => 'PrivateIpAddress',
         'project_name' => 'ProjectName',
@@ -167,6 +170,7 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         'lower_case_table_names' => 'setLowerCaseTableNames',
         'maintenance_window' => 'setMaintenanceWindow',
         'node_info' => 'setNodeInfo',
+        'password_policy' => 'setPasswordPolicy',
         'port' => 'setPort',
         'private_ip_address' => 'setPrivateIpAddress',
         'project_name' => 'setProjectName',
@@ -201,6 +205,7 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         'lower_case_table_names' => 'getLowerCaseTableNames',
         'maintenance_window' => 'getMaintenanceWindow',
         'node_info' => 'getNodeInfo',
+        'password_policy' => 'getPasswordPolicy',
         'port' => 'getPort',
         'private_ip_address' => 'getPrivateIpAddress',
         'project_name' => 'getProjectName',
@@ -279,6 +284,7 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
         $this->container['lower_case_table_names'] = isset($data['lower_case_table_names']) ? $data['lower_case_table_names'] : null;
         $this->container['maintenance_window'] = isset($data['maintenance_window']) ? $data['maintenance_window'] : null;
         $this->container['node_info'] = isset($data['node_info']) ? $data['node_info'] : null;
+        $this->container['password_policy'] = isset($data['password_policy']) ? $data['password_policy'] : null;
         $this->container['port'] = isset($data['port']) ? $data['port'] : null;
         $this->container['private_ip_address'] = isset($data['private_ip_address']) ? $data['private_ip_address'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
@@ -710,6 +716,30 @@ class CreateDBInstanceRequest implements ModelInterface, ArrayAccess
     public function setNodeInfo($node_info)
     {
         $this->container['node_info'] = $node_info;
+
+        return $this;
+    }
+
+    /**
+     * Gets password_policy
+     *
+     * @return \Volcengine\Rdsmysqlv2\Model\PasswordPolicyForCreateDBInstanceInput
+     */
+    public function getPasswordPolicy()
+    {
+        return $this->container['password_policy'];
+    }
+
+    /**
+     * Sets password_policy
+     *
+     * @param \Volcengine\Rdsmysqlv2\Model\PasswordPolicyForCreateDBInstanceInput $password_policy password_policy
+     *
+     * @return $this
+     */
+    public function setPasswordPolicy($password_policy)
+    {
+        $this->container['password_policy'] = $password_policy;
 
         return $this;
     }

@@ -30,6 +30,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput implements ModelInterface, 
     protected static $swaggerTypes = [
         'change_time' => 'string',
         'details' => 'string',
+        'event_id' => 'string',
+        'event_name' => 'string',
+        'ha_change_source' => 'string',
         'ha_change_type' => 'string',
         'new_master' => 'string',
         'old_master' => 'string',
@@ -44,6 +47,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput implements ModelInterface, 
     protected static $swaggerFormats = [
         'change_time' => null,
         'details' => null,
+        'event_id' => null,
+        'event_name' => null,
+        'ha_change_source' => null,
         'ha_change_type' => null,
         'new_master' => null,
         'old_master' => null,
@@ -79,6 +85,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput implements ModelInterface, 
     protected static $attributeMap = [
         'change_time' => 'ChangeTime',
         'details' => 'Details',
+        'event_id' => 'EventId',
+        'event_name' => 'EventName',
+        'ha_change_source' => 'HAChangeSource',
         'ha_change_type' => 'HAChangeType',
         'new_master' => 'NewMaster',
         'old_master' => 'OldMaster',
@@ -93,6 +102,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput implements ModelInterface, 
     protected static $setters = [
         'change_time' => 'setChangeTime',
         'details' => 'setDetails',
+        'event_id' => 'setEventId',
+        'event_name' => 'setEventName',
+        'ha_change_source' => 'setHaChangeSource',
         'ha_change_type' => 'setHaChangeType',
         'new_master' => 'setNewMaster',
         'old_master' => 'setOldMaster',
@@ -107,6 +119,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput implements ModelInterface, 
     protected static $getters = [
         'change_time' => 'getChangeTime',
         'details' => 'getDetails',
+        'event_id' => 'getEventId',
+        'event_name' => 'getEventName',
+        'ha_change_source' => 'getHaChangeSource',
         'ha_change_type' => 'getHaChangeType',
         'new_master' => 'getNewMaster',
         'old_master' => 'getOldMaster',
@@ -165,6 +180,9 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput implements ModelInterface, 
     {
         $this->container['change_time'] = isset($data['change_time']) ? $data['change_time'] : null;
         $this->container['details'] = isset($data['details']) ? $data['details'] : null;
+        $this->container['event_id'] = isset($data['event_id']) ? $data['event_id'] : null;
+        $this->container['event_name'] = isset($data['event_name']) ? $data['event_name'] : null;
+        $this->container['ha_change_source'] = isset($data['ha_change_source']) ? $data['ha_change_source'] : null;
         $this->container['ha_change_type'] = isset($data['ha_change_type']) ? $data['ha_change_type'] : null;
         $this->container['new_master'] = isset($data['new_master']) ? $data['new_master'] : null;
         $this->container['old_master'] = isset($data['old_master']) ? $data['old_master'] : null;
@@ -239,6 +257,78 @@ class FailoverQueryInfoForDescribeFailoverLogsOutput implements ModelInterface, 
     public function setDetails($details)
     {
         $this->container['details'] = $details;
+
+        return $this;
+    }
+
+    /**
+     * Gets event_id
+     *
+     * @return string
+     */
+    public function getEventId()
+    {
+        return $this->container['event_id'];
+    }
+
+    /**
+     * Sets event_id
+     *
+     * @param string $event_id event_id
+     *
+     * @return $this
+     */
+    public function setEventId($event_id)
+    {
+        $this->container['event_id'] = $event_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets event_name
+     *
+     * @return string
+     */
+    public function getEventName()
+    {
+        return $this->container['event_name'];
+    }
+
+    /**
+     * Sets event_name
+     *
+     * @param string $event_name event_name
+     *
+     * @return $this
+     */
+    public function setEventName($event_name)
+    {
+        $this->container['event_name'] = $event_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets ha_change_source
+     *
+     * @return string
+     */
+    public function getHaChangeSource()
+    {
+        return $this->container['ha_change_source'];
+    }
+
+    /**
+     * Sets ha_change_source
+     *
+     * @param string $ha_change_source ha_change_source
+     *
+     * @return $this
+     */
+    public function setHaChangeSource($ha_change_source)
+    {
+        $this->container['ha_change_source'] = $ha_change_source;
 
         return $this;
     }

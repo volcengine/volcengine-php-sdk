@@ -30,6 +30,7 @@ class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput implements Model
     protected static $swaggerTypes = [
         'auto_add_new_nodes' => 'bool',
         'connection_pool_type' => 'string',
+        'consistent_read_config' => '\Volcengine\Rdsmysqlv2\Model\ConsistentReadConfigForModifyDBEndpointConnectionModeInput',
         'custom_route_strategy' => '\Volcengine\Rdsmysqlv2\Model\CustomRouteStrategyForModifyDBEndpointConnectionModeInput',
         'description' => 'string',
         'endpoint_name' => 'string',
@@ -57,6 +58,7 @@ class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput implements Model
     protected static $swaggerFormats = [
         'auto_add_new_nodes' => null,
         'connection_pool_type' => null,
+        'consistent_read_config' => null,
         'custom_route_strategy' => null,
         'description' => null,
         'endpoint_name' => null,
@@ -105,6 +107,7 @@ class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput implements Model
     protected static $attributeMap = [
         'auto_add_new_nodes' => 'AutoAddNewNodes',
         'connection_pool_type' => 'ConnectionPoolType',
+        'consistent_read_config' => 'ConsistentReadConfig',
         'custom_route_strategy' => 'CustomRouteStrategy',
         'description' => 'Description',
         'endpoint_name' => 'EndpointName',
@@ -132,6 +135,7 @@ class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput implements Model
     protected static $setters = [
         'auto_add_new_nodes' => 'setAutoAddNewNodes',
         'connection_pool_type' => 'setConnectionPoolType',
+        'consistent_read_config' => 'setConsistentReadConfig',
         'custom_route_strategy' => 'setCustomRouteStrategy',
         'description' => 'setDescription',
         'endpoint_name' => 'setEndpointName',
@@ -159,6 +163,7 @@ class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput implements Model
     protected static $getters = [
         'auto_add_new_nodes' => 'getAutoAddNewNodes',
         'connection_pool_type' => 'getConnectionPoolType',
+        'consistent_read_config' => 'getConsistentReadConfig',
         'custom_route_strategy' => 'getCustomRouteStrategy',
         'description' => 'getDescription',
         'endpoint_name' => 'getEndpointName',
@@ -230,6 +235,7 @@ class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput implements Model
     {
         $this->container['auto_add_new_nodes'] = isset($data['auto_add_new_nodes']) ? $data['auto_add_new_nodes'] : null;
         $this->container['connection_pool_type'] = isset($data['connection_pool_type']) ? $data['connection_pool_type'] : null;
+        $this->container['consistent_read_config'] = isset($data['consistent_read_config']) ? $data['consistent_read_config'] : null;
         $this->container['custom_route_strategy'] = isset($data['custom_route_strategy']) ? $data['custom_route_strategy'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['endpoint_name'] = isset($data['endpoint_name']) ? $data['endpoint_name'] : null;
@@ -317,6 +323,30 @@ class CreateDBEndpointReqForModifyDBEndpointConnectionModeInput implements Model
     public function setConnectionPoolType($connection_pool_type)
     {
         $this->container['connection_pool_type'] = $connection_pool_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets consistent_read_config
+     *
+     * @return \Volcengine\Rdsmysqlv2\Model\ConsistentReadConfigForModifyDBEndpointConnectionModeInput
+     */
+    public function getConsistentReadConfig()
+    {
+        return $this->container['consistent_read_config'];
+    }
+
+    /**
+     * Sets consistent_read_config
+     *
+     * @param \Volcengine\Rdsmysqlv2\Model\ConsistentReadConfigForModifyDBEndpointConnectionModeInput $consistent_read_config consistent_read_config
+     *
+     * @return $this
+     */
+    public function setConsistentReadConfig($consistent_read_config)
+    {
+        $this->container['consistent_read_config'] = $consistent_read_config;
 
         return $this;
     }
