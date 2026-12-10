@@ -31,7 +31,7 @@ class DescribeNatProxyRulesRequest implements ModelInterface, ArrayAccess
         'nat_gateway_id' => 'string',
         'page_number' => 'int',
         'page_size' => 'int',
-        'rule_ids' => 'string[]'
+        'proxy_rule_ids' => 'string[]'
     ];
 
     /**
@@ -43,7 +43,7 @@ class DescribeNatProxyRulesRequest implements ModelInterface, ArrayAccess
         'nat_gateway_id' => null,
         'page_number' => null,
         'page_size' => null,
-        'rule_ids' => null
+        'proxy_rule_ids' => null
     ];
 
     /**
@@ -76,7 +76,7 @@ class DescribeNatProxyRulesRequest implements ModelInterface, ArrayAccess
         'nat_gateway_id' => 'NatGatewayId',
         'page_number' => 'PageNumber',
         'page_size' => 'PageSize',
-        'rule_ids' => 'RuleIds'
+        'proxy_rule_ids' => 'ProxyRuleIds'
     ];
 
     /**
@@ -88,7 +88,7 @@ class DescribeNatProxyRulesRequest implements ModelInterface, ArrayAccess
         'nat_gateway_id' => 'setNatGatewayId',
         'page_number' => 'setPageNumber',
         'page_size' => 'setPageSize',
-        'rule_ids' => 'setRuleIds'
+        'proxy_rule_ids' => 'setProxyRuleIds'
     ];
 
     /**
@@ -100,7 +100,7 @@ class DescribeNatProxyRulesRequest implements ModelInterface, ArrayAccess
         'nat_gateway_id' => 'getNatGatewayId',
         'page_number' => 'getPageNumber',
         'page_size' => 'getPageSize',
-        'rule_ids' => 'getRuleIds'
+        'proxy_rule_ids' => 'getProxyRuleIds'
     ];
 
     /**
@@ -156,7 +156,7 @@ class DescribeNatProxyRulesRequest implements ModelInterface, ArrayAccess
         $this->container['nat_gateway_id'] = isset($data['nat_gateway_id']) ? $data['nat_gateway_id'] : null;
         $this->container['page_number'] = isset($data['page_number']) ? $data['page_number'] : null;
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
-        $this->container['rule_ids'] = isset($data['rule_ids']) ? $data['rule_ids'] : null;
+        $this->container['proxy_rule_ids'] = isset($data['proxy_rule_ids']) ? $data['proxy_rule_ids'] : null;
     }
 
     /**
@@ -259,25 +259,25 @@ class DescribeNatProxyRulesRequest implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets rule_ids
+     * Gets proxy_rule_ids
      *
      * @return string[]
      */
-    public function getRuleIds()
+    public function getProxyRuleIds()
     {
-        return $this->container['rule_ids'];
+        return $this->container['proxy_rule_ids'];
     }
 
     /**
-     * Sets rule_ids
+     * Sets proxy_rule_ids
      *
-     * @param string[] $rule_ids rule_ids
+     * @param string[] $proxy_rule_ids proxy_rule_ids
      *
      * @return $this
      */
-    public function setRuleIds($rule_ids)
+    public function setProxyRuleIds($proxy_rule_ids)
     {
-        $this->container['rule_ids'] = $rule_ids;
+        $this->container['proxy_rule_ids'] = $proxy_rule_ids;
 
         return $this;
     }

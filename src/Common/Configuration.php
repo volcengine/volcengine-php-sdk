@@ -36,7 +36,7 @@ class Configuration
     protected $httpProxy;
     protected $httpsProxy;
 
-    protected $userAgent = 'volcstack-php-sdk/2.0.2';
+    protected $userAgent = 'volcstack-php-sdk/2.0.3';
     protected $sdkUserAgent;
     protected $debug = false;
     protected $debugFile = 'php://output';

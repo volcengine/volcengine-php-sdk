@@ -28,6 +28,7 @@ class DescribeNatProxyRulesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'nat_proxy_rules' => '\Volcengine\Natgateway\Model\NatProxyRuleForDescribeNatProxyRulesOutput[]',
         'request_id' => 'string'
     ];
 
@@ -37,6 +38,7 @@ class DescribeNatProxyRulesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'nat_proxy_rules' => null,
         'request_id' => null
     ];
 
@@ -67,6 +69,7 @@ class DescribeNatProxyRulesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'nat_proxy_rules' => 'NatProxyRules',
         'request_id' => 'RequestId'
     ];
 
@@ -76,6 +79,7 @@ class DescribeNatProxyRulesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'nat_proxy_rules' => 'setNatProxyRules',
         'request_id' => 'setRequestId'
     ];
 
@@ -85,6 +89,7 @@ class DescribeNatProxyRulesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'nat_proxy_rules' => 'getNatProxyRules',
         'request_id' => 'getRequestId'
     ];
 
@@ -138,6 +143,7 @@ class DescribeNatProxyRulesResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['nat_proxy_rules'] = isset($data['nat_proxy_rules']) ? $data['nat_proxy_rules'] : null;
         $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
     }
 
@@ -164,6 +170,30 @@ class DescribeNatProxyRulesResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets nat_proxy_rules
+     *
+     * @return \Volcengine\Natgateway\Model\NatProxyRuleForDescribeNatProxyRulesOutput[]
+     */
+    public function getNatProxyRules()
+    {
+        return $this->container['nat_proxy_rules'];
+    }
+
+    /**
+     * Sets nat_proxy_rules
+     *
+     * @param \Volcengine\Natgateway\Model\NatProxyRuleForDescribeNatProxyRulesOutput[] $nat_proxy_rules nat_proxy_rules
+     *
+     * @return $this
+     */
+    public function setNatProxyRules($nat_proxy_rules)
+    {
+        $this->container['nat_proxy_rules'] = $nat_proxy_rules;
+
+        return $this;
+    }
 
     /**
      * Gets request_id
