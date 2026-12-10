@@ -130,6 +130,68 @@ class DBWApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function autoScale($body = null)
+    {
+        list($response) = $this->autoScaleWithHttpInfo($body);
+        return $response;
+    }
+
+    public function autoScaleWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\AutoScaleResponse';
+        $request = $this->autoScaleRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function autoScaleAsync($body = null)
+    {
+        return $this->autoScaleAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function autoScaleAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\AutoScaleResponse';
+        $request = $this->autoScaleRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function autoScaleRequest($body)
+    {
+        $resourcePath = '/AutoScale/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function createDdlSqlChangeTicket($body = null)
     {
         list($response) = $this->createDdlSqlChangeTicketWithHttpInfo($body);
@@ -226,6 +288,130 @@ class DBWApi
     protected function createDmlSqlChangeTicketRequest($body)
     {
         $resourcePath = '/CreateDmlSqlChangeTicket/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createFullSqlOrder($body = null)
+    {
+        list($response) = $this->createFullSqlOrderWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createFullSqlOrderWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\CreateFullSqlOrderResponse';
+        $request = $this->createFullSqlOrderRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createFullSqlOrderAsync($body = null)
+    {
+        return $this->createFullSqlOrderAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createFullSqlOrderAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\CreateFullSqlOrderResponse';
+        $request = $this->createFullSqlOrderRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createFullSqlOrderRequest($body)
+    {
+        $resourcePath = '/CreateFullSqlOrder/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createTerminateFullSqlOrder($body = null)
+    {
+        list($response) = $this->createTerminateFullSqlOrderWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createTerminateFullSqlOrderWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\CreateTerminateFullSqlOrderResponse';
+        $request = $this->createTerminateFullSqlOrderRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createTerminateFullSqlOrderAsync($body = null)
+    {
+        return $this->createTerminateFullSqlOrderAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createTerminateFullSqlOrderAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\CreateTerminateFullSqlOrderResponse';
+        $request = $this->createTerminateFullSqlOrderRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createTerminateFullSqlOrderRequest($body)
+    {
+        $resourcePath = '/CreateTerminateFullSqlOrder/2018-01-01/dbw/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -440,6 +626,68 @@ class DBWApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function describeFullSqlStatus($body = null)
+    {
+        list($response) = $this->describeFullSqlStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeFullSqlStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\DescribeFullSqlStatusResponse';
+        $request = $this->describeFullSqlStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeFullSqlStatusAsync($body = null)
+    {
+        return $this->describeFullSqlStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeFullSqlStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\DescribeFullSqlStatusResponse';
+        $request = $this->describeFullSqlStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeFullSqlStatusRequest($body)
+    {
+        $resourcePath = '/DescribeFullSqlStatus/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function describeInstances($body = null)
     {
         list($response) = $this->describeInstancesWithHttpInfo($body);
@@ -536,6 +784,68 @@ class DBWApi
     protected function describeSlowLogsRequest($body)
     {
         $resourcePath = '/DescribeSlowLogs/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function describeSqlAuditStatus($body = null)
+    {
+        list($response) = $this->describeSqlAuditStatusWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeSqlAuditStatusWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\DescribeSqlAuditStatusResponse';
+        $request = $this->describeSqlAuditStatusRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeSqlAuditStatusAsync($body = null)
+    {
+        return $this->describeSqlAuditStatusAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeSqlAuditStatusAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\DescribeSqlAuditStatusResponse';
+        $request = $this->describeSqlAuditStatusRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeSqlAuditStatusRequest($body)
+    {
+        $resourcePath = '/DescribeSqlAuditStatus/2018-01-01/dbw/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -1218,6 +1528,130 @@ class DBWApi
     protected function modifyAuditLogConfigRequest($body)
     {
         $resourcePath = '/ModifyAuditLogConfig/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function orderCreateAudit($body = null)
+    {
+        list($response) = $this->orderCreateAuditWithHttpInfo($body);
+        return $response;
+    }
+
+    public function orderCreateAuditWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\OrderCreateAuditResponse';
+        $request = $this->orderCreateAuditRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function orderCreateAuditAsync($body = null)
+    {
+        return $this->orderCreateAuditAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function orderCreateAuditAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\OrderCreateAuditResponse';
+        $request = $this->orderCreateAuditRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function orderCreateAuditRequest($body)
+    {
+        $resourcePath = '/OrderCreateAudit/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function orderTerminateAudit($body = null)
+    {
+        list($response) = $this->orderTerminateAuditWithHttpInfo($body);
+        return $response;
+    }
+
+    public function orderTerminateAuditWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\OrderTerminateAuditResponse';
+        $request = $this->orderTerminateAuditRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function orderTerminateAuditAsync($body = null)
+    {
+        return $this->orderTerminateAuditAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function orderTerminateAuditAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\OrderTerminateAuditResponse';
+        $request = $this->orderTerminateAuditRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function orderTerminateAuditRequest($body)
+    {
+        $resourcePath = '/OrderTerminateAudit/2018-01-01/dbw/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
