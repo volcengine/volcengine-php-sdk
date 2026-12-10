@@ -1,0 +1,14 @@
+{
+  "actions": [
+    "CreateDramaScriptTask",
+    "GetAideoTaskResult",
+    "GetVodMediaPlayData",
+    "QueryDramaRecapTask",
+    "QueryDramaScriptTask",
+    "SubmitAideoTaskAsync",
+    "CreateDramaRecapTask"
+  ],
+  "description": "VOD: 新增 GetVodMediaPlayData, QueryDramaRecapTask, QueryDramaScriptTask, SubmitAideoTaskAsync, CreateDramaRecapTask, CreateDramaScriptTask, GetAideoTaskResult",
+  "modules": "service/vod",
+  "type": "feature"
+}
