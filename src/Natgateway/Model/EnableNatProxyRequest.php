@@ -28,6 +28,10 @@ class EnableNatProxyRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'default_egress_eip_ids' => 'string',
+        'default_proxy_rule_action' => 'string',
+        'default_proxy_rule_egress_type' => 'string',
+        'default_proxy_rule_eip_ids' => 'string',
         'listening_ports' => 'int[]',
         'nat_gateway_id' => 'string'
     ];
@@ -38,6 +42,10 @@ class EnableNatProxyRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'default_egress_eip_ids' => null,
+        'default_proxy_rule_action' => null,
+        'default_proxy_rule_egress_type' => null,
+        'default_proxy_rule_eip_ids' => null,
         'listening_ports' => null,
         'nat_gateway_id' => null
     ];
@@ -69,6 +77,10 @@ class EnableNatProxyRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'default_egress_eip_ids' => 'DefaultEgressEipIds',
+        'default_proxy_rule_action' => 'DefaultProxyRuleAction',
+        'default_proxy_rule_egress_type' => 'DefaultProxyRuleEgressType',
+        'default_proxy_rule_eip_ids' => 'DefaultProxyRuleEipIds',
         'listening_ports' => 'ListeningPorts',
         'nat_gateway_id' => 'NatGatewayId'
     ];
@@ -79,6 +91,10 @@ class EnableNatProxyRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'default_egress_eip_ids' => 'setDefaultEgressEipIds',
+        'default_proxy_rule_action' => 'setDefaultProxyRuleAction',
+        'default_proxy_rule_egress_type' => 'setDefaultProxyRuleEgressType',
+        'default_proxy_rule_eip_ids' => 'setDefaultProxyRuleEipIds',
         'listening_ports' => 'setListeningPorts',
         'nat_gateway_id' => 'setNatGatewayId'
     ];
@@ -89,6 +105,10 @@ class EnableNatProxyRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'default_egress_eip_ids' => 'getDefaultEgressEipIds',
+        'default_proxy_rule_action' => 'getDefaultProxyRuleAction',
+        'default_proxy_rule_egress_type' => 'getDefaultProxyRuleEgressType',
+        'default_proxy_rule_eip_ids' => 'getDefaultProxyRuleEipIds',
         'listening_ports' => 'getListeningPorts',
         'nat_gateway_id' => 'getNatGatewayId'
     ];
@@ -143,6 +163,10 @@ class EnableNatProxyRequest implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['default_egress_eip_ids'] = isset($data['default_egress_eip_ids']) ? $data['default_egress_eip_ids'] : null;
+        $this->container['default_proxy_rule_action'] = isset($data['default_proxy_rule_action']) ? $data['default_proxy_rule_action'] : null;
+        $this->container['default_proxy_rule_egress_type'] = isset($data['default_proxy_rule_egress_type']) ? $data['default_proxy_rule_egress_type'] : null;
+        $this->container['default_proxy_rule_eip_ids'] = isset($data['default_proxy_rule_eip_ids']) ? $data['default_proxy_rule_eip_ids'] : null;
         $this->container['listening_ports'] = isset($data['listening_ports']) ? $data['listening_ports'] : null;
         $this->container['nat_gateway_id'] = isset($data['nat_gateway_id']) ? $data['nat_gateway_id'] : null;
     }
@@ -173,6 +197,102 @@ class EnableNatProxyRequest implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets default_egress_eip_ids
+     *
+     * @return string
+     */
+    public function getDefaultEgressEipIds()
+    {
+        return $this->container['default_egress_eip_ids'];
+    }
+
+    /**
+     * Sets default_egress_eip_ids
+     *
+     * @param string $default_egress_eip_ids default_egress_eip_ids
+     *
+     * @return $this
+     */
+    public function setDefaultEgressEipIds($default_egress_eip_ids)
+    {
+        $this->container['default_egress_eip_ids'] = $default_egress_eip_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_proxy_rule_action
+     *
+     * @return string
+     */
+    public function getDefaultProxyRuleAction()
+    {
+        return $this->container['default_proxy_rule_action'];
+    }
+
+    /**
+     * Sets default_proxy_rule_action
+     *
+     * @param string $default_proxy_rule_action default_proxy_rule_action
+     *
+     * @return $this
+     */
+    public function setDefaultProxyRuleAction($default_proxy_rule_action)
+    {
+        $this->container['default_proxy_rule_action'] = $default_proxy_rule_action;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_proxy_rule_egress_type
+     *
+     * @return string
+     */
+    public function getDefaultProxyRuleEgressType()
+    {
+        return $this->container['default_proxy_rule_egress_type'];
+    }
+
+    /**
+     * Sets default_proxy_rule_egress_type
+     *
+     * @param string $default_proxy_rule_egress_type default_proxy_rule_egress_type
+     *
+     * @return $this
+     */
+    public function setDefaultProxyRuleEgressType($default_proxy_rule_egress_type)
+    {
+        $this->container['default_proxy_rule_egress_type'] = $default_proxy_rule_egress_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_proxy_rule_eip_ids
+     *
+     * @return string
+     */
+    public function getDefaultProxyRuleEipIds()
+    {
+        return $this->container['default_proxy_rule_eip_ids'];
+    }
+
+    /**
+     * Sets default_proxy_rule_eip_ids
+     *
+     * @param string $default_proxy_rule_eip_ids default_proxy_rule_eip_ids
+     *
+     * @return $this
+     */
+    public function setDefaultProxyRuleEipIds($default_proxy_rule_eip_ids)
+    {
+        $this->container['default_proxy_rule_eip_ids'] = $default_proxy_rule_eip_ids;
+
+        return $this;
+    }
 
     /**
      * Gets listening_ports

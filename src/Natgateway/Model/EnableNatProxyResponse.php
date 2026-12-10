@@ -28,6 +28,7 @@ class EnableNatProxyResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'proxy_rule_id' => 'string',
         'request_id' => 'string'
     ];
 
@@ -37,6 +38,7 @@ class EnableNatProxyResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'proxy_rule_id' => null,
         'request_id' => null
     ];
 
@@ -67,6 +69,7 @@ class EnableNatProxyResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'proxy_rule_id' => 'ProxyRuleId',
         'request_id' => 'RequestId'
     ];
 
@@ -76,6 +79,7 @@ class EnableNatProxyResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'proxy_rule_id' => 'setProxyRuleId',
         'request_id' => 'setRequestId'
     ];
 
@@ -85,6 +89,7 @@ class EnableNatProxyResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'proxy_rule_id' => 'getProxyRuleId',
         'request_id' => 'getRequestId'
     ];
 
@@ -138,6 +143,7 @@ class EnableNatProxyResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['proxy_rule_id'] = isset($data['proxy_rule_id']) ? $data['proxy_rule_id'] : null;
         $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
     }
 
@@ -164,6 +170,30 @@ class EnableNatProxyResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets proxy_rule_id
+     *
+     * @return string
+     */
+    public function getProxyRuleId()
+    {
+        return $this->container['proxy_rule_id'];
+    }
+
+    /**
+     * Sets proxy_rule_id
+     *
+     * @param string $proxy_rule_id proxy_rule_id
+     *
+     * @return $this
+     */
+    public function setProxyRuleId($proxy_rule_id)
+    {
+        $this->container['proxy_rule_id'] = $proxy_rule_id;
+
+        return $this;
+    }
 
     /**
      * Gets request_id

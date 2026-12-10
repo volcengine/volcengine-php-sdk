@@ -2238,6 +2238,68 @@ class NATGATEWAYApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function modifyNatProxyAttributes($body = null)
+    {
+        list($response) = $this->modifyNatProxyAttributesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyNatProxyAttributesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Natgateway\Model\ModifyNatProxyAttributesResponse';
+        $request = $this->modifyNatProxyAttributesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyNatProxyAttributesAsync($body = null)
+    {
+        return $this->modifyNatProxyAttributesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyNatProxyAttributesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Natgateway\Model\ModifyNatProxyAttributesResponse';
+        $request = $this->modifyNatProxyAttributesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyNatProxyAttributesRequest($body)
+    {
+        $resourcePath = '/ModifyNatProxyAttributes/2020-04-01/natgateway/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function modifyNatProxyRuleAttributes($body = null)
     {
         list($response) = $this->modifyNatProxyRuleAttributesWithHttpInfo($body);
