@@ -30,7 +30,7 @@ class VideoGenerationForGetExecutionOutput implements ModelInterface, ArrayAcces
     protected static $swaggerTypes = [
         'new_vid' => 'bool',
         'prompt' => 'string',
-        'video_option' => '\Volcengine\Vod20250101\Model\VideoOptionForGetExecutionOutput'
+        'video_option' => '\Volcengine\Vod20250101\Model\ConvertVideoOptionForGetExecutionOutput'
     ];
 
     /**
@@ -228,7 +228,7 @@ class VideoGenerationForGetExecutionOutput implements ModelInterface, ArrayAcces
     /**
      * Gets video_option
      *
-     * @return \Volcengine\Vod20250101\Model\VideoOptionForGetExecutionOutput
+     * @return \Volcengine\Vod20250101\Model\ConvertVideoOptionForGetExecutionOutput
      */
     public function getVideoOption()
     {
@@ -238,7 +238,7 @@ class VideoGenerationForGetExecutionOutput implements ModelInterface, ArrayAcces
     /**
      * Sets video_option
      *
-     * @param \Volcengine\Vod20250101\Model\VideoOptionForGetExecutionOutput $video_option video_option
+     * @param \Volcengine\Vod20250101\Model\ConvertVideoOptionForGetExecutionOutput $video_option video_option
      *
      * @return $this
      */
