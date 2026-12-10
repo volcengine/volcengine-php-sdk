@@ -29,6 +29,7 @@ class ModifyRouteTableAttributesRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'description' => 'string',
+        'enable_propagation' => 'bool',
         'route_table_id' => 'string',
         'route_table_name' => 'string'
     ];
@@ -40,6 +41,7 @@ class ModifyRouteTableAttributesRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'description' => null,
+        'enable_propagation' => null,
         'route_table_id' => null,
         'route_table_name' => null
     ];
@@ -72,6 +74,7 @@ class ModifyRouteTableAttributesRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'description' => 'Description',
+        'enable_propagation' => 'EnablePropagation',
         'route_table_id' => 'RouteTableId',
         'route_table_name' => 'RouteTableName'
     ];
@@ -83,6 +86,7 @@ class ModifyRouteTableAttributesRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'description' => 'setDescription',
+        'enable_propagation' => 'setEnablePropagation',
         'route_table_id' => 'setRouteTableId',
         'route_table_name' => 'setRouteTableName'
     ];
@@ -94,6 +98,7 @@ class ModifyRouteTableAttributesRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'description' => 'getDescription',
+        'enable_propagation' => 'getEnablePropagation',
         'route_table_id' => 'getRouteTableId',
         'route_table_name' => 'getRouteTableName'
     ];
@@ -149,6 +154,7 @@ class ModifyRouteTableAttributesRequest implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
+        $this->container['enable_propagation'] = isset($data['enable_propagation']) ? $data['enable_propagation'] : null;
         $this->container['route_table_id'] = isset($data['route_table_id']) ? $data['route_table_id'] : null;
         $this->container['route_table_name'] = isset($data['route_table_name']) ? $data['route_table_name'] : null;
     }
@@ -200,6 +206,30 @@ class ModifyRouteTableAttributesRequest implements ModelInterface, ArrayAccess
     public function setDescription($description)
     {
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets enable_propagation
+     *
+     * @return bool
+     */
+    public function getEnablePropagation()
+    {
+        return $this->container['enable_propagation'];
+    }
+
+    /**
+     * Sets enable_propagation
+     *
+     * @param bool $enable_propagation enable_propagation
+     *
+     * @return $this
+     */
+    public function setEnablePropagation($enable_propagation)
+    {
+        $this->container['enable_propagation'] = $enable_propagation;
 
         return $this;
     }

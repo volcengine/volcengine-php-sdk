@@ -35,10 +35,13 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
         'feature_gates' => '\Volcengine\Vke\Model\FeatureGatesForUpdateNodePoolConfigInput',
         'image_gc_high_threshold_percent' => 'int',
         'image_gc_low_threshold_percent' => 'int',
+        'image_maximum_gc_age' => 'string',
+        'image_minimum_gc_age' => 'string',
         'kube_api_burst' => 'int',
         'kube_api_qps' => 'int',
         'kube_reserved' => '\Volcengine\Vke\Model\KubeReservedForUpdateNodePoolConfigInput[]',
         'max_pods' => 'int',
+        'pod_pids_limit' => 'int',
         'registry_burst' => 'int',
         'registry_pull_qps' => 'int',
         'serialize_image_pulls' => 'bool',
@@ -60,10 +63,13 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
         'feature_gates' => null,
         'image_gc_high_threshold_percent' => 'int32',
         'image_gc_low_threshold_percent' => 'int32',
+        'image_maximum_gc_age' => null,
+        'image_minimum_gc_age' => null,
         'kube_api_burst' => 'int32',
         'kube_api_qps' => 'int32',
         'kube_reserved' => null,
         'max_pods' => 'int32',
+        'pod_pids_limit' => 'int32',
         'registry_burst' => 'int32',
         'registry_pull_qps' => 'int32',
         'serialize_image_pulls' => null,
@@ -104,12 +110,15 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
         'eviction_hard' => 'EvictionHard',
         'fail_swap_on' => 'FailSwapOn',
         'feature_gates' => 'FeatureGates',
-        'image_gc_high_threshold_percent' => 'ImageGCHighThresholdPercent',
-        'image_gc_low_threshold_percent' => 'ImageGCLowThresholdPercent',
+        'image_gc_high_threshold_percent' => 'ImageGcHighThresholdPercent',
+        'image_gc_low_threshold_percent' => 'ImageGcLowThresholdPercent',
+        'image_maximum_gc_age' => 'ImageMaximumGcAge',
+        'image_minimum_gc_age' => 'ImageMinimumGcAge',
         'kube_api_burst' => 'KubeApiBurst',
         'kube_api_qps' => 'KubeApiQps',
         'kube_reserved' => 'KubeReserved',
         'max_pods' => 'MaxPods',
+        'pod_pids_limit' => 'PodPidsLimit',
         'registry_burst' => 'RegistryBurst',
         'registry_pull_qps' => 'RegistryPullQps',
         'serialize_image_pulls' => 'SerializeImagePulls',
@@ -131,10 +140,13 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
         'feature_gates' => 'setFeatureGates',
         'image_gc_high_threshold_percent' => 'setImageGcHighThresholdPercent',
         'image_gc_low_threshold_percent' => 'setImageGcLowThresholdPercent',
+        'image_maximum_gc_age' => 'setImageMaximumGcAge',
+        'image_minimum_gc_age' => 'setImageMinimumGcAge',
         'kube_api_burst' => 'setKubeApiBurst',
         'kube_api_qps' => 'setKubeApiQps',
         'kube_reserved' => 'setKubeReserved',
         'max_pods' => 'setMaxPods',
+        'pod_pids_limit' => 'setPodPidsLimit',
         'registry_burst' => 'setRegistryBurst',
         'registry_pull_qps' => 'setRegistryPullQps',
         'serialize_image_pulls' => 'setSerializeImagePulls',
@@ -156,10 +168,13 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
         'feature_gates' => 'getFeatureGates',
         'image_gc_high_threshold_percent' => 'getImageGcHighThresholdPercent',
         'image_gc_low_threshold_percent' => 'getImageGcLowThresholdPercent',
+        'image_maximum_gc_age' => 'getImageMaximumGcAge',
+        'image_minimum_gc_age' => 'getImageMinimumGcAge',
         'kube_api_burst' => 'getKubeApiBurst',
         'kube_api_qps' => 'getKubeApiQps',
         'kube_reserved' => 'getKubeReserved',
         'max_pods' => 'getMaxPods',
+        'pod_pids_limit' => 'getPodPidsLimit',
         'registry_burst' => 'getRegistryBurst',
         'registry_pull_qps' => 'getRegistryPullQps',
         'serialize_image_pulls' => 'getSerializeImagePulls',
@@ -274,10 +289,13 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
         $this->container['feature_gates'] = isset($data['feature_gates']) ? $data['feature_gates'] : null;
         $this->container['image_gc_high_threshold_percent'] = isset($data['image_gc_high_threshold_percent']) ? $data['image_gc_high_threshold_percent'] : null;
         $this->container['image_gc_low_threshold_percent'] = isset($data['image_gc_low_threshold_percent']) ? $data['image_gc_low_threshold_percent'] : null;
+        $this->container['image_maximum_gc_age'] = isset($data['image_maximum_gc_age']) ? $data['image_maximum_gc_age'] : null;
+        $this->container['image_minimum_gc_age'] = isset($data['image_minimum_gc_age']) ? $data['image_minimum_gc_age'] : null;
         $this->container['kube_api_burst'] = isset($data['kube_api_burst']) ? $data['kube_api_burst'] : null;
         $this->container['kube_api_qps'] = isset($data['kube_api_qps']) ? $data['kube_api_qps'] : null;
         $this->container['kube_reserved'] = isset($data['kube_reserved']) ? $data['kube_reserved'] : null;
         $this->container['max_pods'] = isset($data['max_pods']) ? $data['max_pods'] : null;
+        $this->container['pod_pids_limit'] = isset($data['pod_pids_limit']) ? $data['pod_pids_limit'] : null;
         $this->container['registry_burst'] = isset($data['registry_burst']) ? $data['registry_burst'] : null;
         $this->container['registry_pull_qps'] = isset($data['registry_pull_qps']) ? $data['registry_pull_qps'] : null;
         $this->container['serialize_image_pulls'] = isset($data['serialize_image_pulls']) ? $data['serialize_image_pulls'] : null;
@@ -512,6 +530,54 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
     }
 
     /**
+     * Gets image_maximum_gc_age
+     *
+     * @return string
+     */
+    public function getImageMaximumGcAge()
+    {
+        return $this->container['image_maximum_gc_age'];
+    }
+
+    /**
+     * Sets image_maximum_gc_age
+     *
+     * @param string $image_maximum_gc_age image_maximum_gc_age
+     *
+     * @return $this
+     */
+    public function setImageMaximumGcAge($image_maximum_gc_age)
+    {
+        $this->container['image_maximum_gc_age'] = $image_maximum_gc_age;
+
+        return $this;
+    }
+
+    /**
+     * Gets image_minimum_gc_age
+     *
+     * @return string
+     */
+    public function getImageMinimumGcAge()
+    {
+        return $this->container['image_minimum_gc_age'];
+    }
+
+    /**
+     * Sets image_minimum_gc_age
+     *
+     * @param string $image_minimum_gc_age image_minimum_gc_age
+     *
+     * @return $this
+     */
+    public function setImageMinimumGcAge($image_minimum_gc_age)
+    {
+        $this->container['image_minimum_gc_age'] = $image_minimum_gc_age;
+
+        return $this;
+    }
+
+    /**
      * Gets kube_api_burst
      *
      * @return int
@@ -603,6 +669,30 @@ class KubeletConfigForUpdateNodePoolConfigInput implements ModelInterface, Array
     public function setMaxPods($max_pods)
     {
         $this->container['max_pods'] = $max_pods;
+
+        return $this;
+    }
+
+    /**
+     * Gets pod_pids_limit
+     *
+     * @return int
+     */
+    public function getPodPidsLimit()
+    {
+        return $this->container['pod_pids_limit'];
+    }
+
+    /**
+     * Sets pod_pids_limit
+     *
+     * @param int $pod_pids_limit pod_pids_limit
+     *
+     * @return $this
+     */
+    public function setPodPidsLimit($pod_pids_limit)
+    {
+        $this->container['pod_pids_limit'] = $pod_pids_limit;
 
         return $this;
     }

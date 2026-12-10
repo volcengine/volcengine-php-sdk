@@ -28,6 +28,7 @@ class TargetForStartExecutionInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'bitrate' => 'int',
         'fps' => 'float',
         'res' => 'string',
         'res_limit' => 'int'
@@ -39,6 +40,7 @@ class TargetForStartExecutionInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'bitrate' => 'int32',
         'fps' => 'float',
         'res' => null,
         'res_limit' => 'int32'
@@ -71,6 +73,7 @@ class TargetForStartExecutionInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'bitrate' => 'Bitrate',
         'fps' => 'Fps',
         'res' => 'Res',
         'res_limit' => 'ResLimit'
@@ -82,6 +85,7 @@ class TargetForStartExecutionInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'bitrate' => 'setBitrate',
         'fps' => 'setFps',
         'res' => 'setRes',
         'res_limit' => 'setResLimit'
@@ -93,6 +97,7 @@ class TargetForStartExecutionInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'bitrate' => 'getBitrate',
         'fps' => 'getFps',
         'res' => 'getRes',
         'res_limit' => 'getResLimit'
@@ -148,6 +153,7 @@ class TargetForStartExecutionInput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['bitrate'] = isset($data['bitrate']) ? $data['bitrate'] : null;
         $this->container['fps'] = isset($data['fps']) ? $data['fps'] : null;
         $this->container['res'] = isset($data['res']) ? $data['res'] : null;
         $this->container['res_limit'] = isset($data['res_limit']) ? $data['res_limit'] : null;
@@ -176,6 +182,30 @@ class TargetForStartExecutionInput implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets bitrate
+     *
+     * @return int
+     */
+    public function getBitrate()
+    {
+        return $this->container['bitrate'];
+    }
+
+    /**
+     * Sets bitrate
+     *
+     * @param int $bitrate bitrate
+     *
+     * @return $this
+     */
+    public function setBitrate($bitrate)
+    {
+        $this->container['bitrate'] = $bitrate;
+
+        return $this;
+    }
 
     /**
      * Gets fps

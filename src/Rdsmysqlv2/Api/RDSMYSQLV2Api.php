@@ -3044,6 +3044,130 @@ class RDSMYSQLV2Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function describeDBInstanceCloudDiskBurst($body = null)
+    {
+        list($response) = $this->describeDBInstanceCloudDiskBurstWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeDBInstanceCloudDiskBurstWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstanceCloudDiskBurstResponse';
+        $request = $this->describeDBInstanceCloudDiskBurstRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeDBInstanceCloudDiskBurstAsync($body = null)
+    {
+        return $this->describeDBInstanceCloudDiskBurstAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeDBInstanceCloudDiskBurstAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstanceCloudDiskBurstResponse';
+        $request = $this->describeDBInstanceCloudDiskBurstRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeDBInstanceCloudDiskBurstRequest($body)
+    {
+        $resourcePath = '/DescribeDBInstanceCloudDiskBurst/2022-01-01/rds_mysql/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function describeDBInstanceColdStorageSwitch($body = null)
+    {
+        list($response) = $this->describeDBInstanceColdStorageSwitchWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeDBInstanceColdStorageSwitchWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstanceColdStorageSwitchResponse';
+        $request = $this->describeDBInstanceColdStorageSwitchRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeDBInstanceColdStorageSwitchAsync($body = null)
+    {
+        return $this->describeDBInstanceColdStorageSwitchAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeDBInstanceColdStorageSwitchAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstanceColdStorageSwitchResponse';
+        $request = $this->describeDBInstanceColdStorageSwitchRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeDBInstanceColdStorageSwitchRequest($body)
+    {
+        $resourcePath = '/DescribeDBInstanceColdStorageSwitch/2022-01-01/rds_mysql/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function describeDBInstanceDetail($body = null)
     {
         list($response) = $this->describeDBInstanceDetailWithHttpInfo($body);
@@ -3078,6 +3202,68 @@ class RDSMYSQLV2Api
     protected function describeDBInstanceDetailRequest($body)
     {
         $resourcePath = '/DescribeDBInstanceDetail/2022-01-01/rds_mysql/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function describeDBInstanceDiskEncryption($body = null)
+    {
+        list($response) = $this->describeDBInstanceDiskEncryptionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeDBInstanceDiskEncryptionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstanceDiskEncryptionResponse';
+        $request = $this->describeDBInstanceDiskEncryptionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeDBInstanceDiskEncryptionAsync($body = null)
+    {
+        return $this->describeDBInstanceDiskEncryptionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeDBInstanceDiskEncryptionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstanceDiskEncryptionResponse';
+        $request = $this->describeDBInstanceDiskEncryptionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeDBInstanceDiskEncryptionRequest($body)
+    {
+        $resourcePath = '/DescribeDBInstanceDiskEncryption/2022-01-01/rds_mysql/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -3456,6 +3642,68 @@ class RDSMYSQLV2Api
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function describeDBInstancePasswordPolicy($body = null)
+    {
+        list($response) = $this->describeDBInstancePasswordPolicyWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeDBInstancePasswordPolicyWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstancePasswordPolicyResponse';
+        $request = $this->describeDBInstancePasswordPolicyRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeDBInstancePasswordPolicyAsync($body = null)
+    {
+        return $this->describeDBInstancePasswordPolicyAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeDBInstancePasswordPolicyAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\DescribeDBInstancePasswordPolicyResponse';
+        $request = $this->describeDBInstancePasswordPolicyRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeDBInstancePasswordPolicyRequest($body)
+    {
+        $resourcePath = '/DescribeDBInstancePasswordPolicy/2022-01-01/rds_mysql/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
         );
 
         $defaultHeaders = [];
@@ -6764,6 +7012,130 @@ class RDSMYSQLV2Api
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function modifyDBInstanceCloudDiskBurst($body = null)
+    {
+        list($response) = $this->modifyDBInstanceCloudDiskBurstWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyDBInstanceCloudDiskBurstWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstanceCloudDiskBurstResponse';
+        $request = $this->modifyDBInstanceCloudDiskBurstRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyDBInstanceCloudDiskBurstAsync($body = null)
+    {
+        return $this->modifyDBInstanceCloudDiskBurstAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyDBInstanceCloudDiskBurstAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstanceCloudDiskBurstResponse';
+        $request = $this->modifyDBInstanceCloudDiskBurstRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyDBInstanceCloudDiskBurstRequest($body)
+    {
+        $resourcePath = '/ModifyDBInstanceCloudDiskBurst/2022-01-01/rds_mysql/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function modifyDBInstanceColdStorageSwitch($body = null)
+    {
+        list($response) = $this->modifyDBInstanceColdStorageSwitchWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyDBInstanceColdStorageSwitchWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstanceColdStorageSwitchResponse';
+        $request = $this->modifyDBInstanceColdStorageSwitchRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyDBInstanceColdStorageSwitchAsync($body = null)
+    {
+        return $this->modifyDBInstanceColdStorageSwitchAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyDBInstanceColdStorageSwitchAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstanceColdStorageSwitchResponse';
+        $request = $this->modifyDBInstanceColdStorageSwitchRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyDBInstanceColdStorageSwitchRequest($body)
+    {
+        $resourcePath = '/ModifyDBInstanceColdStorageSwitch/2022-01-01/rds_mysql/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function modifyDBInstanceDeletionProtectionPolicy($body = null)
     {
         list($response) = $this->modifyDBInstanceDeletionProtectionPolicyWithHttpInfo($body);
@@ -6798,6 +7170,68 @@ class RDSMYSQLV2Api
     protected function modifyDBInstanceDeletionProtectionPolicyRequest($body)
     {
         $resourcePath = '/ModifyDBInstanceDeletionProtectionPolicy/2022-01-01/rds_mysql/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function modifyDBInstanceDiskEncryption($body = null)
+    {
+        list($response) = $this->modifyDBInstanceDiskEncryptionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyDBInstanceDiskEncryptionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstanceDiskEncryptionResponse';
+        $request = $this->modifyDBInstanceDiskEncryptionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyDBInstanceDiskEncryptionAsync($body = null)
+    {
+        return $this->modifyDBInstanceDiskEncryptionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyDBInstanceDiskEncryptionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstanceDiskEncryptionResponse';
+        $request = $this->modifyDBInstanceDiskEncryptionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyDBInstanceDiskEncryptionRequest($body)
+    {
+        $resourcePath = '/ModifyDBInstanceDiskEncryption/2022-01-01/rds_mysql/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -7046,6 +7480,68 @@ class RDSMYSQLV2Api
     protected function modifyDBInstanceParametersRequest($body)
     {
         $resourcePath = '/ModifyDBInstanceParameters/2022-01-01/rds_mysql/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function modifyDBInstancePasswordPolicy($body = null)
+    {
+        list($response) = $this->modifyDBInstancePasswordPolicyWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyDBInstancePasswordPolicyWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstancePasswordPolicyResponse';
+        $request = $this->modifyDBInstancePasswordPolicyRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyDBInstancePasswordPolicyAsync($body = null)
+    {
+        return $this->modifyDBInstancePasswordPolicyAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyDBInstancePasswordPolicyAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Rdsmysqlv2\Model\ModifyDBInstancePasswordPolicyResponse';
+        $request = $this->modifyDBInstancePasswordPolicyRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyDBInstancePasswordPolicyRequest($body)
+    {
+        $resourcePath = '/ModifyDBInstancePasswordPolicy/2022-01-01/rds_mysql/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 

@@ -30,6 +30,7 @@ class PullPostRequest implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'end_time' => 'string',
         'page_token' => 'string',
+        'select_full_data' => 'bool',
         'size' => 'int',
         'start_time' => 'string',
         'task_id' => 'int'
@@ -43,6 +44,7 @@ class PullPostRequest implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'end_time' => null,
         'page_token' => null,
+        'select_full_data' => null,
         'size' => 'int32',
         'start_time' => null,
         'task_id' => 'int32'
@@ -77,6 +79,7 @@ class PullPostRequest implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'end_time' => 'EndTime',
         'page_token' => 'PageToken',
+        'select_full_data' => 'SelectFullData',
         'size' => 'Size',
         'start_time' => 'StartTime',
         'task_id' => 'TaskID'
@@ -90,6 +93,7 @@ class PullPostRequest implements ModelInterface, ArrayAccess
     protected static $setters = [
         'end_time' => 'setEndTime',
         'page_token' => 'setPageToken',
+        'select_full_data' => 'setSelectFullData',
         'size' => 'setSize',
         'start_time' => 'setStartTime',
         'task_id' => 'setTaskId'
@@ -103,6 +107,7 @@ class PullPostRequest implements ModelInterface, ArrayAccess
     protected static $getters = [
         'end_time' => 'getEndTime',
         'page_token' => 'getPageToken',
+        'select_full_data' => 'getSelectFullData',
         'size' => 'getSize',
         'start_time' => 'getStartTime',
         'task_id' => 'getTaskId'
@@ -160,6 +165,7 @@ class PullPostRequest implements ModelInterface, ArrayAccess
     {
         $this->container['end_time'] = isset($data['end_time']) ? $data['end_time'] : null;
         $this->container['page_token'] = isset($data['page_token']) ? $data['page_token'] : null;
+        $this->container['select_full_data'] = isset($data['select_full_data']) ? $data['select_full_data'] : null;
         $this->container['size'] = isset($data['size']) ? $data['size'] : null;
         $this->container['start_time'] = isset($data['start_time']) ? $data['start_time'] : null;
         $this->container['task_id'] = isset($data['task_id']) ? $data['task_id'] : null;
@@ -236,6 +242,30 @@ class PullPostRequest implements ModelInterface, ArrayAccess
     public function setPageToken($page_token)
     {
         $this->container['page_token'] = $page_token;
+
+        return $this;
+    }
+
+    /**
+     * Gets select_full_data
+     *
+     * @return bool
+     */
+    public function getSelectFullData()
+    {
+        return $this->container['select_full_data'];
+    }
+
+    /**
+     * Sets select_full_data
+     *
+     * @param bool $select_full_data select_full_data
+     *
+     * @return $this
+     */
+    public function setSelectFullData($select_full_data)
+    {
+        $this->container['select_full_data'] = $select_full_data;
 
         return $this;
     }

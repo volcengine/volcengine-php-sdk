@@ -28,7 +28,9 @@ class GetBackfillResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'result' => '\Volcengine\Dataleap20260301\Model\ResultForGetBackfillOutput'
+        'backfill_id' => 'int',
+        'backfill_status' => 'string',
+        'error_msg' => 'string'
     ];
 
     /**
@@ -37,7 +39,9 @@ class GetBackfillResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'result' => null
+        'backfill_id' => 'int64',
+        'backfill_status' => null,
+        'error_msg' => null
     ];
 
     /**
@@ -67,7 +71,9 @@ class GetBackfillResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'result' => 'Result'
+        'backfill_id' => 'BackfillId',
+        'backfill_status' => 'BackfillStatus',
+        'error_msg' => 'ErrorMsg'
     ];
 
     /**
@@ -76,7 +82,9 @@ class GetBackfillResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'result' => 'setResult'
+        'backfill_id' => 'setBackfillId',
+        'backfill_status' => 'setBackfillStatus',
+        'error_msg' => 'setErrorMsg'
     ];
 
     /**
@@ -85,7 +93,9 @@ class GetBackfillResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'result' => 'getResult'
+        'backfill_id' => 'getBackfillId',
+        'backfill_status' => 'getBackfillStatus',
+        'error_msg' => 'getErrorMsg'
     ];
 
     /**
@@ -138,7 +148,9 @@ class GetBackfillResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['result'] = isset($data['result']) ? $data['result'] : null;
+        $this->container['backfill_id'] = isset($data['backfill_id']) ? $data['backfill_id'] : null;
+        $this->container['backfill_status'] = isset($data['backfill_status']) ? $data['backfill_status'] : null;
+        $this->container['error_msg'] = isset($data['error_msg']) ? $data['error_msg'] : null;
     }
 
     /**
@@ -166,25 +178,73 @@ class GetBackfillResponse implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets result
+     * Gets backfill_id
      *
-     * @return \Volcengine\Dataleap20260301\Model\ResultForGetBackfillOutput
+     * @return int
      */
-    public function getResult()
+    public function getBackfillId()
     {
-        return $this->container['result'];
+        return $this->container['backfill_id'];
     }
 
     /**
-     * Sets result
+     * Sets backfill_id
      *
-     * @param \Volcengine\Dataleap20260301\Model\ResultForGetBackfillOutput $result result
+     * @param int $backfill_id backfill_id
      *
      * @return $this
      */
-    public function setResult($result)
+    public function setBackfillId($backfill_id)
     {
-        $this->container['result'] = $result;
+        $this->container['backfill_id'] = $backfill_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets backfill_status
+     *
+     * @return string
+     */
+    public function getBackfillStatus()
+    {
+        return $this->container['backfill_status'];
+    }
+
+    /**
+     * Sets backfill_status
+     *
+     * @param string $backfill_status backfill_status
+     *
+     * @return $this
+     */
+    public function setBackfillStatus($backfill_status)
+    {
+        $this->container['backfill_status'] = $backfill_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets error_msg
+     *
+     * @return string
+     */
+    public function getErrorMsg()
+    {
+        return $this->container['error_msg'];
+    }
+
+    /**
+     * Sets error_msg
+     *
+     * @param string $error_msg error_msg
+     *
+     * @return $this
+     */
+    public function setErrorMsg($error_msg)
+    {
+        $this->container['error_msg'] = $error_msg;
 
         return $this;
     }

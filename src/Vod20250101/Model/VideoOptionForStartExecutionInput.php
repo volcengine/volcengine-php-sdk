@@ -28,14 +28,7 @@ class VideoOptionForStartExecutionInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'aspect_ratio' => 'string',
-        'duration' => 'int',
-        'fixed_camera' => 'bool',
-        'fps' => 'int',
-        'model' => 'string',
-        'resolution' => 'string',
-        'seed' => 'string',
-        'watermark' => 'bool'
+        'encode_mode' => 'string'
     ];
 
     /**
@@ -44,14 +37,7 @@ class VideoOptionForStartExecutionInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'aspect_ratio' => null,
-        'duration' => 'int32',
-        'fixed_camera' => null,
-        'fps' => 'int32',
-        'model' => null,
-        'resolution' => null,
-        'seed' => null,
-        'watermark' => null
+        'encode_mode' => null
     ];
 
     /**
@@ -81,14 +67,7 @@ class VideoOptionForStartExecutionInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'aspect_ratio' => 'AspectRatio',
-        'duration' => 'Duration',
-        'fixed_camera' => 'FixedCamera',
-        'fps' => 'Fps',
-        'model' => 'Model',
-        'resolution' => 'Resolution',
-        'seed' => 'Seed',
-        'watermark' => 'Watermark'
+        'encode_mode' => 'EncodeMode'
     ];
 
     /**
@@ -97,14 +76,7 @@ class VideoOptionForStartExecutionInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'aspect_ratio' => 'setAspectRatio',
-        'duration' => 'setDuration',
-        'fixed_camera' => 'setFixedCamera',
-        'fps' => 'setFps',
-        'model' => 'setModel',
-        'resolution' => 'setResolution',
-        'seed' => 'setSeed',
-        'watermark' => 'setWatermark'
+        'encode_mode' => 'setEncodeMode'
     ];
 
     /**
@@ -113,14 +85,7 @@ class VideoOptionForStartExecutionInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'aspect_ratio' => 'getAspectRatio',
-        'duration' => 'getDuration',
-        'fixed_camera' => 'getFixedCamera',
-        'fps' => 'getFps',
-        'model' => 'getModel',
-        'resolution' => 'getResolution',
-        'seed' => 'getSeed',
-        'watermark' => 'getWatermark'
+        'encode_mode' => 'getEncodeMode'
     ];
 
     /**
@@ -173,14 +138,7 @@ class VideoOptionForStartExecutionInput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['aspect_ratio'] = isset($data['aspect_ratio']) ? $data['aspect_ratio'] : null;
-        $this->container['duration'] = isset($data['duration']) ? $data['duration'] : null;
-        $this->container['fixed_camera'] = isset($data['fixed_camera']) ? $data['fixed_camera'] : null;
-        $this->container['fps'] = isset($data['fps']) ? $data['fps'] : null;
-        $this->container['model'] = isset($data['model']) ? $data['model'] : null;
-        $this->container['resolution'] = isset($data['resolution']) ? $data['resolution'] : null;
-        $this->container['seed'] = isset($data['seed']) ? $data['seed'] : null;
-        $this->container['watermark'] = isset($data['watermark']) ? $data['watermark'] : null;
+        $this->container['encode_mode'] = isset($data['encode_mode']) ? $data['encode_mode'] : null;
     }
 
     /**
@@ -208,193 +166,25 @@ class VideoOptionForStartExecutionInput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets aspect_ratio
+     * Gets encode_mode
      *
      * @return string
      */
-    public function getAspectRatio()
+    public function getEncodeMode()
     {
-        return $this->container['aspect_ratio'];
+        return $this->container['encode_mode'];
     }
 
     /**
-     * Sets aspect_ratio
+     * Sets encode_mode
      *
-     * @param string $aspect_ratio aspect_ratio
+     * @param string $encode_mode encode_mode
      *
      * @return $this
      */
-    public function setAspectRatio($aspect_ratio)
+    public function setEncodeMode($encode_mode)
     {
-        $this->container['aspect_ratio'] = $aspect_ratio;
-
-        return $this;
-    }
-
-    /**
-     * Gets duration
-     *
-     * @return int
-     */
-    public function getDuration()
-    {
-        return $this->container['duration'];
-    }
-
-    /**
-     * Sets duration
-     *
-     * @param int $duration duration
-     *
-     * @return $this
-     */
-    public function setDuration($duration)
-    {
-        $this->container['duration'] = $duration;
-
-        return $this;
-    }
-
-    /**
-     * Gets fixed_camera
-     *
-     * @return bool
-     */
-    public function getFixedCamera()
-    {
-        return $this->container['fixed_camera'];
-    }
-
-    /**
-     * Sets fixed_camera
-     *
-     * @param bool $fixed_camera fixed_camera
-     *
-     * @return $this
-     */
-    public function setFixedCamera($fixed_camera)
-    {
-        $this->container['fixed_camera'] = $fixed_camera;
-
-        return $this;
-    }
-
-    /**
-     * Gets fps
-     *
-     * @return int
-     */
-    public function getFps()
-    {
-        return $this->container['fps'];
-    }
-
-    /**
-     * Sets fps
-     *
-     * @param int $fps fps
-     *
-     * @return $this
-     */
-    public function setFps($fps)
-    {
-        $this->container['fps'] = $fps;
-
-        return $this;
-    }
-
-    /**
-     * Gets model
-     *
-     * @return string
-     */
-    public function getModel()
-    {
-        return $this->container['model'];
-    }
-
-    /**
-     * Sets model
-     *
-     * @param string $model model
-     *
-     * @return $this
-     */
-    public function setModel($model)
-    {
-        $this->container['model'] = $model;
-
-        return $this;
-    }
-
-    /**
-     * Gets resolution
-     *
-     * @return string
-     */
-    public function getResolution()
-    {
-        return $this->container['resolution'];
-    }
-
-    /**
-     * Sets resolution
-     *
-     * @param string $resolution resolution
-     *
-     * @return $this
-     */
-    public function setResolution($resolution)
-    {
-        $this->container['resolution'] = $resolution;
-
-        return $this;
-    }
-
-    /**
-     * Gets seed
-     *
-     * @return string
-     */
-    public function getSeed()
-    {
-        return $this->container['seed'];
-    }
-
-    /**
-     * Sets seed
-     *
-     * @param string $seed seed
-     *
-     * @return $this
-     */
-    public function setSeed($seed)
-    {
-        $this->container['seed'] = $seed;
-
-        return $this;
-    }
-
-    /**
-     * Gets watermark
-     *
-     * @return bool
-     */
-    public function getWatermark()
-    {
-        return $this->container['watermark'];
-    }
-
-    /**
-     * Sets watermark
-     *
-     * @param bool $watermark watermark
-     *
-     * @return $this
-     */
-    public function setWatermark($watermark)
-    {
-        $this->container['watermark'] = $watermark;
+        $this->container['encode_mode'] = $encode_mode;
 
         return $this;
     }

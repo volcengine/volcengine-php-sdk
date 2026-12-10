@@ -34,6 +34,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput implements ModelInterfa
         'direction' => 'string',
         'policy' => 'string',
         'port_end' => 'int',
+        'port_range_list' => '\Volcengine\Vpc\Model\PortRangeListForDescribeSecurityGroupAttributesOutput',
         'port_start' => 'int',
         'prefix_list_cidrs' => 'string[]',
         'prefix_list_id' => 'string',
@@ -56,6 +57,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput implements ModelInterfa
         'direction' => null,
         'policy' => null,
         'port_end' => null,
+        'port_range_list' => null,
         'port_start' => null,
         'prefix_list_cidrs' => null,
         'prefix_list_id' => null,
@@ -99,6 +101,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput implements ModelInterfa
         'direction' => 'Direction',
         'policy' => 'Policy',
         'port_end' => 'PortEnd',
+        'port_range_list' => 'PortRangeList',
         'port_start' => 'PortStart',
         'prefix_list_cidrs' => 'PrefixListCidrs',
         'prefix_list_id' => 'PrefixListId',
@@ -121,6 +124,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput implements ModelInterfa
         'direction' => 'setDirection',
         'policy' => 'setPolicy',
         'port_end' => 'setPortEnd',
+        'port_range_list' => 'setPortRangeList',
         'port_start' => 'setPortStart',
         'prefix_list_cidrs' => 'setPrefixListCidrs',
         'prefix_list_id' => 'setPrefixListId',
@@ -143,6 +147,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput implements ModelInterfa
         'direction' => 'getDirection',
         'policy' => 'getPolicy',
         'port_end' => 'getPortEnd',
+        'port_range_list' => 'getPortRangeList',
         'port_start' => 'getPortStart',
         'prefix_list_cidrs' => 'getPrefixListCidrs',
         'prefix_list_id' => 'getPrefixListId',
@@ -209,6 +214,7 @@ class PermissionForDescribeSecurityGroupAttributesOutput implements ModelInterfa
         $this->container['direction'] = isset($data['direction']) ? $data['direction'] : null;
         $this->container['policy'] = isset($data['policy']) ? $data['policy'] : null;
         $this->container['port_end'] = isset($data['port_end']) ? $data['port_end'] : null;
+        $this->container['port_range_list'] = isset($data['port_range_list']) ? $data['port_range_list'] : null;
         $this->container['port_start'] = isset($data['port_start']) ? $data['port_start'] : null;
         $this->container['prefix_list_cidrs'] = isset($data['prefix_list_cidrs']) ? $data['prefix_list_cidrs'] : null;
         $this->container['prefix_list_id'] = isset($data['prefix_list_id']) ? $data['prefix_list_id'] : null;
@@ -383,6 +389,30 @@ class PermissionForDescribeSecurityGroupAttributesOutput implements ModelInterfa
     public function setPortEnd($port_end)
     {
         $this->container['port_end'] = $port_end;
+
+        return $this;
+    }
+
+    /**
+     * Gets port_range_list
+     *
+     * @return \Volcengine\Vpc\Model\PortRangeListForDescribeSecurityGroupAttributesOutput
+     */
+    public function getPortRangeList()
+    {
+        return $this->container['port_range_list'];
+    }
+
+    /**
+     * Sets port_range_list
+     *
+     * @param \Volcengine\Vpc\Model\PortRangeListForDescribeSecurityGroupAttributesOutput $port_range_list port_range_list
+     *
+     * @return $this
+     */
+    public function setPortRangeList($port_range_list)
+    {
+        $this->container['port_range_list'] = $port_range_list;
 
         return $this;
     }

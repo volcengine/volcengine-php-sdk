@@ -33,6 +33,7 @@ class EraseForStartExecutionInput implements ModelInterface, ArrayAccess
         'manual' => '\Volcengine\Vod20250101\Model\ManualForStartExecutionInput',
         'mode' => 'string',
         'new_vid' => 'bool',
+        'video_option' => '\Volcengine\Vod20250101\Model\VideoOptionForStartExecutionInput',
         'with_erase_info' => 'bool'
     ];
 
@@ -47,6 +48,7 @@ class EraseForStartExecutionInput implements ModelInterface, ArrayAccess
         'manual' => null,
         'mode' => null,
         'new_vid' => null,
+        'video_option' => null,
         'with_erase_info' => null
     ];
 
@@ -82,6 +84,7 @@ class EraseForStartExecutionInput implements ModelInterface, ArrayAccess
         'manual' => 'Manual',
         'mode' => 'Mode',
         'new_vid' => 'NewVid',
+        'video_option' => 'VideoOption',
         'with_erase_info' => 'WithEraseInfo'
     ];
 
@@ -96,6 +99,7 @@ class EraseForStartExecutionInput implements ModelInterface, ArrayAccess
         'manual' => 'setManual',
         'mode' => 'setMode',
         'new_vid' => 'setNewVid',
+        'video_option' => 'setVideoOption',
         'with_erase_info' => 'setWithEraseInfo'
     ];
 
@@ -110,6 +114,7 @@ class EraseForStartExecutionInput implements ModelInterface, ArrayAccess
         'manual' => 'getManual',
         'mode' => 'getMode',
         'new_vid' => 'getNewVid',
+        'video_option' => 'getVideoOption',
         'with_erase_info' => 'getWithEraseInfo'
     ];
 
@@ -168,6 +173,7 @@ class EraseForStartExecutionInput implements ModelInterface, ArrayAccess
         $this->container['manual'] = isset($data['manual']) ? $data['manual'] : null;
         $this->container['mode'] = isset($data['mode']) ? $data['mode'] : null;
         $this->container['new_vid'] = isset($data['new_vid']) ? $data['new_vid'] : null;
+        $this->container['video_option'] = isset($data['video_option']) ? $data['video_option'] : null;
         $this->container['with_erase_info'] = isset($data['with_erase_info']) ? $data['with_erase_info'] : null;
     }
 
@@ -311,6 +317,30 @@ class EraseForStartExecutionInput implements ModelInterface, ArrayAccess
     public function setNewVid($new_vid)
     {
         $this->container['new_vid'] = $new_vid;
+
+        return $this;
+    }
+
+    /**
+     * Gets video_option
+     *
+     * @return \Volcengine\Vod20250101\Model\VideoOptionForStartExecutionInput
+     */
+    public function getVideoOption()
+    {
+        return $this->container['video_option'];
+    }
+
+    /**
+     * Sets video_option
+     *
+     * @param \Volcengine\Vod20250101\Model\VideoOptionForStartExecutionInput $video_option video_option
+     *
+     * @return $this
+     */
+    public function setVideoOption($video_option)
+    {
+        $this->container['video_option'] = $video_option;
 
         return $this;
     }

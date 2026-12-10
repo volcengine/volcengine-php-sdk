@@ -48,6 +48,7 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
         'storage_space' => 'int',
         'storage_type' => 'string',
         'subnet_id' => 'string',
+        'table_meta' => '\Volcengine\Rdsmysqlv2\Model\TableMetaForRestoreToNewInstanceInput[]',
         'vpc_id' => 'string'
     ];
 
@@ -77,6 +78,7 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
         'storage_space' => 'int32',
         'storage_type' => null,
         'subnet_id' => null,
+        'table_meta' => null,
         'vpc_id' => null
     ];
 
@@ -127,6 +129,7 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
         'storage_space' => 'StorageSpace',
         'storage_type' => 'StorageType',
         'subnet_id' => 'SubnetId',
+        'table_meta' => 'TableMeta',
         'vpc_id' => 'VpcId'
     ];
 
@@ -156,6 +159,7 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
         'storage_space' => 'setStorageSpace',
         'storage_type' => 'setStorageType',
         'subnet_id' => 'setSubnetId',
+        'table_meta' => 'setTableMeta',
         'vpc_id' => 'setVpcId'
     ];
 
@@ -185,6 +189,7 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
         'storage_space' => 'getStorageSpace',
         'storage_type' => 'getStorageType',
         'subnet_id' => 'getSubnetId',
+        'table_meta' => 'getTableMeta',
         'vpc_id' => 'getVpcId'
     ];
 
@@ -258,6 +263,7 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
         $this->container['storage_space'] = isset($data['storage_space']) ? $data['storage_space'] : null;
         $this->container['storage_type'] = isset($data['storage_type']) ? $data['storage_type'] : null;
         $this->container['subnet_id'] = isset($data['subnet_id']) ? $data['subnet_id'] : null;
+        $this->container['table_meta'] = isset($data['table_meta']) ? $data['table_meta'] : null;
         $this->container['vpc_id'] = isset($data['vpc_id']) ? $data['vpc_id'] : null;
     }
 
@@ -773,6 +779,30 @@ class RestoreToNewInstanceRequest implements ModelInterface, ArrayAccess
     public function setSubnetId($subnet_id)
     {
         $this->container['subnet_id'] = $subnet_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets table_meta
+     *
+     * @return \Volcengine\Rdsmysqlv2\Model\TableMetaForRestoreToNewInstanceInput[]
+     */
+    public function getTableMeta()
+    {
+        return $this->container['table_meta'];
+    }
+
+    /**
+     * Sets table_meta
+     *
+     * @param \Volcengine\Rdsmysqlv2\Model\TableMetaForRestoreToNewInstanceInput[] $table_meta table_meta
+     *
+     * @return $this
+     */
+    public function setTableMeta($table_meta)
+    {
+        $this->container['table_meta'] = $table_meta;
 
         return $this;
     }

@@ -30,6 +30,7 @@ class RouteEntryForDescribeRouteEntryListOutput implements ModelInterface, Array
     protected static $swaggerTypes = [
         'description' => 'string',
         'destination_cidr_block' => 'string',
+        'dxgw_publish_status' => 'string',
         'next_hop_id' => 'string',
         'next_hop_name' => 'string',
         'next_hop_type' => 'string',
@@ -50,6 +51,7 @@ class RouteEntryForDescribeRouteEntryListOutput implements ModelInterface, Array
     protected static $swaggerFormats = [
         'description' => null,
         'destination_cidr_block' => null,
+        'dxgw_publish_status' => null,
         'next_hop_id' => null,
         'next_hop_name' => null,
         'next_hop_type' => null,
@@ -91,6 +93,7 @@ class RouteEntryForDescribeRouteEntryListOutput implements ModelInterface, Array
     protected static $attributeMap = [
         'description' => 'Description',
         'destination_cidr_block' => 'DestinationCidrBlock',
+        'dxgw_publish_status' => 'DxgwPublishStatus',
         'next_hop_id' => 'NextHopId',
         'next_hop_name' => 'NextHopName',
         'next_hop_type' => 'NextHopType',
@@ -111,6 +114,7 @@ class RouteEntryForDescribeRouteEntryListOutput implements ModelInterface, Array
     protected static $setters = [
         'description' => 'setDescription',
         'destination_cidr_block' => 'setDestinationCidrBlock',
+        'dxgw_publish_status' => 'setDxgwPublishStatus',
         'next_hop_id' => 'setNextHopId',
         'next_hop_name' => 'setNextHopName',
         'next_hop_type' => 'setNextHopType',
@@ -131,6 +135,7 @@ class RouteEntryForDescribeRouteEntryListOutput implements ModelInterface, Array
     protected static $getters = [
         'description' => 'getDescription',
         'destination_cidr_block' => 'getDestinationCidrBlock',
+        'dxgw_publish_status' => 'getDxgwPublishStatus',
         'next_hop_id' => 'getNextHopId',
         'next_hop_name' => 'getNextHopName',
         'next_hop_type' => 'getNextHopType',
@@ -195,6 +200,7 @@ class RouteEntryForDescribeRouteEntryListOutput implements ModelInterface, Array
     {
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['destination_cidr_block'] = isset($data['destination_cidr_block']) ? $data['destination_cidr_block'] : null;
+        $this->container['dxgw_publish_status'] = isset($data['dxgw_publish_status']) ? $data['dxgw_publish_status'] : null;
         $this->container['next_hop_id'] = isset($data['next_hop_id']) ? $data['next_hop_id'] : null;
         $this->container['next_hop_name'] = isset($data['next_hop_name']) ? $data['next_hop_name'] : null;
         $this->container['next_hop_type'] = isset($data['next_hop_type']) ? $data['next_hop_type'] : null;
@@ -275,6 +281,30 @@ class RouteEntryForDescribeRouteEntryListOutput implements ModelInterface, Array
     public function setDestinationCidrBlock($destination_cidr_block)
     {
         $this->container['destination_cidr_block'] = $destination_cidr_block;
+
+        return $this;
+    }
+
+    /**
+     * Gets dxgw_publish_status
+     *
+     * @return string
+     */
+    public function getDxgwPublishStatus()
+    {
+        return $this->container['dxgw_publish_status'];
+    }
+
+    /**
+     * Sets dxgw_publish_status
+     *
+     * @param string $dxgw_publish_status dxgw_publish_status
+     *
+     * @return $this
+     */
+    public function setDxgwPublishStatus($dxgw_publish_status)
+    {
+        $this->container['dxgw_publish_status'] = $dxgw_publish_status;
 
         return $this;
     }

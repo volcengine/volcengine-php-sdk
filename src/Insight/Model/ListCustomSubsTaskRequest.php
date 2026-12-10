@@ -29,7 +29,7 @@ class ListCustomSubsTaskRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'page_num' => 'int',
-        'page_size' => 'string',
+        'page_size' => 'int',
         'status' => 'int',
         'task_name' => 'string'
     ];
@@ -41,7 +41,7 @@ class ListCustomSubsTaskRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'page_num' => 'int64',
-        'page_size' => null,
+        'page_size' => 'int64',
         'status' => 'int32',
         'task_name' => null
     ];
@@ -210,7 +210,7 @@ class ListCustomSubsTaskRequest implements ModelInterface, ArrayAccess
     /**
      * Gets page_size
      *
-     * @return string
+     * @return int
      */
     public function getPageSize()
     {
@@ -220,7 +220,7 @@ class ListCustomSubsTaskRequest implements ModelInterface, ArrayAccess
     /**
      * Sets page_size
      *
-     * @param string $page_size page_size
+     * @param int $page_size page_size
      *
      * @return $this
      */

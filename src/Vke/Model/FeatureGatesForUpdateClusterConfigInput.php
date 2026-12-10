@@ -28,10 +28,17 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'cluster_trust_bundle' => 'bool',
+        'cluster_trust_bundle_projection' => 'bool',
+        'image_volume' => 'bool',
         'in_place_pod_vertical_scaling' => 'bool',
         'max_unavailable_stateful_set' => 'bool',
+        'pod_certificate_request' => 'bool',
+        'server_side_apply' => 'bool',
         'sidecar_containers' => 'bool',
-        'stateful_set_auto_delete_pvc' => 'bool'
+        'sidecar_set_serverless_pod' => 'bool',
+        'stateful_set_auto_delete_pvc' => 'bool',
+        'ttl_after_finished' => 'bool'
     ];
 
     /**
@@ -40,10 +47,17 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'cluster_trust_bundle' => null,
+        'cluster_trust_bundle_projection' => null,
+        'image_volume' => null,
         'in_place_pod_vertical_scaling' => null,
         'max_unavailable_stateful_set' => null,
+        'pod_certificate_request' => null,
+        'server_side_apply' => null,
         'sidecar_containers' => null,
-        'stateful_set_auto_delete_pvc' => null
+        'sidecar_set_serverless_pod' => null,
+        'stateful_set_auto_delete_pvc' => null,
+        'ttl_after_finished' => null
     ];
 
     /**
@@ -73,10 +87,17 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
      * @var string[]
      */
     protected static $attributeMap = [
+        'cluster_trust_bundle' => 'ClusterTrustBundle',
+        'cluster_trust_bundle_projection' => 'ClusterTrustBundleProjection',
+        'image_volume' => 'ImageVolume',
         'in_place_pod_vertical_scaling' => 'InPlacePodVerticalScaling',
         'max_unavailable_stateful_set' => 'MaxUnavailableStatefulSet',
+        'pod_certificate_request' => 'PodCertificateRequest',
+        'server_side_apply' => 'ServerSideApply',
         'sidecar_containers' => 'SidecarContainers',
-        'stateful_set_auto_delete_pvc' => 'StatefulSetAutoDeletePVC'
+        'sidecar_set_serverless_pod' => 'SidecarSetServerlessPod',
+        'stateful_set_auto_delete_pvc' => 'StatefulSetAutoDeletePVC',
+        'ttl_after_finished' => 'TTLAfterFinished'
     ];
 
     /**
@@ -85,10 +106,17 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
      * @var string[]
      */
     protected static $setters = [
+        'cluster_trust_bundle' => 'setClusterTrustBundle',
+        'cluster_trust_bundle_projection' => 'setClusterTrustBundleProjection',
+        'image_volume' => 'setImageVolume',
         'in_place_pod_vertical_scaling' => 'setInPlacePodVerticalScaling',
         'max_unavailable_stateful_set' => 'setMaxUnavailableStatefulSet',
+        'pod_certificate_request' => 'setPodCertificateRequest',
+        'server_side_apply' => 'setServerSideApply',
         'sidecar_containers' => 'setSidecarContainers',
-        'stateful_set_auto_delete_pvc' => 'setStatefulSetAutoDeletePvc'
+        'sidecar_set_serverless_pod' => 'setSidecarSetServerlessPod',
+        'stateful_set_auto_delete_pvc' => 'setStatefulSetAutoDeletePvc',
+        'ttl_after_finished' => 'setTtlAfterFinished'
     ];
 
     /**
@@ -97,10 +125,17 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
      * @var string[]
      */
     protected static $getters = [
+        'cluster_trust_bundle' => 'getClusterTrustBundle',
+        'cluster_trust_bundle_projection' => 'getClusterTrustBundleProjection',
+        'image_volume' => 'getImageVolume',
         'in_place_pod_vertical_scaling' => 'getInPlacePodVerticalScaling',
         'max_unavailable_stateful_set' => 'getMaxUnavailableStatefulSet',
+        'pod_certificate_request' => 'getPodCertificateRequest',
+        'server_side_apply' => 'getServerSideApply',
         'sidecar_containers' => 'getSidecarContainers',
-        'stateful_set_auto_delete_pvc' => 'getStatefulSetAutoDeletePvc'
+        'sidecar_set_serverless_pod' => 'getSidecarSetServerlessPod',
+        'stateful_set_auto_delete_pvc' => 'getStatefulSetAutoDeletePvc',
+        'ttl_after_finished' => 'getTtlAfterFinished'
     ];
 
     /**
@@ -153,10 +188,17 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
      */
     public function __construct($data = null)
     {
+        $this->container['cluster_trust_bundle'] = isset($data['cluster_trust_bundle']) ? $data['cluster_trust_bundle'] : null;
+        $this->container['cluster_trust_bundle_projection'] = isset($data['cluster_trust_bundle_projection']) ? $data['cluster_trust_bundle_projection'] : null;
+        $this->container['image_volume'] = isset($data['image_volume']) ? $data['image_volume'] : null;
         $this->container['in_place_pod_vertical_scaling'] = isset($data['in_place_pod_vertical_scaling']) ? $data['in_place_pod_vertical_scaling'] : null;
         $this->container['max_unavailable_stateful_set'] = isset($data['max_unavailable_stateful_set']) ? $data['max_unavailable_stateful_set'] : null;
+        $this->container['pod_certificate_request'] = isset($data['pod_certificate_request']) ? $data['pod_certificate_request'] : null;
+        $this->container['server_side_apply'] = isset($data['server_side_apply']) ? $data['server_side_apply'] : null;
         $this->container['sidecar_containers'] = isset($data['sidecar_containers']) ? $data['sidecar_containers'] : null;
+        $this->container['sidecar_set_serverless_pod'] = isset($data['sidecar_set_serverless_pod']) ? $data['sidecar_set_serverless_pod'] : null;
         $this->container['stateful_set_auto_delete_pvc'] = isset($data['stateful_set_auto_delete_pvc']) ? $data['stateful_set_auto_delete_pvc'] : null;
+        $this->container['ttl_after_finished'] = isset($data['ttl_after_finished']) ? $data['ttl_after_finished'] : null;
     }
 
     /**
@@ -182,6 +224,78 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cluster_trust_bundle
+     *
+     * @return bool
+     */
+    public function getClusterTrustBundle()
+    {
+        return $this->container['cluster_trust_bundle'];
+    }
+
+    /**
+     * Sets cluster_trust_bundle
+     *
+     * @param bool $cluster_trust_bundle cluster_trust_bundle
+     *
+     * @return $this
+     */
+    public function setClusterTrustBundle($cluster_trust_bundle)
+    {
+        $this->container['cluster_trust_bundle'] = $cluster_trust_bundle;
+
+        return $this;
+    }
+
+    /**
+     * Gets cluster_trust_bundle_projection
+     *
+     * @return bool
+     */
+    public function getClusterTrustBundleProjection()
+    {
+        return $this->container['cluster_trust_bundle_projection'];
+    }
+
+    /**
+     * Sets cluster_trust_bundle_projection
+     *
+     * @param bool $cluster_trust_bundle_projection cluster_trust_bundle_projection
+     *
+     * @return $this
+     */
+    public function setClusterTrustBundleProjection($cluster_trust_bundle_projection)
+    {
+        $this->container['cluster_trust_bundle_projection'] = $cluster_trust_bundle_projection;
+
+        return $this;
+    }
+
+    /**
+     * Gets image_volume
+     *
+     * @return bool
+     */
+    public function getImageVolume()
+    {
+        return $this->container['image_volume'];
+    }
+
+    /**
+     * Sets image_volume
+     *
+     * @param bool $image_volume image_volume
+     *
+     * @return $this
+     */
+    public function setImageVolume($image_volume)
+    {
+        $this->container['image_volume'] = $image_volume;
+
+        return $this;
+    }
 
     /**
      * Gets in_place_pod_vertical_scaling
@@ -232,6 +346,54 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
     }
 
     /**
+     * Gets pod_certificate_request
+     *
+     * @return bool
+     */
+    public function getPodCertificateRequest()
+    {
+        return $this->container['pod_certificate_request'];
+    }
+
+    /**
+     * Sets pod_certificate_request
+     *
+     * @param bool $pod_certificate_request pod_certificate_request
+     *
+     * @return $this
+     */
+    public function setPodCertificateRequest($pod_certificate_request)
+    {
+        $this->container['pod_certificate_request'] = $pod_certificate_request;
+
+        return $this;
+    }
+
+    /**
+     * Gets server_side_apply
+     *
+     * @return bool
+     */
+    public function getServerSideApply()
+    {
+        return $this->container['server_side_apply'];
+    }
+
+    /**
+     * Sets server_side_apply
+     *
+     * @param bool $server_side_apply server_side_apply
+     *
+     * @return $this
+     */
+    public function setServerSideApply($server_side_apply)
+    {
+        $this->container['server_side_apply'] = $server_side_apply;
+
+        return $this;
+    }
+
+    /**
      * Gets sidecar_containers
      *
      * @return bool
@@ -256,6 +418,30 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
     }
 
     /**
+     * Gets sidecar_set_serverless_pod
+     *
+     * @return bool
+     */
+    public function getSidecarSetServerlessPod()
+    {
+        return $this->container['sidecar_set_serverless_pod'];
+    }
+
+    /**
+     * Sets sidecar_set_serverless_pod
+     *
+     * @param bool $sidecar_set_serverless_pod sidecar_set_serverless_pod
+     *
+     * @return $this
+     */
+    public function setSidecarSetServerlessPod($sidecar_set_serverless_pod)
+    {
+        $this->container['sidecar_set_serverless_pod'] = $sidecar_set_serverless_pod;
+
+        return $this;
+    }
+
+    /**
      * Gets stateful_set_auto_delete_pvc
      *
      * @return bool
@@ -275,6 +461,30 @@ class FeatureGatesForUpdateClusterConfigInput implements ModelInterface, ArrayAc
     public function setStatefulSetAutoDeletePvc($stateful_set_auto_delete_pvc)
     {
         $this->container['stateful_set_auto_delete_pvc'] = $stateful_set_auto_delete_pvc;
+
+        return $this;
+    }
+
+    /**
+     * Gets ttl_after_finished
+     *
+     * @return bool
+     */
+    public function getTtlAfterFinished()
+    {
+        return $this->container['ttl_after_finished'];
+    }
+
+    /**
+     * Sets ttl_after_finished
+     *
+     * @param bool $ttl_after_finished ttl_after_finished
+     *
+     * @return $this
+     */
+    public function setTtlAfterFinished($ttl_after_finished)
+    {
+        $this->container['ttl_after_finished'] = $ttl_after_finished;
 
         return $this;
     }

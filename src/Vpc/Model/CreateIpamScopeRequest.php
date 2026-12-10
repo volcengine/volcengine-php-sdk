@@ -31,7 +31,8 @@ class CreateIpamScopeRequest implements ModelInterface, ArrayAccess
         'description' => 'string',
         'ipam_id' => 'string',
         'ipam_scope_name' => 'string',
-        'ipam_scope_type' => 'string'
+        'ipam_scope_type' => 'string',
+        'tags' => '\Volcengine\Vpc\Model\TagForCreateIpamScopeInput[]'
     ];
 
     /**
@@ -43,7 +44,8 @@ class CreateIpamScopeRequest implements ModelInterface, ArrayAccess
         'description' => null,
         'ipam_id' => null,
         'ipam_scope_name' => null,
-        'ipam_scope_type' => null
+        'ipam_scope_type' => null,
+        'tags' => null
     ];
 
     /**
@@ -76,7 +78,8 @@ class CreateIpamScopeRequest implements ModelInterface, ArrayAccess
         'description' => 'Description',
         'ipam_id' => 'IpamId',
         'ipam_scope_name' => 'IpamScopeName',
-        'ipam_scope_type' => 'IpamScopeType'
+        'ipam_scope_type' => 'IpamScopeType',
+        'tags' => 'Tags'
     ];
 
     /**
@@ -88,7 +91,8 @@ class CreateIpamScopeRequest implements ModelInterface, ArrayAccess
         'description' => 'setDescription',
         'ipam_id' => 'setIpamId',
         'ipam_scope_name' => 'setIpamScopeName',
-        'ipam_scope_type' => 'setIpamScopeType'
+        'ipam_scope_type' => 'setIpamScopeType',
+        'tags' => 'setTags'
     ];
 
     /**
@@ -100,7 +104,8 @@ class CreateIpamScopeRequest implements ModelInterface, ArrayAccess
         'description' => 'getDescription',
         'ipam_id' => 'getIpamId',
         'ipam_scope_name' => 'getIpamScopeName',
-        'ipam_scope_type' => 'getIpamScopeType'
+        'ipam_scope_type' => 'getIpamScopeType',
+        'tags' => 'getTags'
     ];
 
     /**
@@ -157,6 +162,7 @@ class CreateIpamScopeRequest implements ModelInterface, ArrayAccess
         $this->container['ipam_id'] = isset($data['ipam_id']) ? $data['ipam_id'] : null;
         $this->container['ipam_scope_name'] = isset($data['ipam_scope_name']) ? $data['ipam_scope_name'] : null;
         $this->container['ipam_scope_type'] = isset($data['ipam_scope_type']) ? $data['ipam_scope_type'] : null;
+        $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
     }
 
     /**
@@ -278,6 +284,30 @@ class CreateIpamScopeRequest implements ModelInterface, ArrayAccess
     public function setIpamScopeType($ipam_scope_type)
     {
         $this->container['ipam_scope_type'] = $ipam_scope_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets tags
+     *
+     * @return \Volcengine\Vpc\Model\TagForCreateIpamScopeInput[]
+     */
+    public function getTags()
+    {
+        return $this->container['tags'];
+    }
+
+    /**
+     * Sets tags
+     *
+     * @param \Volcengine\Vpc\Model\TagForCreateIpamScopeInput[] $tags tags
+     *
+     * @return $this
+     */
+    public function setTags($tags)
+    {
+        $this->container['tags'] = $tags;
 
         return $this;
     }

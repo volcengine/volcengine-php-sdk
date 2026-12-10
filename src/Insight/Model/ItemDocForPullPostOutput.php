@@ -36,6 +36,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'emotion' => 'string',
         'fans_count' => 'int',
         'is_follow' => 'bool',
+        'is_selected' => 'bool',
         'keywords' => 'string[]',
         'level_name' => 'string',
         'main_domain' => 'string',
@@ -47,6 +48,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'publish_time' => 'string',
         'reason' => 'string',
         'risk_type' => 'string[]',
+        'selected_reason' => 'string',
         'summary' => 'string',
         'title' => 'string',
         'url' => 'string',
@@ -68,6 +70,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'emotion' => null,
         'fans_count' => 'int32',
         'is_follow' => null,
+        'is_selected' => null,
         'keywords' => null,
         'level_name' => null,
         'main_domain' => null,
@@ -79,6 +82,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'publish_time' => null,
         'reason' => null,
         'risk_type' => null,
+        'selected_reason' => null,
         'summary' => null,
         'title' => null,
         'url' => null,
@@ -121,6 +125,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'emotion' => 'Emotion',
         'fans_count' => 'FansCount',
         'is_follow' => 'IsFollow',
+        'is_selected' => 'IsSelected',
         'keywords' => 'Keywords',
         'level_name' => 'LevelName',
         'main_domain' => 'MainDomain',
@@ -132,6 +137,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'publish_time' => 'PublishTime',
         'reason' => 'Reason',
         'risk_type' => 'RiskType',
+        'selected_reason' => 'SelectedReason',
         'summary' => 'Summary',
         'title' => 'Title',
         'url' => 'Url',
@@ -153,6 +159,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'emotion' => 'setEmotion',
         'fans_count' => 'setFansCount',
         'is_follow' => 'setIsFollow',
+        'is_selected' => 'setIsSelected',
         'keywords' => 'setKeywords',
         'level_name' => 'setLevelName',
         'main_domain' => 'setMainDomain',
@@ -164,6 +171,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'publish_time' => 'setPublishTime',
         'reason' => 'setReason',
         'risk_type' => 'setRiskType',
+        'selected_reason' => 'setSelectedReason',
         'summary' => 'setSummary',
         'title' => 'setTitle',
         'url' => 'setUrl',
@@ -185,6 +193,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'emotion' => 'getEmotion',
         'fans_count' => 'getFansCount',
         'is_follow' => 'getIsFollow',
+        'is_selected' => 'getIsSelected',
         'keywords' => 'getKeywords',
         'level_name' => 'getLevelName',
         'main_domain' => 'getMainDomain',
@@ -196,6 +205,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         'publish_time' => 'getPublishTime',
         'reason' => 'getReason',
         'risk_type' => 'getRiskType',
+        'selected_reason' => 'getSelectedReason',
         'summary' => 'getSummary',
         'title' => 'getTitle',
         'url' => 'getUrl',
@@ -261,6 +271,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         $this->container['emotion'] = isset($data['emotion']) ? $data['emotion'] : null;
         $this->container['fans_count'] = isset($data['fans_count']) ? $data['fans_count'] : null;
         $this->container['is_follow'] = isset($data['is_follow']) ? $data['is_follow'] : null;
+        $this->container['is_selected'] = isset($data['is_selected']) ? $data['is_selected'] : null;
         $this->container['keywords'] = isset($data['keywords']) ? $data['keywords'] : null;
         $this->container['level_name'] = isset($data['level_name']) ? $data['level_name'] : null;
         $this->container['main_domain'] = isset($data['main_domain']) ? $data['main_domain'] : null;
@@ -272,6 +283,7 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
         $this->container['publish_time'] = isset($data['publish_time']) ? $data['publish_time'] : null;
         $this->container['reason'] = isset($data['reason']) ? $data['reason'] : null;
         $this->container['risk_type'] = isset($data['risk_type']) ? $data['risk_type'] : null;
+        $this->container['selected_reason'] = isset($data['selected_reason']) ? $data['selected_reason'] : null;
         $this->container['summary'] = isset($data['summary']) ? $data['summary'] : null;
         $this->container['title'] = isset($data['title']) ? $data['title'] : null;
         $this->container['url'] = isset($data['url']) ? $data['url'] : null;
@@ -491,6 +503,30 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
     public function setIsFollow($is_follow)
     {
         $this->container['is_follow'] = $is_follow;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_selected
+     *
+     * @return bool
+     */
+    public function getIsSelected()
+    {
+        return $this->container['is_selected'];
+    }
+
+    /**
+     * Sets is_selected
+     *
+     * @param bool $is_selected is_selected
+     *
+     * @return $this
+     */
+    public function setIsSelected($is_selected)
+    {
+        $this->container['is_selected'] = $is_selected;
 
         return $this;
     }
@@ -755,6 +791,30 @@ class ItemDocForPullPostOutput implements ModelInterface, ArrayAccess
     public function setRiskType($risk_type)
     {
         $this->container['risk_type'] = $risk_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets selected_reason
+     *
+     * @return string
+     */
+    public function getSelectedReason()
+    {
+        return $this->container['selected_reason'];
+    }
+
+    /**
+     * Sets selected_reason
+     *
+     * @param string $selected_reason selected_reason
+     *
+     * @return $this
+     */
+    public function setSelectedReason($selected_reason)
+    {
+        $this->container['selected_reason'] = $selected_reason;
 
         return $this;
     }

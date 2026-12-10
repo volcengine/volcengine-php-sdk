@@ -32,6 +32,7 @@ class DescribeBinlogFilesRequest implements ModelInterface, ArrayAccess
         'context' => 'string',
         'end_time' => 'string',
         'instance_id' => 'string',
+        'node_id' => 'string',
         'result_sorter' => 'string',
         'start_time' => 'string'
     ];
@@ -46,6 +47,7 @@ class DescribeBinlogFilesRequest implements ModelInterface, ArrayAccess
         'context' => null,
         'end_time' => null,
         'instance_id' => null,
+        'node_id' => null,
         'result_sorter' => null,
         'start_time' => null
     ];
@@ -81,6 +83,7 @@ class DescribeBinlogFilesRequest implements ModelInterface, ArrayAccess
         'context' => 'Context',
         'end_time' => 'EndTime',
         'instance_id' => 'InstanceId',
+        'node_id' => 'NodeId',
         'result_sorter' => 'ResultSorter',
         'start_time' => 'StartTime'
     ];
@@ -95,6 +98,7 @@ class DescribeBinlogFilesRequest implements ModelInterface, ArrayAccess
         'context' => 'setContext',
         'end_time' => 'setEndTime',
         'instance_id' => 'setInstanceId',
+        'node_id' => 'setNodeId',
         'result_sorter' => 'setResultSorter',
         'start_time' => 'setStartTime'
     ];
@@ -109,6 +113,7 @@ class DescribeBinlogFilesRequest implements ModelInterface, ArrayAccess
         'context' => 'getContext',
         'end_time' => 'getEndTime',
         'instance_id' => 'getInstanceId',
+        'node_id' => 'getNodeId',
         'result_sorter' => 'getResultSorter',
         'start_time' => 'getStartTime'
     ];
@@ -167,6 +172,7 @@ class DescribeBinlogFilesRequest implements ModelInterface, ArrayAccess
         $this->container['context'] = isset($data['context']) ? $data['context'] : null;
         $this->container['end_time'] = isset($data['end_time']) ? $data['end_time'] : null;
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
+        $this->container['node_id'] = isset($data['node_id']) ? $data['node_id'] : null;
         $this->container['result_sorter'] = isset($data['result_sorter']) ? $data['result_sorter'] : null;
         $this->container['start_time'] = isset($data['start_time']) ? $data['start_time'] : null;
     }
@@ -296,6 +302,30 @@ class DescribeBinlogFilesRequest implements ModelInterface, ArrayAccess
     public function setInstanceId($instance_id)
     {
         $this->container['instance_id'] = $instance_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets node_id
+     *
+     * @return string
+     */
+    public function getNodeId()
+    {
+        return $this->container['node_id'];
+    }
+
+    /**
+     * Sets node_id
+     *
+     * @param string $node_id node_id
+     *
+     * @return $this
+     */
+    public function setNodeId($node_id)
+    {
+        $this->container['node_id'] = $node_id;
 
         return $this;
     }

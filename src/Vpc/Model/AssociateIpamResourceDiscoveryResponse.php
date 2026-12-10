@@ -28,6 +28,7 @@ class AssociateIpamResourceDiscoveryResponse implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'async_task_id' => 'string',
         'ipam_resource_discovery_association_id' => 'string',
         'request_id' => 'string'
     ];
@@ -38,6 +39,7 @@ class AssociateIpamResourceDiscoveryResponse implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'async_task_id' => null,
         'ipam_resource_discovery_association_id' => null,
         'request_id' => null
     ];
@@ -69,6 +71,7 @@ class AssociateIpamResourceDiscoveryResponse implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $attributeMap = [
+        'async_task_id' => 'AsyncTaskId',
         'ipam_resource_discovery_association_id' => 'IpamResourceDiscoveryAssociationId',
         'request_id' => 'RequestId'
     ];
@@ -79,6 +82,7 @@ class AssociateIpamResourceDiscoveryResponse implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $setters = [
+        'async_task_id' => 'setAsyncTaskId',
         'ipam_resource_discovery_association_id' => 'setIpamResourceDiscoveryAssociationId',
         'request_id' => 'setRequestId'
     ];
@@ -89,6 +93,7 @@ class AssociateIpamResourceDiscoveryResponse implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $getters = [
+        'async_task_id' => 'getAsyncTaskId',
         'ipam_resource_discovery_association_id' => 'getIpamResourceDiscoveryAssociationId',
         'request_id' => 'getRequestId'
     ];
@@ -143,6 +148,7 @@ class AssociateIpamResourceDiscoveryResponse implements ModelInterface, ArrayAcc
      */
     public function __construct($data = null)
     {
+        $this->container['async_task_id'] = isset($data['async_task_id']) ? $data['async_task_id'] : null;
         $this->container['ipam_resource_discovery_association_id'] = isset($data['ipam_resource_discovery_association_id']) ? $data['ipam_resource_discovery_association_id'] : null;
         $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
     }
@@ -170,6 +176,30 @@ class AssociateIpamResourceDiscoveryResponse implements ModelInterface, ArrayAcc
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets async_task_id
+     *
+     * @return string
+     */
+    public function getAsyncTaskId()
+    {
+        return $this->container['async_task_id'];
+    }
+
+    /**
+     * Sets async_task_id
+     *
+     * @param string $async_task_id async_task_id
+     *
+     * @return $this
+     */
+    public function setAsyncTaskId($async_task_id)
+    {
+        $this->container['async_task_id'] = $async_task_id;
+
+        return $this;
+    }
 
     /**
      * Gets ipam_resource_discovery_association_id
