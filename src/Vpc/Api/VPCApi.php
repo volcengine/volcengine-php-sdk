@@ -2362,6 +2362,68 @@ class VPCApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function createPortRangeList($body = null)
+    {
+        list($response) = $this->createPortRangeListWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createPortRangeListWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\CreatePortRangeListResponse';
+        $request = $this->createPortRangeListRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createPortRangeListAsync($body = null)
+    {
+        return $this->createPortRangeListAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createPortRangeListAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\CreatePortRangeListResponse';
+        $request = $this->createPortRangeListRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createPortRangeListRequest($body)
+    {
+        $resourcePath = '/CreatePortRangeList/2020-04-01/vpc/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function createPrefixList($body = null)
     {
         list($response) = $this->createPrefixListWithHttpInfo($body);
@@ -3974,6 +4036,68 @@ class VPCApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function deletePortRangeList($body = null)
+    {
+        list($response) = $this->deletePortRangeListWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deletePortRangeListWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\DeletePortRangeListResponse';
+        $request = $this->deletePortRangeListRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deletePortRangeListAsync($body = null)
+    {
+        return $this->deletePortRangeListAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deletePortRangeListAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\DeletePortRangeListResponse';
+        $request = $this->deletePortRangeListRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deletePortRangeListRequest($body)
+    {
+        $resourcePath = '/DeletePortRangeList/2020-04-01/vpc/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function deletePrefixList($body = null)
     {
         list($response) = $this->deletePrefixListWithHttpInfo($body);
@@ -5338,68 +5462,6 @@ class VPCApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
-    public function describeIpamCloudMonitorDimensions($body = null)
-    {
-        list($response) = $this->describeIpamCloudMonitorDimensionsWithHttpInfo($body);
-        return $response;
-    }
-
-    public function describeIpamCloudMonitorDimensionsWithHttpInfo($body)
-    {
-        $returnType = '\Volcengine\Vpc\Model\DescribeIpamCloudMonitorDimensionsResponse';
-        $request = $this->describeIpamCloudMonitorDimensionsRequest($body);
-
-        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
-    }
-
-    public function describeIpamCloudMonitorDimensionsAsync($body = null)
-    {
-        return $this->describeIpamCloudMonitorDimensionsAsyncWithHttpInfo($body)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    public function describeIpamCloudMonitorDimensionsAsyncWithHttpInfo($body)
-    {
-        $returnType = '\Volcengine\Vpc\Model\DescribeIpamCloudMonitorDimensionsResponse';
-        $request = $this->describeIpamCloudMonitorDimensionsRequest($body);
-        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
-    }
-
-    protected function describeIpamCloudMonitorDimensionsRequest($body)
-    {
-        $resourcePath = '/DescribeIpamCloudMonitorDimensions/2020-04-01/vpc/get/text_plain/';
-        $queryParams = [];
-        $httpBody = $body;
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json'],
-            ['text/plain']
-        );
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-        if ($this->config->getHost()) {
-            $defaultHeaders['Host'] = $this->config->getHost();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headers
-        );
-
-        $paths = explode("/", $resourcePath);
-        $service = $paths[3];
-        $method = strtoupper($paths[4]);
-
-        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
-    }
-
     public function describeIpamDiscoveredResourceCidrs($body = null)
     {
         list($response) = $this->describeIpamDiscoveredResourceCidrsWithHttpInfo($body);
@@ -6674,6 +6736,130 @@ class VPCApi
     protected function describeNetworkInterfacesRequest($body)
     {
         $resourcePath = '/DescribeNetworkInterfaces/2020-04-01/vpc/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function describePortRangeListAssociations($body = null)
+    {
+        list($response) = $this->describePortRangeListAssociationsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describePortRangeListAssociationsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\DescribePortRangeListAssociationsResponse';
+        $request = $this->describePortRangeListAssociationsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describePortRangeListAssociationsAsync($body = null)
+    {
+        return $this->describePortRangeListAssociationsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describePortRangeListAssociationsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\DescribePortRangeListAssociationsResponse';
+        $request = $this->describePortRangeListAssociationsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describePortRangeListAssociationsRequest($body)
+    {
+        $resourcePath = '/DescribePortRangeListAssociations/2020-04-01/vpc/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function describePortRangeLists($body = null)
+    {
+        list($response) = $this->describePortRangeListsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describePortRangeListsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\DescribePortRangeListsResponse';
+        $request = $this->describePortRangeListsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describePortRangeListsAsync($body = null)
+    {
+        return $this->describePortRangeListsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describePortRangeListsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\DescribePortRangeListsResponse';
+        $request = $this->describePortRangeListsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describePortRangeListsRequest($body)
+    {
+        $resourcePath = '/DescribePortRangeLists/2020-04-01/vpc/get/text_plain/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -9988,6 +10174,68 @@ class VPCApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function modifyPortRangeList($body = null)
+    {
+        list($response) = $this->modifyPortRangeListWithHttpInfo($body);
+        return $response;
+    }
+
+    public function modifyPortRangeListWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\ModifyPortRangeListResponse';
+        $request = $this->modifyPortRangeListRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function modifyPortRangeListAsync($body = null)
+    {
+        return $this->modifyPortRangeListAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function modifyPortRangeListAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\ModifyPortRangeListResponse';
+        $request = $this->modifyPortRangeListRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function modifyPortRangeListRequest($body)
+    {
+        $resourcePath = '/ModifyPortRangeList/2020-04-01/vpc/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function modifyPrefixList($body = null)
     {
         list($response) = $this->modifyPrefixListWithHttpInfo($body);
@@ -10890,6 +11138,68 @@ class VPCApi
     protected function provisionIpamPoolCidrRequest($body)
     {
         $resourcePath = '/ProvisionIpamPoolCidr/2020-04-01/vpc/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function publishRouteEntriesToDxgw($body = null)
+    {
+        list($response) = $this->publishRouteEntriesToDxgwWithHttpInfo($body);
+        return $response;
+    }
+
+    public function publishRouteEntriesToDxgwWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\PublishRouteEntriesToDxgwResponse';
+        $request = $this->publishRouteEntriesToDxgwRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function publishRouteEntriesToDxgwAsync($body = null)
+    {
+        return $this->publishRouteEntriesToDxgwAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function publishRouteEntriesToDxgwAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\PublishRouteEntriesToDxgwResponse';
+        $request = $this->publishRouteEntriesToDxgwRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function publishRouteEntriesToDxgwRequest($body)
+    {
+        $resourcePath = '/PublishRouteEntriesToDxgw/2020-04-01/vpc/get/text_plain/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -11882,6 +12192,68 @@ class VPCApi
     protected function updateNetworkAclEntriesRequest($body)
     {
         $resourcePath = '/UpdateNetworkAclEntries/2020-04-01/vpc/get/text_plain/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function withdrawRouteEntriesFromDxgw($body = null)
+    {
+        list($response) = $this->withdrawRouteEntriesFromDxgwWithHttpInfo($body);
+        return $response;
+    }
+
+    public function withdrawRouteEntriesFromDxgwWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\WithdrawRouteEntriesFromDxgwResponse';
+        $request = $this->withdrawRouteEntriesFromDxgwRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function withdrawRouteEntriesFromDxgwAsync($body = null)
+    {
+        return $this->withdrawRouteEntriesFromDxgwAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function withdrawRouteEntriesFromDxgwAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Vpc\Model\WithdrawRouteEntriesFromDxgwResponse';
+        $request = $this->withdrawRouteEntriesFromDxgwRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function withdrawRouteEntriesFromDxgwRequest($body)
+    {
+        $resourcePath = '/WithdrawRouteEntriesFromDxgw/2020-04-01/vpc/get/text_plain/';
         $queryParams = [];
         $httpBody = $body;
 

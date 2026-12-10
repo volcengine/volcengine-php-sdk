@@ -34,6 +34,7 @@ class CreateVpcRequest implements ModelInterface, ArrayAccess
         'dns_servers' => 'string[]',
         'dry_run' => 'bool',
         'enable_ipv6' => 'bool',
+        'ipv4_ipam_pool_id' => 'string',
         'ipv6_cidr_block' => 'string',
         'ipv6_isp' => 'string',
         'ipv6_mask_len' => 'int',
@@ -54,6 +55,7 @@ class CreateVpcRequest implements ModelInterface, ArrayAccess
         'dns_servers' => null,
         'dry_run' => null,
         'enable_ipv6' => null,
+        'ipv4_ipam_pool_id' => null,
         'ipv6_cidr_block' => null,
         'ipv6_isp' => null,
         'ipv6_mask_len' => null,
@@ -95,6 +97,7 @@ class CreateVpcRequest implements ModelInterface, ArrayAccess
         'dns_servers' => 'DnsServers',
         'dry_run' => 'DryRun',
         'enable_ipv6' => 'EnableIpv6',
+        'ipv4_ipam_pool_id' => 'Ipv4IpamPoolId',
         'ipv6_cidr_block' => 'Ipv6CidrBlock',
         'ipv6_isp' => 'Ipv6Isp',
         'ipv6_mask_len' => 'Ipv6MaskLen',
@@ -115,6 +118,7 @@ class CreateVpcRequest implements ModelInterface, ArrayAccess
         'dns_servers' => 'setDnsServers',
         'dry_run' => 'setDryRun',
         'enable_ipv6' => 'setEnableIpv6',
+        'ipv4_ipam_pool_id' => 'setIpv4IpamPoolId',
         'ipv6_cidr_block' => 'setIpv6CidrBlock',
         'ipv6_isp' => 'setIpv6Isp',
         'ipv6_mask_len' => 'setIpv6MaskLen',
@@ -135,6 +139,7 @@ class CreateVpcRequest implements ModelInterface, ArrayAccess
         'dns_servers' => 'getDnsServers',
         'dry_run' => 'getDryRun',
         'enable_ipv6' => 'getEnableIpv6',
+        'ipv4_ipam_pool_id' => 'getIpv4IpamPoolId',
         'ipv6_cidr_block' => 'getIpv6CidrBlock',
         'ipv6_isp' => 'getIpv6Isp',
         'ipv6_mask_len' => 'getIpv6MaskLen',
@@ -199,6 +204,7 @@ class CreateVpcRequest implements ModelInterface, ArrayAccess
         $this->container['dns_servers'] = isset($data['dns_servers']) ? $data['dns_servers'] : null;
         $this->container['dry_run'] = isset($data['dry_run']) ? $data['dry_run'] : null;
         $this->container['enable_ipv6'] = isset($data['enable_ipv6']) ? $data['enable_ipv6'] : null;
+        $this->container['ipv4_ipam_pool_id'] = isset($data['ipv4_ipam_pool_id']) ? $data['ipv4_ipam_pool_id'] : null;
         $this->container['ipv6_cidr_block'] = isset($data['ipv6_cidr_block']) ? $data['ipv6_cidr_block'] : null;
         $this->container['ipv6_isp'] = isset($data['ipv6_isp']) ? $data['ipv6_isp'] : null;
         $this->container['ipv6_mask_len'] = isset($data['ipv6_mask_len']) ? $data['ipv6_mask_len'] : null;
@@ -374,6 +380,30 @@ class CreateVpcRequest implements ModelInterface, ArrayAccess
     public function setEnableIpv6($enable_ipv6)
     {
         $this->container['enable_ipv6'] = $enable_ipv6;
+
+        return $this;
+    }
+
+    /**
+     * Gets ipv4_ipam_pool_id
+     *
+     * @return string
+     */
+    public function getIpv4IpamPoolId()
+    {
+        return $this->container['ipv4_ipam_pool_id'];
+    }
+
+    /**
+     * Sets ipv4_ipam_pool_id
+     *
+     * @param string $ipv4_ipam_pool_id ipv4_ipam_pool_id
+     *
+     * @return $this
+     */
+    public function setIpv4IpamPoolId($ipv4_ipam_pool_id)
+    {
+        $this->container['ipv4_ipam_pool_id'] = $ipv4_ipam_pool_id;
 
         return $this;
     }

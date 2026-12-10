@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, ArrayAccess
+class CreatePortRangeListResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
       *
       * @var string
       */
-    protected static $swaggerModelName = 'DescribeIpamCloudMonitorDimensionsResponse';
+    protected static $swaggerModelName = 'CreatePortRangeListResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,8 +28,9 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'request_id' => 'string',
-        'values' => '\Volcengine\Vpc\Model\ValueForDescribeIpamCloudMonitorDimensionsOutput[]'
+        'async_task_id' => 'string',
+        'port_range_list_id' => 'string',
+        'request_id' => 'string'
     ];
 
     /**
@@ -38,8 +39,9 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'request_id' => null,
-        'values' => null
+        'async_task_id' => null,
+        'port_range_list_id' => null,
+        'request_id' => null
     ];
 
     /**
@@ -69,8 +71,9 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
      * @var string[]
      */
     protected static $attributeMap = [
-        'request_id' => 'RequestId',
-        'values' => 'Values'
+        'async_task_id' => 'AsyncTaskId',
+        'port_range_list_id' => 'PortRangeListId',
+        'request_id' => 'RequestId'
     ];
 
     /**
@@ -79,8 +82,9 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
      * @var string[]
      */
     protected static $setters = [
-        'request_id' => 'setRequestId',
-        'values' => 'setValues'
+        'async_task_id' => 'setAsyncTaskId',
+        'port_range_list_id' => 'setPortRangeListId',
+        'request_id' => 'setRequestId'
     ];
 
     /**
@@ -89,8 +93,9 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
      * @var string[]
      */
     protected static $getters = [
-        'request_id' => 'getRequestId',
-        'values' => 'getValues'
+        'async_task_id' => 'getAsyncTaskId',
+        'port_range_list_id' => 'getPortRangeListId',
+        'request_id' => 'getRequestId'
     ];
 
     /**
@@ -143,8 +148,9 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
      */
     public function __construct($data = null)
     {
+        $this->container['async_task_id'] = isset($data['async_task_id']) ? $data['async_task_id'] : null;
+        $this->container['port_range_list_id'] = isset($data['port_range_list_id']) ? $data['port_range_list_id'] : null;
         $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
-        $this->container['values'] = isset($data['values']) ? $data['values'] : null;
     }
 
     /**
@@ -172,6 +178,54 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
 
 
     /**
+     * Gets async_task_id
+     *
+     * @return string
+     */
+    public function getAsyncTaskId()
+    {
+        return $this->container['async_task_id'];
+    }
+
+    /**
+     * Sets async_task_id
+     *
+     * @param string $async_task_id async_task_id
+     *
+     * @return $this
+     */
+    public function setAsyncTaskId($async_task_id)
+    {
+        $this->container['async_task_id'] = $async_task_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets port_range_list_id
+     *
+     * @return string
+     */
+    public function getPortRangeListId()
+    {
+        return $this->container['port_range_list_id'];
+    }
+
+    /**
+     * Sets port_range_list_id
+     *
+     * @param string $port_range_list_id port_range_list_id
+     *
+     * @return $this
+     */
+    public function setPortRangeListId($port_range_list_id)
+    {
+        $this->container['port_range_list_id'] = $port_range_list_id;
+
+        return $this;
+    }
+
+    /**
      * Gets request_id
      *
      * @return string
@@ -191,30 +245,6 @@ class DescribeIpamCloudMonitorDimensionsResponse implements ModelInterface, Arra
     public function setRequestId($request_id)
     {
         $this->container['request_id'] = $request_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets values
-     *
-     * @return \Volcengine\Vpc\Model\ValueForDescribeIpamCloudMonitorDimensionsOutput[]
-     */
-    public function getValues()
-    {
-        return $this->container['values'];
-    }
-
-    /**
-     * Sets values
-     *
-     * @param \Volcengine\Vpc\Model\ValueForDescribeIpamCloudMonitorDimensionsOutput[] $values values
-     *
-     * @return $this
-     */
-    public function setValues($values)
-    {
-        $this->container['values'] = $values;
 
         return $this;
     }
