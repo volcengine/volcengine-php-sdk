@@ -30,7 +30,8 @@ class ItemForListNamespacesOutput implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'create_time' => 'string',
         'name' => 'string',
-        'project' => 'string'
+        'project' => 'string',
+        'repository_default_access_level' => 'string'
     ];
 
     /**
@@ -41,7 +42,8 @@ class ItemForListNamespacesOutput implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'create_time' => null,
         'name' => null,
-        'project' => null
+        'project' => null,
+        'repository_default_access_level' => null
     ];
 
     /**
@@ -73,7 +75,8 @@ class ItemForListNamespacesOutput implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'create_time' => 'CreateTime',
         'name' => 'Name',
-        'project' => 'Project'
+        'project' => 'Project',
+        'repository_default_access_level' => 'RepositoryDefaultAccessLevel'
     ];
 
     /**
@@ -84,7 +87,8 @@ class ItemForListNamespacesOutput implements ModelInterface, ArrayAccess
     protected static $setters = [
         'create_time' => 'setCreateTime',
         'name' => 'setName',
-        'project' => 'setProject'
+        'project' => 'setProject',
+        'repository_default_access_level' => 'setRepositoryDefaultAccessLevel'
     ];
 
     /**
@@ -95,7 +99,8 @@ class ItemForListNamespacesOutput implements ModelInterface, ArrayAccess
     protected static $getters = [
         'create_time' => 'getCreateTime',
         'name' => 'getName',
-        'project' => 'getProject'
+        'project' => 'getProject',
+        'repository_default_access_level' => 'getRepositoryDefaultAccessLevel'
     ];
 
     /**
@@ -151,6 +156,7 @@ class ItemForListNamespacesOutput implements ModelInterface, ArrayAccess
         $this->container['create_time'] = isset($data['create_time']) ? $data['create_time'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['project'] = isset($data['project']) ? $data['project'] : null;
+        $this->container['repository_default_access_level'] = isset($data['repository_default_access_level']) ? $data['repository_default_access_level'] : null;
     }
 
     /**
@@ -245,6 +251,30 @@ class ItemForListNamespacesOutput implements ModelInterface, ArrayAccess
     public function setProject($project)
     {
         $this->container['project'] = $project;
+
+        return $this;
+    }
+
+    /**
+     * Gets repository_default_access_level
+     *
+     * @return string
+     */
+    public function getRepositoryDefaultAccessLevel()
+    {
+        return $this->container['repository_default_access_level'];
+    }
+
+    /**
+     * Sets repository_default_access_level
+     *
+     * @param string $repository_default_access_level repository_default_access_level
+     *
+     * @return $this
+     */
+    public function setRepositoryDefaultAccessLevel($repository_default_access_level)
+    {
+        $this->container['repository_default_access_level'] = $repository_default_access_level;
 
         return $this;
     }
