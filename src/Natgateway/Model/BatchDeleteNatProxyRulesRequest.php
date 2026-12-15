@@ -29,7 +29,7 @@ class BatchDeleteNatProxyRulesRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'nat_gateway_id' => 'string',
-        'rule_ids' => 'string[]'
+        'proxy_rule_ids' => 'string[]'
     ];
 
     /**
@@ -39,7 +39,7 @@ class BatchDeleteNatProxyRulesRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'nat_gateway_id' => null,
-        'rule_ids' => null
+        'proxy_rule_ids' => null
     ];
 
     /**
@@ -70,7 +70,7 @@ class BatchDeleteNatProxyRulesRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'nat_gateway_id' => 'NatGatewayId',
-        'rule_ids' => 'RuleIds'
+        'proxy_rule_ids' => 'ProxyRuleIds'
     ];
 
     /**
@@ -80,7 +80,7 @@ class BatchDeleteNatProxyRulesRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'nat_gateway_id' => 'setNatGatewayId',
-        'rule_ids' => 'setRuleIds'
+        'proxy_rule_ids' => 'setProxyRuleIds'
     ];
 
     /**
@@ -90,7 +90,7 @@ class BatchDeleteNatProxyRulesRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'nat_gateway_id' => 'getNatGatewayId',
-        'rule_ids' => 'getRuleIds'
+        'proxy_rule_ids' => 'getProxyRuleIds'
     ];
 
     /**
@@ -144,7 +144,7 @@ class BatchDeleteNatProxyRulesRequest implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['nat_gateway_id'] = isset($data['nat_gateway_id']) ? $data['nat_gateway_id'] : null;
-        $this->container['rule_ids'] = isset($data['rule_ids']) ? $data['rule_ids'] : null;
+        $this->container['proxy_rule_ids'] = isset($data['proxy_rule_ids']) ? $data['proxy_rule_ids'] : null;
     }
 
     /**
@@ -199,25 +199,25 @@ class BatchDeleteNatProxyRulesRequest implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets rule_ids
+     * Gets proxy_rule_ids
      *
      * @return string[]
      */
-    public function getRuleIds()
+    public function getProxyRuleIds()
     {
-        return $this->container['rule_ids'];
+        return $this->container['proxy_rule_ids'];
     }
 
     /**
-     * Sets rule_ids
+     * Sets proxy_rule_ids
      *
-     * @param string[] $rule_ids rule_ids
+     * @param string[] $proxy_rule_ids proxy_rule_ids
      *
      * @return $this
      */
-    public function setRuleIds($rule_ids)
+    public function setProxyRuleIds($proxy_rule_ids)
     {
-        $this->container['rule_ids'] = $rule_ids;
+        $this->container['proxy_rule_ids'] = $proxy_rule_ids;
 
         return $this;
     }

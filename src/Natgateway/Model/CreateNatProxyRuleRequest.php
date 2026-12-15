@@ -29,12 +29,14 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'description' => 'string',
-        'domain_patterns' => 'string[]',
+        'domain_patterns' => 'string',
+        'egress_type' => 'string',
+        'eip_ids' => 'string',
         'nat_gateway_id' => 'string',
         'priority' => 'int',
-        'rule_action' => 'string',
-        'rule_name' => 'string',
-        'source_cidrs' => 'string[]'
+        'proxy_rule_action' => 'string',
+        'proxy_rule_name' => 'string',
+        'source_cidrs' => 'string'
     ];
 
     /**
@@ -45,10 +47,12 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'description' => null,
         'domain_patterns' => null,
+        'egress_type' => null,
+        'eip_ids' => null,
         'nat_gateway_id' => null,
         'priority' => null,
-        'rule_action' => null,
-        'rule_name' => null,
+        'proxy_rule_action' => null,
+        'proxy_rule_name' => null,
         'source_cidrs' => null
     ];
 
@@ -81,10 +85,12 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'description' => 'Description',
         'domain_patterns' => 'DomainPatterns',
+        'egress_type' => 'EgressType',
+        'eip_ids' => 'EipIds',
         'nat_gateway_id' => 'NatGatewayId',
         'priority' => 'Priority',
-        'rule_action' => 'RuleAction',
-        'rule_name' => 'RuleName',
+        'proxy_rule_action' => 'ProxyRuleAction',
+        'proxy_rule_name' => 'ProxyRuleName',
         'source_cidrs' => 'SourceCidrs'
     ];
 
@@ -96,10 +102,12 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     protected static $setters = [
         'description' => 'setDescription',
         'domain_patterns' => 'setDomainPatterns',
+        'egress_type' => 'setEgressType',
+        'eip_ids' => 'setEipIds',
         'nat_gateway_id' => 'setNatGatewayId',
         'priority' => 'setPriority',
-        'rule_action' => 'setRuleAction',
-        'rule_name' => 'setRuleName',
+        'proxy_rule_action' => 'setProxyRuleAction',
+        'proxy_rule_name' => 'setProxyRuleName',
         'source_cidrs' => 'setSourceCidrs'
     ];
 
@@ -111,10 +119,12 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     protected static $getters = [
         'description' => 'getDescription',
         'domain_patterns' => 'getDomainPatterns',
+        'egress_type' => 'getEgressType',
+        'eip_ids' => 'getEipIds',
         'nat_gateway_id' => 'getNatGatewayId',
         'priority' => 'getPriority',
-        'rule_action' => 'getRuleAction',
-        'rule_name' => 'getRuleName',
+        'proxy_rule_action' => 'getProxyRuleAction',
+        'proxy_rule_name' => 'getProxyRuleName',
         'source_cidrs' => 'getSourceCidrs'
     ];
 
@@ -170,10 +180,12 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     {
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['domain_patterns'] = isset($data['domain_patterns']) ? $data['domain_patterns'] : null;
+        $this->container['egress_type'] = isset($data['egress_type']) ? $data['egress_type'] : null;
+        $this->container['eip_ids'] = isset($data['eip_ids']) ? $data['eip_ids'] : null;
         $this->container['nat_gateway_id'] = isset($data['nat_gateway_id']) ? $data['nat_gateway_id'] : null;
         $this->container['priority'] = isset($data['priority']) ? $data['priority'] : null;
-        $this->container['rule_action'] = isset($data['rule_action']) ? $data['rule_action'] : null;
-        $this->container['rule_name'] = isset($data['rule_name']) ? $data['rule_name'] : null;
+        $this->container['proxy_rule_action'] = isset($data['proxy_rule_action']) ? $data['proxy_rule_action'] : null;
+        $this->container['proxy_rule_name'] = isset($data['proxy_rule_name']) ? $data['proxy_rule_name'] : null;
         $this->container['source_cidrs'] = isset($data['source_cidrs']) ? $data['source_cidrs'] : null;
     }
 
@@ -186,14 +198,20 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['egress_type'] === null) {
+            $invalidProperties[] = "'egress_type' can't be null";
+        }
+        if ($this->container['eip_ids'] === null) {
+            $invalidProperties[] = "'eip_ids' can't be null";
+        }
         if ($this->container['nat_gateway_id'] === null) {
             $invalidProperties[] = "'nat_gateway_id' can't be null";
         }
         if ($this->container['priority'] === null) {
             $invalidProperties[] = "'priority' can't be null";
         }
-        if ($this->container['rule_action'] === null) {
-            $invalidProperties[] = "'rule_action' can't be null";
+        if ($this->container['proxy_rule_action'] === null) {
+            $invalidProperties[] = "'proxy_rule_action' can't be null";
         }
         return $invalidProperties;
     }
@@ -237,7 +255,7 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     /**
      * Gets domain_patterns
      *
-     * @return string[]
+     * @return string
      */
     public function getDomainPatterns()
     {
@@ -247,13 +265,61 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     /**
      * Sets domain_patterns
      *
-     * @param string[] $domain_patterns domain_patterns
+     * @param string $domain_patterns domain_patterns
      *
      * @return $this
      */
     public function setDomainPatterns($domain_patterns)
     {
         $this->container['domain_patterns'] = $domain_patterns;
+
+        return $this;
+    }
+
+    /**
+     * Gets egress_type
+     *
+     * @return string
+     */
+    public function getEgressType()
+    {
+        return $this->container['egress_type'];
+    }
+
+    /**
+     * Sets egress_type
+     *
+     * @param string $egress_type egress_type
+     *
+     * @return $this
+     */
+    public function setEgressType($egress_type)
+    {
+        $this->container['egress_type'] = $egress_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets eip_ids
+     *
+     * @return string
+     */
+    public function getEipIds()
+    {
+        return $this->container['eip_ids'];
+    }
+
+    /**
+     * Sets eip_ids
+     *
+     * @param string $eip_ids eip_ids
+     *
+     * @return $this
+     */
+    public function setEipIds($eip_ids)
+    {
+        $this->container['eip_ids'] = $eip_ids;
 
         return $this;
     }
@@ -307,49 +373,49 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets rule_action
+     * Gets proxy_rule_action
      *
      * @return string
      */
-    public function getRuleAction()
+    public function getProxyRuleAction()
     {
-        return $this->container['rule_action'];
+        return $this->container['proxy_rule_action'];
     }
 
     /**
-     * Sets rule_action
+     * Sets proxy_rule_action
      *
-     * @param string $rule_action rule_action
+     * @param string $proxy_rule_action proxy_rule_action
      *
      * @return $this
      */
-    public function setRuleAction($rule_action)
+    public function setProxyRuleAction($proxy_rule_action)
     {
-        $this->container['rule_action'] = $rule_action;
+        $this->container['proxy_rule_action'] = $proxy_rule_action;
 
         return $this;
     }
 
     /**
-     * Gets rule_name
+     * Gets proxy_rule_name
      *
      * @return string
      */
-    public function getRuleName()
+    public function getProxyRuleName()
     {
-        return $this->container['rule_name'];
+        return $this->container['proxy_rule_name'];
     }
 
     /**
-     * Sets rule_name
+     * Sets proxy_rule_name
      *
-     * @param string $rule_name rule_name
+     * @param string $proxy_rule_name proxy_rule_name
      *
      * @return $this
      */
-    public function setRuleName($rule_name)
+    public function setProxyRuleName($proxy_rule_name)
     {
-        $this->container['rule_name'] = $rule_name;
+        $this->container['proxy_rule_name'] = $proxy_rule_name;
 
         return $this;
     }
@@ -357,7 +423,7 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     /**
      * Gets source_cidrs
      *
-     * @return string[]
+     * @return string
      */
     public function getSourceCidrs()
     {
@@ -367,7 +433,7 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     /**
      * Sets source_cidrs
      *
-     * @param string[] $source_cidrs source_cidrs
+     * @param string $source_cidrs source_cidrs
      *
      * @return $this
      */

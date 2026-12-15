@@ -627,6 +627,27 @@ class DefaultEndpointProvider extends EndpointProvider
                     '',
                     []
                 ),
+            
+                'live' => new ServiceEndpointInfo(
+                    'live',
+                    true,
+                    '',
+                    []
+                ),
+
+                'sandbox' => new ServiceEndpointInfo(
+                    'sandbox',
+                    false,
+                    '',
+                    []
+                ),
+
+                'audio_drama' => new ServiceEndpointInfo(
+                    'audio_drama',
+                    false,
+                    '',
+                    []
+                ),
             ];
         }
         $defaultEndpoint = self::$defaultEndpoint;
