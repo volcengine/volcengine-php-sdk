@@ -634,6 +634,13 @@ class DefaultEndpointProvider extends EndpointProvider
                     '',
                     []
                 ),
+
+                'sandbox' => new ServiceEndpointInfo(
+                    'sandbox',
+                    false,
+                    '',
+                    []
+                ),
             ];
         }
         $defaultEndpoint = self::$defaultEndpoint;
