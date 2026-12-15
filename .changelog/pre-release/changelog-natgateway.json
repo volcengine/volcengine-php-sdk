@@ -1,0 +1,13 @@
+{
+  "actions": [
+    "CreateNatProxyRule",
+    "ModifyNatProxyRuleAttributes",
+    "ModifyNatProxyAttributes",
+    "BatchDeleteNatProxyRules",
+    "DescribeNatProxyRules",
+    "EnableNatProxy"
+  ],
+  "description": "NATGATEWAY: 新增 ModifyNatProxyAttributes；修改 BatchDeleteNatProxyRules, DescribeNatProxyRules, EnableNatProxy, CreateNatProxyRule, ModifyNatProxyRuleAttributes",
+  "modules": "service/natgateway",
+  "type": "breaking-change"
+}
