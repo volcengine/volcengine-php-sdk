@@ -33,7 +33,8 @@ class NetworkForDescribeInstanceTypesOutput implements ModelInterface, ArrayAcce
         'maximum_network_interfaces' => 'int',
         'maximum_private_ipv4_addresses_per_network_interface' => 'int',
         'maximum_queues_per_network_interface' => 'int',
-        'maximum_throughput_kpps' => 'int'
+        'maximum_throughput_kpps' => 'int',
+        'vrdma_cross_s2_bandwidth_mbps' => 'int'
     ];
 
     /**
@@ -47,7 +48,8 @@ class NetworkForDescribeInstanceTypesOutput implements ModelInterface, ArrayAcce
         'maximum_network_interfaces' => 'int32',
         'maximum_private_ipv4_addresses_per_network_interface' => 'int32',
         'maximum_queues_per_network_interface' => 'int32',
-        'maximum_throughput_kpps' => 'int32'
+        'maximum_throughput_kpps' => 'int32',
+        'vrdma_cross_s2_bandwidth_mbps' => 'int32'
     ];
 
     /**
@@ -82,7 +84,8 @@ class NetworkForDescribeInstanceTypesOutput implements ModelInterface, ArrayAcce
         'maximum_network_interfaces' => 'MaximumNetworkInterfaces',
         'maximum_private_ipv4_addresses_per_network_interface' => 'MaximumPrivateIpv4AddressesPerNetworkInterface',
         'maximum_queues_per_network_interface' => 'MaximumQueuesPerNetworkInterface',
-        'maximum_throughput_kpps' => 'MaximumThroughputKpps'
+        'maximum_throughput_kpps' => 'MaximumThroughputKpps',
+        'vrdma_cross_s2_bandwidth_mbps' => 'VrdmaCrossS2BandwidthMbps'
     ];
 
     /**
@@ -96,7 +99,8 @@ class NetworkForDescribeInstanceTypesOutput implements ModelInterface, ArrayAcce
         'maximum_network_interfaces' => 'setMaximumNetworkInterfaces',
         'maximum_private_ipv4_addresses_per_network_interface' => 'setMaximumPrivateIpv4AddressesPerNetworkInterface',
         'maximum_queues_per_network_interface' => 'setMaximumQueuesPerNetworkInterface',
-        'maximum_throughput_kpps' => 'setMaximumThroughputKpps'
+        'maximum_throughput_kpps' => 'setMaximumThroughputKpps',
+        'vrdma_cross_s2_bandwidth_mbps' => 'setVrdmaCrossS2BandwidthMbps'
     ];
 
     /**
@@ -110,7 +114,8 @@ class NetworkForDescribeInstanceTypesOutput implements ModelInterface, ArrayAcce
         'maximum_network_interfaces' => 'getMaximumNetworkInterfaces',
         'maximum_private_ipv4_addresses_per_network_interface' => 'getMaximumPrivateIpv4AddressesPerNetworkInterface',
         'maximum_queues_per_network_interface' => 'getMaximumQueuesPerNetworkInterface',
-        'maximum_throughput_kpps' => 'getMaximumThroughputKpps'
+        'maximum_throughput_kpps' => 'getMaximumThroughputKpps',
+        'vrdma_cross_s2_bandwidth_mbps' => 'getVrdmaCrossS2BandwidthMbps'
     ];
 
     /**
@@ -169,6 +174,7 @@ class NetworkForDescribeInstanceTypesOutput implements ModelInterface, ArrayAcce
         $this->container['maximum_private_ipv4_addresses_per_network_interface'] = isset($data['maximum_private_ipv4_addresses_per_network_interface']) ? $data['maximum_private_ipv4_addresses_per_network_interface'] : null;
         $this->container['maximum_queues_per_network_interface'] = isset($data['maximum_queues_per_network_interface']) ? $data['maximum_queues_per_network_interface'] : null;
         $this->container['maximum_throughput_kpps'] = isset($data['maximum_throughput_kpps']) ? $data['maximum_throughput_kpps'] : null;
+        $this->container['vrdma_cross_s2_bandwidth_mbps'] = isset($data['vrdma_cross_s2_bandwidth_mbps']) ? $data['vrdma_cross_s2_bandwidth_mbps'] : null;
     }
 
     /**
@@ -335,6 +341,30 @@ class NetworkForDescribeInstanceTypesOutput implements ModelInterface, ArrayAcce
     public function setMaximumThroughputKpps($maximum_throughput_kpps)
     {
         $this->container['maximum_throughput_kpps'] = $maximum_throughput_kpps;
+
+        return $this;
+    }
+
+    /**
+     * Gets vrdma_cross_s2_bandwidth_mbps
+     *
+     * @return int
+     */
+    public function getVrdmaCrossS2BandwidthMbps()
+    {
+        return $this->container['vrdma_cross_s2_bandwidth_mbps'];
+    }
+
+    /**
+     * Sets vrdma_cross_s2_bandwidth_mbps
+     *
+     * @param int $vrdma_cross_s2_bandwidth_mbps vrdma_cross_s2_bandwidth_mbps
+     *
+     * @return $this
+     */
+    public function setVrdmaCrossS2BandwidthMbps($vrdma_cross_s2_bandwidth_mbps)
+    {
+        $this->container['vrdma_cross_s2_bandwidth_mbps'] = $vrdma_cross_s2_bandwidth_mbps;
 
         return $this;
     }

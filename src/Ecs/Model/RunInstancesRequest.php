@@ -33,7 +33,7 @@ class RunInstancesRequest implements ModelInterface, ArrayAccess
         'auto_renew_period' => 'int',
         'client_token' => 'string',
         'count' => 'int',
-        'cpu_max_frequency' => 'float',
+        'cpu_max_frequency' => 'double',
         'cpu_options' => '\Volcengine\Ecs\Model\CpuOptionsForRunInstancesInput',
         'credit_specification' => 'string',
         'deletion_protection' => 'bool',
@@ -85,7 +85,7 @@ class RunInstancesRequest implements ModelInterface, ArrayAccess
         'auto_renew_period' => 'int32',
         'client_token' => null,
         'count' => 'int32',
-        'cpu_max_frequency' => 'float',
+        'cpu_max_frequency' => 'double',
         'cpu_options' => null,
         'credit_specification' => null,
         'deletion_protection' => null,
@@ -555,7 +555,7 @@ class RunInstancesRequest implements ModelInterface, ArrayAccess
     /**
      * Gets cpu_max_frequency
      *
-     * @return float
+     * @return double
      */
     public function getCpuMaxFrequency()
     {
@@ -565,7 +565,7 @@ class RunInstancesRequest implements ModelInterface, ArrayAccess
     /**
      * Sets cpu_max_frequency
      *
-     * @param float $cpu_max_frequency cpu_max_frequency
+     * @param double $cpu_max_frequency cpu_max_frequency
      *
      * @return $this
      */
@@ -791,7 +791,6 @@ class RunInstancesRequest implements ModelInterface, ArrayAccess
 
         return $this;
     }
-
 
     /**
      * Gets hostname

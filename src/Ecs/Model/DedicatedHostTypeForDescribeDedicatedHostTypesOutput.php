@@ -32,7 +32,7 @@ class DedicatedHostTypeForDescribeDedicatedHostTypesOutput implements ModelInter
         'dedicated_host_type_id' => 'string',
         'is_supported_cpu_overcommit_ratio' => 'bool',
         'local_volumes' => '\Volcengine\Ecs\Model\LocalVolumeForDescribeDedicatedHostTypesOutput[]',
-        'max_cpu_overcommit_ratio' => 'float',
+        'max_cpu_overcommit_ratio' => 'double',
         'processor_model' => 'string',
         'sockets' => 'int',
         'support_instance_type_families' => 'string[]',
@@ -51,7 +51,7 @@ class DedicatedHostTypeForDescribeDedicatedHostTypesOutput implements ModelInter
         'dedicated_host_type_id' => null,
         'is_supported_cpu_overcommit_ratio' => null,
         'local_volumes' => null,
-        'max_cpu_overcommit_ratio' => 'float',
+        'max_cpu_overcommit_ratio' => 'double',
         'processor_model' => null,
         'sockets' => 'int32',
         'support_instance_type_families' => null,
@@ -324,7 +324,7 @@ class DedicatedHostTypeForDescribeDedicatedHostTypesOutput implements ModelInter
     /**
      * Gets max_cpu_overcommit_ratio
      *
-     * @return float
+     * @return double
      */
     public function getMaxCpuOvercommitRatio()
     {
@@ -334,7 +334,7 @@ class DedicatedHostTypeForDescribeDedicatedHostTypesOutput implements ModelInter
     /**
      * Sets max_cpu_overcommit_ratio
      *
-     * @param float $max_cpu_overcommit_ratio max_cpu_overcommit_ratio
+     * @param double $max_cpu_overcommit_ratio max_cpu_overcommit_ratio
      *
      * @return $this
      */

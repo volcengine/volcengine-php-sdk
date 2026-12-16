@@ -29,7 +29,7 @@ class SpotPriceForDescribeSpotPriceHistoryOutput implements ModelInterface, Arra
       */
     protected static $swaggerTypes = [
         'instance_type_id' => 'string',
-        'spot_price' => 'float',
+        'spot_price' => 'double',
         'timestamp' => 'string',
         'zone_id' => 'string'
     ];
@@ -41,7 +41,7 @@ class SpotPriceForDescribeSpotPriceHistoryOutput implements ModelInterface, Arra
       */
     protected static $swaggerFormats = [
         'instance_type_id' => null,
-        'spot_price' => 'float',
+        'spot_price' => 'double',
         'timestamp' => null,
         'zone_id' => null
     ];
@@ -210,7 +210,7 @@ class SpotPriceForDescribeSpotPriceHistoryOutput implements ModelInterface, Arra
     /**
      * Gets spot_price
      *
-     * @return float
+     * @return double
      */
     public function getSpotPrice()
     {
@@ -220,7 +220,7 @@ class SpotPriceForDescribeSpotPriceHistoryOutput implements ModelInterface, Arra
     /**
      * Sets spot_price
      *
-     * @param float $spot_price spot_price
+     * @param double $spot_price spot_price
      *
      * @return $this
      */
