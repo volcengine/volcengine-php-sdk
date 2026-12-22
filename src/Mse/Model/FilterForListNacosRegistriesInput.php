@@ -30,8 +30,7 @@ class FilterForListNacosRegistriesInput implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'id' => 'string[]',
         'name' => 'string',
-        'status' => 'string[]',
-        'vpc_id' => 'string'
+        'status' => 'string[]'
     ];
 
     /**
@@ -42,8 +41,7 @@ class FilterForListNacosRegistriesInput implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'id' => null,
         'name' => null,
-        'status' => null,
-        'vpc_id' => null
+        'status' => null
     ];
 
     /**
@@ -75,8 +73,7 @@ class FilterForListNacosRegistriesInput implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'id' => 'Id',
         'name' => 'Name',
-        'status' => 'Status',
-        'vpc_id' => 'VpcId'
+        'status' => 'Status'
     ];
 
     /**
@@ -87,8 +84,7 @@ class FilterForListNacosRegistriesInput implements ModelInterface, ArrayAccess
     protected static $setters = [
         'id' => 'setId',
         'name' => 'setName',
-        'status' => 'setStatus',
-        'vpc_id' => 'setVpcId'
+        'status' => 'setStatus'
     ];
 
     /**
@@ -99,8 +95,7 @@ class FilterForListNacosRegistriesInput implements ModelInterface, ArrayAccess
     protected static $getters = [
         'id' => 'getId',
         'name' => 'getName',
-        'status' => 'getStatus',
-        'vpc_id' => 'getVpcId'
+        'status' => 'getStatus'
     ];
 
     /**
@@ -156,7 +151,6 @@ class FilterForListNacosRegistriesInput implements ModelInterface, ArrayAccess
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
-        $this->container['vpc_id'] = isset($data['vpc_id']) ? $data['vpc_id'] : null;
     }
 
     /**
@@ -251,30 +245,6 @@ class FilterForListNacosRegistriesInput implements ModelInterface, ArrayAccess
     public function setStatus($status)
     {
         $this->container['status'] = $status;
-
-        return $this;
-    }
-
-    /**
-     * Gets vpc_id
-     *
-     * @return string
-     */
-    public function getVpcId()
-    {
-        return $this->container['vpc_id'];
-    }
-
-    /**
-     * Sets vpc_id
-     *
-     * @param string $vpc_id vpc_id
-     *
-     * @return $this
-     */
-    public function setVpcId($vpc_id)
-    {
-        $this->container['vpc_id'] = $vpc_id;
 
         return $this;
     }
