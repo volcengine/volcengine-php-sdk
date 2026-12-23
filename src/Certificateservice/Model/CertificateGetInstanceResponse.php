@@ -39,18 +39,21 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
         'instance_type' => 'string',
         'is_certificate_revoked' => 'bool',
         'is_certificate_sm' => 'bool',
+        'multi_domain_instance_conf' => '\Volcengine\Certificateservice\Model\MultiDomainInstanceConfForCertificateGetInstanceOutput',
         'not_after' => 'string',
         'not_before' => 'string',
         'order_brand' => 'string',
         'order_organization_id' => 'string',
         'order_period' => 'int',
         'order_plan' => 'string',
+        'order_validity_days' => 'int',
         'project_name' => 'string',
         'san' => 'string[]',
         'source_id' => 'string',
         'status' => 'string',
         'tag' => 'string',
-        'tags' => '\Volcengine\Certificateservice\Model\TagForCertificateGetInstanceOutput[]'
+        'tags' => '\Volcengine\Certificateservice\Model\TagForCertificateGetInstanceOutput[]',
+        'validation_type' => 'string'
     ];
 
     /**
@@ -70,18 +73,21 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
         'instance_type' => null,
         'is_certificate_revoked' => null,
         'is_certificate_sm' => null,
+        'multi_domain_instance_conf' => null,
         'not_after' => null,
         'not_before' => null,
         'order_brand' => null,
         'order_organization_id' => null,
         'order_period' => 'int32',
         'order_plan' => null,
+        'order_validity_days' => 'int32',
         'project_name' => null,
         'san' => null,
         'source_id' => null,
         'status' => null,
         'tag' => null,
-        'tags' => null
+        'tags' => null,
+        'validation_type' => null
     ];
 
     /**
@@ -122,18 +128,21 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
         'instance_type' => 'InstanceType',
         'is_certificate_revoked' => 'IsCertificateRevoked',
         'is_certificate_sm' => 'IsCertificateSm',
+        'multi_domain_instance_conf' => 'MultiDomainInstanceConf',
         'not_after' => 'NotAfter',
         'not_before' => 'NotBefore',
         'order_brand' => 'OrderBrand',
         'order_organization_id' => 'OrderOrganizationId',
         'order_period' => 'OrderPeriod',
         'order_plan' => 'OrderPlan',
+        'order_validity_days' => 'OrderValidityDays',
         'project_name' => 'ProjectName',
         'san' => 'San',
         'source_id' => 'SourceId',
         'status' => 'Status',
         'tag' => 'Tag',
-        'tags' => 'Tags'
+        'tags' => 'Tags',
+        'validation_type' => 'ValidationType'
     ];
 
     /**
@@ -153,18 +162,21 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
         'instance_type' => 'setInstanceType',
         'is_certificate_revoked' => 'setIsCertificateRevoked',
         'is_certificate_sm' => 'setIsCertificateSm',
+        'multi_domain_instance_conf' => 'setMultiDomainInstanceConf',
         'not_after' => 'setNotAfter',
         'not_before' => 'setNotBefore',
         'order_brand' => 'setOrderBrand',
         'order_organization_id' => 'setOrderOrganizationId',
         'order_period' => 'setOrderPeriod',
         'order_plan' => 'setOrderPlan',
+        'order_validity_days' => 'setOrderValidityDays',
         'project_name' => 'setProjectName',
         'san' => 'setSan',
         'source_id' => 'setSourceId',
         'status' => 'setStatus',
         'tag' => 'setTag',
-        'tags' => 'setTags'
+        'tags' => 'setTags',
+        'validation_type' => 'setValidationType'
     ];
 
     /**
@@ -184,18 +196,21 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
         'instance_type' => 'getInstanceType',
         'is_certificate_revoked' => 'getIsCertificateRevoked',
         'is_certificate_sm' => 'getIsCertificateSm',
+        'multi_domain_instance_conf' => 'getMultiDomainInstanceConf',
         'not_after' => 'getNotAfter',
         'not_before' => 'getNotBefore',
         'order_brand' => 'getOrderBrand',
         'order_organization_id' => 'getOrderOrganizationId',
         'order_period' => 'getOrderPeriod',
         'order_plan' => 'getOrderPlan',
+        'order_validity_days' => 'getOrderValidityDays',
         'project_name' => 'getProjectName',
         'san' => 'getSan',
         'source_id' => 'getSourceId',
         'status' => 'getStatus',
         'tag' => 'getTag',
-        'tags' => 'getTags'
+        'tags' => 'getTags',
+        'validation_type' => 'getValidationType'
     ];
 
     /**
@@ -259,18 +274,21 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
         $this->container['instance_type'] = isset($data['instance_type']) ? $data['instance_type'] : null;
         $this->container['is_certificate_revoked'] = isset($data['is_certificate_revoked']) ? $data['is_certificate_revoked'] : null;
         $this->container['is_certificate_sm'] = isset($data['is_certificate_sm']) ? $data['is_certificate_sm'] : null;
+        $this->container['multi_domain_instance_conf'] = isset($data['multi_domain_instance_conf']) ? $data['multi_domain_instance_conf'] : null;
         $this->container['not_after'] = isset($data['not_after']) ? $data['not_after'] : null;
         $this->container['not_before'] = isset($data['not_before']) ? $data['not_before'] : null;
         $this->container['order_brand'] = isset($data['order_brand']) ? $data['order_brand'] : null;
         $this->container['order_organization_id'] = isset($data['order_organization_id']) ? $data['order_organization_id'] : null;
         $this->container['order_period'] = isset($data['order_period']) ? $data['order_period'] : null;
         $this->container['order_plan'] = isset($data['order_plan']) ? $data['order_plan'] : null;
+        $this->container['order_validity_days'] = isset($data['order_validity_days']) ? $data['order_validity_days'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['san'] = isset($data['san']) ? $data['san'] : null;
         $this->container['source_id'] = isset($data['source_id']) ? $data['source_id'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
         $this->container['tag'] = isset($data['tag']) ? $data['tag'] : null;
         $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
+        $this->container['validation_type'] = isset($data['validation_type']) ? $data['validation_type'] : null;
     }
 
     /**
@@ -562,6 +580,30 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets multi_domain_instance_conf
+     *
+     * @return \Volcengine\Certificateservice\Model\MultiDomainInstanceConfForCertificateGetInstanceOutput
+     */
+    public function getMultiDomainInstanceConf()
+    {
+        return $this->container['multi_domain_instance_conf'];
+    }
+
+    /**
+     * Sets multi_domain_instance_conf
+     *
+     * @param \Volcengine\Certificateservice\Model\MultiDomainInstanceConfForCertificateGetInstanceOutput $multi_domain_instance_conf multi_domain_instance_conf
+     *
+     * @return $this
+     */
+    public function setMultiDomainInstanceConf($multi_domain_instance_conf)
+    {
+        $this->container['multi_domain_instance_conf'] = $multi_domain_instance_conf;
+
+        return $this;
+    }
+
+    /**
      * Gets not_after
      *
      * @return string
@@ -706,6 +748,30 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets order_validity_days
+     *
+     * @return int
+     */
+    public function getOrderValidityDays()
+    {
+        return $this->container['order_validity_days'];
+    }
+
+    /**
+     * Sets order_validity_days
+     *
+     * @param int $order_validity_days order_validity_days
+     *
+     * @return $this
+     */
+    public function setOrderValidityDays($order_validity_days)
+    {
+        $this->container['order_validity_days'] = $order_validity_days;
+
+        return $this;
+    }
+
+    /**
      * Gets project_name
      *
      * @return string
@@ -845,6 +911,30 @@ class CertificateGetInstanceResponse implements ModelInterface, ArrayAccess
     public function setTags($tags)
     {
         $this->container['tags'] = $tags;
+
+        return $this;
+    }
+
+    /**
+     * Gets validation_type
+     *
+     * @return string
+     */
+    public function getValidationType()
+    {
+        return $this->container['validation_type'];
+    }
+
+    /**
+     * Sets validation_type
+     *
+     * @param string $validation_type validation_type
+     *
+     * @return $this
+     */
+    public function setValidationType($validation_type)
+    {
+        $this->container['validation_type'] = $validation_type;
 
         return $this;
     }
