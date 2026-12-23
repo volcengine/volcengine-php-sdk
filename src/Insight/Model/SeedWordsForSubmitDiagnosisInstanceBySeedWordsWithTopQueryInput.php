@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAccess
+class SeedWordsForSubmitDiagnosisInstanceBySeedWordsWithTopQueryInput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
       *
       * @var string
       */
-    protected static $swaggerModelName = 'KeywordForUpdateMonitorTaskConfigInput';
+    protected static $swaggerModelName = 'SeedWordsForSubmitDiagnosisInstanceBySeedWordsWithTopQueryInput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,7 +28,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'keywords' => 'string[]'
+        
     ];
 
     /**
@@ -37,7 +37,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'keywords' => null
+        
     ];
 
     /**
@@ -67,7 +67,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $attributeMap = [
-        'keywords' => 'Keywords'
+        
     ];
 
     /**
@@ -76,7 +76,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $setters = [
-        'keywords' => 'setKeywords'
+        
     ];
 
     /**
@@ -85,7 +85,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $getters = [
-        'keywords' => 'getKeywords'
+        
     ];
 
     /**
@@ -138,7 +138,6 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      */
     public function __construct($data = null)
     {
-        $this->container['keywords'] = isset($data['keywords']) ? $data['keywords'] : null;
     }
 
     /**
@@ -164,30 +163,6 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets keywords
-     *
-     * @return string[]
-     */
-    public function getKeywords()
-    {
-        return $this->container['keywords'];
-    }
-
-    /**
-     * Sets keywords
-     *
-     * @param string[] $keywords keywords
-     *
-     * @return $this
-     */
-    public function setKeywords($keywords)
-    {
-        $this->container['keywords'] = $keywords;
-
-        return $this;
-    }
     /**
      * Returns true if offset exists. False otherwise.
      *

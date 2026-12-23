@@ -32,7 +32,7 @@ class ConfigForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcce
         'authors' => '\Volcengine\Insight\Model\AuthorForUpdateMonitorTaskConfigInput[]',
         'exclude_keywords' => 'string[]',
         'judge' => '\Volcengine\Insight\Model\JudgeForUpdateMonitorTaskConfigInput',
-        'keywords' => '\Volcengine\Insight\Model\KeywordForUpdateMonitorTaskConfigInput[]',
+        'keyword_groups' => '\Volcengine\Insight\Model\KeywordGroupForUpdateMonitorTaskConfigInput[]',
         'monitor_scope' => '\Volcengine\Insight\Model\MonitorScopeForUpdateMonitorTaskConfigInput',
         'relevance_rule' => 'string'
     ];
@@ -47,7 +47,7 @@ class ConfigForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcce
         'authors' => null,
         'exclude_keywords' => null,
         'judge' => null,
-        'keywords' => null,
+        'keyword_groups' => null,
         'monitor_scope' => null,
         'relevance_rule' => null
     ];
@@ -83,7 +83,7 @@ class ConfigForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcce
         'authors' => 'Authors',
         'exclude_keywords' => 'ExcludeKeywords',
         'judge' => 'Judge',
-        'keywords' => 'Keywords',
+        'keyword_groups' => 'KeywordGroups',
         'monitor_scope' => 'MonitorScope',
         'relevance_rule' => 'RelevanceRule'
     ];
@@ -98,7 +98,7 @@ class ConfigForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcce
         'authors' => 'setAuthors',
         'exclude_keywords' => 'setExcludeKeywords',
         'judge' => 'setJudge',
-        'keywords' => 'setKeywords',
+        'keyword_groups' => 'setKeywordGroups',
         'monitor_scope' => 'setMonitorScope',
         'relevance_rule' => 'setRelevanceRule'
     ];
@@ -113,7 +113,7 @@ class ConfigForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcce
         'authors' => 'getAuthors',
         'exclude_keywords' => 'getExcludeKeywords',
         'judge' => 'getJudge',
-        'keywords' => 'getKeywords',
+        'keyword_groups' => 'getKeywordGroups',
         'monitor_scope' => 'getMonitorScope',
         'relevance_rule' => 'getRelevanceRule'
     ];
@@ -172,7 +172,7 @@ class ConfigForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcce
         $this->container['authors'] = isset($data['authors']) ? $data['authors'] : null;
         $this->container['exclude_keywords'] = isset($data['exclude_keywords']) ? $data['exclude_keywords'] : null;
         $this->container['judge'] = isset($data['judge']) ? $data['judge'] : null;
-        $this->container['keywords'] = isset($data['keywords']) ? $data['keywords'] : null;
+        $this->container['keyword_groups'] = isset($data['keyword_groups']) ? $data['keyword_groups'] : null;
         $this->container['monitor_scope'] = isset($data['monitor_scope']) ? $data['monitor_scope'] : null;
         $this->container['relevance_rule'] = isset($data['relevance_rule']) ? $data['relevance_rule'] : null;
     }
@@ -298,25 +298,25 @@ class ConfigForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcce
     }
 
     /**
-     * Gets keywords
+     * Gets keyword_groups
      *
-     * @return \Volcengine\Insight\Model\KeywordForUpdateMonitorTaskConfigInput[]
+     * @return \Volcengine\Insight\Model\KeywordGroupForUpdateMonitorTaskConfigInput[]
      */
-    public function getKeywords()
+    public function getKeywordGroups()
     {
-        return $this->container['keywords'];
+        return $this->container['keyword_groups'];
     }
 
     /**
-     * Sets keywords
+     * Sets keyword_groups
      *
-     * @param \Volcengine\Insight\Model\KeywordForUpdateMonitorTaskConfigInput[] $keywords keywords
+     * @param \Volcengine\Insight\Model\KeywordGroupForUpdateMonitorTaskConfigInput[] $keyword_groups keyword_groups
      *
      * @return $this
      */
-    public function setKeywords($keywords)
+    public function setKeywordGroups($keyword_groups)
     {
-        $this->container['keywords'] = $keywords;
+        $this->container['keyword_groups'] = $keyword_groups;
 
         return $this;
     }

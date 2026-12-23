@@ -32,7 +32,7 @@ class ConfigForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
         'authors' => '\Volcengine\Insight\Model\AuthorForGetMonitorTaskOutput[]',
         'exclude_keywords' => 'string[]',
         'judge' => '\Volcengine\Insight\Model\JudgeForGetMonitorTaskOutput',
-        'keywords' => '\Volcengine\Insight\Model\KeywordForGetMonitorTaskOutput[]',
+        'keyword_groups' => '\Volcengine\Insight\Model\KeywordGroupForGetMonitorTaskOutput[]',
         'monitor_scope' => '\Volcengine\Insight\Model\MonitorScopeForGetMonitorTaskOutput',
         'relevance_rule' => 'string'
     ];
@@ -47,7 +47,7 @@ class ConfigForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
         'authors' => null,
         'exclude_keywords' => null,
         'judge' => null,
-        'keywords' => null,
+        'keyword_groups' => null,
         'monitor_scope' => null,
         'relevance_rule' => null
     ];
@@ -83,7 +83,7 @@ class ConfigForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
         'authors' => 'Authors',
         'exclude_keywords' => 'ExcludeKeywords',
         'judge' => 'Judge',
-        'keywords' => 'Keywords',
+        'keyword_groups' => 'KeywordGroups',
         'monitor_scope' => 'MonitorScope',
         'relevance_rule' => 'RelevanceRule'
     ];
@@ -98,7 +98,7 @@ class ConfigForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
         'authors' => 'setAuthors',
         'exclude_keywords' => 'setExcludeKeywords',
         'judge' => 'setJudge',
-        'keywords' => 'setKeywords',
+        'keyword_groups' => 'setKeywordGroups',
         'monitor_scope' => 'setMonitorScope',
         'relevance_rule' => 'setRelevanceRule'
     ];
@@ -113,7 +113,7 @@ class ConfigForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
         'authors' => 'getAuthors',
         'exclude_keywords' => 'getExcludeKeywords',
         'judge' => 'getJudge',
-        'keywords' => 'getKeywords',
+        'keyword_groups' => 'getKeywordGroups',
         'monitor_scope' => 'getMonitorScope',
         'relevance_rule' => 'getRelevanceRule'
     ];
@@ -172,7 +172,7 @@ class ConfigForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
         $this->container['authors'] = isset($data['authors']) ? $data['authors'] : null;
         $this->container['exclude_keywords'] = isset($data['exclude_keywords']) ? $data['exclude_keywords'] : null;
         $this->container['judge'] = isset($data['judge']) ? $data['judge'] : null;
-        $this->container['keywords'] = isset($data['keywords']) ? $data['keywords'] : null;
+        $this->container['keyword_groups'] = isset($data['keyword_groups']) ? $data['keyword_groups'] : null;
         $this->container['monitor_scope'] = isset($data['monitor_scope']) ? $data['monitor_scope'] : null;
         $this->container['relevance_rule'] = isset($data['relevance_rule']) ? $data['relevance_rule'] : null;
     }
@@ -298,25 +298,25 @@ class ConfigForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets keywords
+     * Gets keyword_groups
      *
-     * @return \Volcengine\Insight\Model\KeywordForGetMonitorTaskOutput[]
+     * @return \Volcengine\Insight\Model\KeywordGroupForGetMonitorTaskOutput[]
      */
-    public function getKeywords()
+    public function getKeywordGroups()
     {
-        return $this->container['keywords'];
+        return $this->container['keyword_groups'];
     }
 
     /**
-     * Sets keywords
+     * Sets keyword_groups
      *
-     * @param \Volcengine\Insight\Model\KeywordForGetMonitorTaskOutput[] $keywords keywords
+     * @param \Volcengine\Insight\Model\KeywordGroupForGetMonitorTaskOutput[] $keyword_groups keyword_groups
      *
      * @return $this
      */
-    public function setKeywords($keywords)
+    public function setKeywordGroups($keyword_groups)
     {
-        $this->container['keywords'] = $keywords;
+        $this->container['keyword_groups'] = $keyword_groups;
 
         return $this;
     }

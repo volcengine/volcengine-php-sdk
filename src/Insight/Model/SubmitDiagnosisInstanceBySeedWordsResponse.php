@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
+class SubmitDiagnosisInstanceBySeedWordsResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'KeywordForGetMonitorTaskOutput';
+    protected static $swaggerModelName = 'SubmitDiagnosisInstanceBySeedWordsResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,7 +28,7 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'keywords' => 'string[]'
+        'run_instance_id' => 'int'
     ];
 
     /**
@@ -37,7 +37,7 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'keywords' => null
+        'run_instance_id' => 'int64'
     ];
 
     /**
@@ -67,7 +67,7 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'keywords' => 'Keywords'
+        'run_instance_id' => 'RunInstanceId'
     ];
 
     /**
@@ -76,7 +76,7 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'keywords' => 'setKeywords'
+        'run_instance_id' => 'setRunInstanceId'
     ];
 
     /**
@@ -85,7 +85,7 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'keywords' => 'getKeywords'
+        'run_instance_id' => 'getRunInstanceId'
     ];
 
     /**
@@ -138,7 +138,7 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['keywords'] = isset($data['keywords']) ? $data['keywords'] : null;
+        $this->container['run_instance_id'] = isset($data['run_instance_id']) ? $data['run_instance_id'] : null;
     }
 
     /**
@@ -166,25 +166,25 @@ class KeywordForGetMonitorTaskOutput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets keywords
+     * Gets run_instance_id
      *
-     * @return string[]
+     * @return int
      */
-    public function getKeywords()
+    public function getRunInstanceId()
     {
-        return $this->container['keywords'];
+        return $this->container['run_instance_id'];
     }
 
     /**
-     * Sets keywords
+     * Sets run_instance_id
      *
-     * @param string[] $keywords keywords
+     * @param int $run_instance_id run_instance_id
      *
      * @return $this
      */
-    public function setKeywords($keywords)
+    public function setRunInstanceId($run_instance_id)
     {
-        $this->container['keywords'] = $keywords;
+        $this->container['run_instance_id'] = $run_instance_id;
 
         return $this;
     }

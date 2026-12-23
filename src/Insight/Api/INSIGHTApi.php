@@ -1494,6 +1494,130 @@ class INSIGHTApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function submitDiagnosisInstanceBySeedWords($body = null)
+    {
+        list($response) = $this->submitDiagnosisInstanceBySeedWordsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function submitDiagnosisInstanceBySeedWordsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\SubmitDiagnosisInstanceBySeedWordsResponse';
+        $request = $this->submitDiagnosisInstanceBySeedWordsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function submitDiagnosisInstanceBySeedWordsAsync($body = null)
+    {
+        return $this->submitDiagnosisInstanceBySeedWordsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function submitDiagnosisInstanceBySeedWordsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\SubmitDiagnosisInstanceBySeedWordsResponse';
+        $request = $this->submitDiagnosisInstanceBySeedWordsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function submitDiagnosisInstanceBySeedWordsRequest($body)
+    {
+        $resourcePath = '/SubmitDiagnosisInstanceBySeedWords/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function submitDiagnosisInstanceBySeedWordsWithTopQuery($body = null)
+    {
+        list($response) = $this->submitDiagnosisInstanceBySeedWordsWithTopQueryWithHttpInfo($body);
+        return $response;
+    }
+
+    public function submitDiagnosisInstanceBySeedWordsWithTopQueryWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse';
+        $request = $this->submitDiagnosisInstanceBySeedWordsWithTopQueryRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function submitDiagnosisInstanceBySeedWordsWithTopQueryAsync($body = null)
+    {
+        return $this->submitDiagnosisInstanceBySeedWordsWithTopQueryAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function submitDiagnosisInstanceBySeedWordsWithTopQueryAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Insight\Model\SubmitDiagnosisInstanceBySeedWordsWithTopQueryResponse';
+        $request = $this->submitDiagnosisInstanceBySeedWordsWithTopQueryRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function submitDiagnosisInstanceBySeedWordsWithTopQueryRequest($body)
+    {
+        $resourcePath = '/SubmitDiagnosisInstanceBySeedWordsWithTopQuery/2025-09-05/insight/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function submitDiagnosisInstanceWithTopQuery($body = null)
     {
         list($response) = $this->submitDiagnosisInstanceWithTopQueryWithHttpInfo($body);
