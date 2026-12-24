@@ -28,7 +28,7 @@ class ModifyNatProxyAttributesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        
+        'request_id' => 'string'
     ];
 
     /**
@@ -37,7 +37,7 @@ class ModifyNatProxyAttributesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        
+        'request_id' => null
     ];
 
     /**
@@ -67,7 +67,7 @@ class ModifyNatProxyAttributesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        
+        'request_id' => 'RequestId'
     ];
 
     /**
@@ -76,7 +76,7 @@ class ModifyNatProxyAttributesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        
+        'request_id' => 'setRequestId'
     ];
 
     /**
@@ -85,7 +85,7 @@ class ModifyNatProxyAttributesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        
+        'request_id' => 'getRequestId'
     ];
 
     /**
@@ -138,6 +138,7 @@ class ModifyNatProxyAttributesResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
     }
 
     /**
@@ -163,6 +164,30 @@ class ModifyNatProxyAttributesResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets request_id
+     *
+     * @return string
+     */
+    public function getRequestId()
+    {
+        return $this->container['request_id'];
+    }
+
+    /**
+     * Sets request_id
+     *
+     * @param string $request_id request_id
+     *
+     * @return $this
+     */
+    public function setRequestId($request_id)
+    {
+        $this->container['request_id'] = $request_id;
+
+        return $this;
+    }
     /**
      * Returns true if offset exists. False otherwise.
      *

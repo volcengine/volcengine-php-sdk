@@ -43,7 +43,8 @@ class CertificateGetOrganizationResponse implements ModelInterface, ArrayAccess
         'project_name' => 'string',
         'province' => 'string',
         'tag' => 'string',
-        'tags' => '\Volcengine\Certificateservice\Model\TagForCertificateGetOrganizationOutput[]'
+        'tags' => '\Volcengine\Certificateservice\Model\TagForCertificateGetOrganizationOutput[]',
+        'type' => 'string'
     ];
 
     /**
@@ -67,7 +68,8 @@ class CertificateGetOrganizationResponse implements ModelInterface, ArrayAccess
         'project_name' => null,
         'province' => null,
         'tag' => null,
-        'tags' => null
+        'tags' => null,
+        'type' => null
     ];
 
     /**
@@ -112,7 +114,8 @@ class CertificateGetOrganizationResponse implements ModelInterface, ArrayAccess
         'project_name' => 'ProjectName',
         'province' => 'Province',
         'tag' => 'Tag',
-        'tags' => 'Tags'
+        'tags' => 'Tags',
+        'type' => 'Type'
     ];
 
     /**
@@ -136,7 +139,8 @@ class CertificateGetOrganizationResponse implements ModelInterface, ArrayAccess
         'project_name' => 'setProjectName',
         'province' => 'setProvince',
         'tag' => 'setTag',
-        'tags' => 'setTags'
+        'tags' => 'setTags',
+        'type' => 'setType'
     ];
 
     /**
@@ -160,7 +164,8 @@ class CertificateGetOrganizationResponse implements ModelInterface, ArrayAccess
         'project_name' => 'getProjectName',
         'province' => 'getProvince',
         'tag' => 'getTag',
-        'tags' => 'getTags'
+        'tags' => 'getTags',
+        'type' => 'getType'
     ];
 
     /**
@@ -229,6 +234,7 @@ class CertificateGetOrganizationResponse implements ModelInterface, ArrayAccess
         $this->container['province'] = isset($data['province']) ? $data['province'] : null;
         $this->container['tag'] = isset($data['tag']) ? $data['tag'] : null;
         $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
+        $this->container['type'] = isset($data['type']) ? $data['type'] : null;
     }
 
     /**
@@ -635,6 +641,30 @@ class CertificateGetOrganizationResponse implements ModelInterface, ArrayAccess
     public function setTags($tags)
     {
         $this->container['tags'] = $tags;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->container['type'] = $type;
 
         return $this;
     }

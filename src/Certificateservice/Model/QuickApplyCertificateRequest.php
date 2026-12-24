@@ -31,6 +31,7 @@ class QuickApplyCertificateRequest implements ModelInterface, ArrayAccess
         'common_name' => 'string',
         'csr' => 'string',
         'key_alg' => 'string',
+        'key_size' => 'int',
         'organization_id' => 'string',
         'plan' => 'string',
         'private_key' => 'string',
@@ -50,6 +51,7 @@ class QuickApplyCertificateRequest implements ModelInterface, ArrayAccess
         'common_name' => null,
         'csr' => null,
         'key_alg' => null,
+        'key_size' => 'int32',
         'organization_id' => null,
         'plan' => null,
         'private_key' => null,
@@ -90,6 +92,7 @@ class QuickApplyCertificateRequest implements ModelInterface, ArrayAccess
         'common_name' => 'CommonName',
         'csr' => 'Csr',
         'key_alg' => 'KeyAlg',
+        'key_size' => 'KeySize',
         'organization_id' => 'OrganizationId',
         'plan' => 'Plan',
         'private_key' => 'PrivateKey',
@@ -109,6 +112,7 @@ class QuickApplyCertificateRequest implements ModelInterface, ArrayAccess
         'common_name' => 'setCommonName',
         'csr' => 'setCsr',
         'key_alg' => 'setKeyAlg',
+        'key_size' => 'setKeySize',
         'organization_id' => 'setOrganizationId',
         'plan' => 'setPlan',
         'private_key' => 'setPrivateKey',
@@ -128,6 +132,7 @@ class QuickApplyCertificateRequest implements ModelInterface, ArrayAccess
         'common_name' => 'getCommonName',
         'csr' => 'getCsr',
         'key_alg' => 'getKeyAlg',
+        'key_size' => 'getKeySize',
         'organization_id' => 'getOrganizationId',
         'plan' => 'getPlan',
         'private_key' => 'getPrivateKey',
@@ -227,6 +232,7 @@ class QuickApplyCertificateRequest implements ModelInterface, ArrayAccess
         $this->container['common_name'] = isset($data['common_name']) ? $data['common_name'] : null;
         $this->container['csr'] = isset($data['csr']) ? $data['csr'] : null;
         $this->container['key_alg'] = isset($data['key_alg']) ? $data['key_alg'] : null;
+        $this->container['key_size'] = isset($data['key_size']) ? $data['key_size'] : null;
         $this->container['organization_id'] = isset($data['organization_id']) ? $data['organization_id'] : null;
         $this->container['plan'] = isset($data['plan']) ? $data['plan'] : null;
         $this->container['private_key'] = isset($data['private_key']) ? $data['private_key'] : null;
@@ -363,6 +369,30 @@ class QuickApplyCertificateRequest implements ModelInterface, ArrayAccess
             );
         }
         $this->container['key_alg'] = $key_alg;
+
+        return $this;
+    }
+
+    /**
+     * Gets key_size
+     *
+     * @return int
+     */
+    public function getKeySize()
+    {
+        return $this->container['key_size'];
+    }
+
+    /**
+     * Sets key_size
+     *
+     * @param int $key_size key_size
+     *
+     * @return $this
+     */
+    public function setKeySize($key_size)
+    {
+        $this->container['key_size'] = $key_size;
 
         return $this;
     }

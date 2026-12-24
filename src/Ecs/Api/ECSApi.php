@@ -316,6 +316,68 @@ class ECSApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function cancelPatchPlan($body = null)
+    {
+        list($response) = $this->cancelPatchPlanWithHttpInfo($body);
+        return $response;
+    }
+
+    public function cancelPatchPlanWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\CancelPatchPlanResponse';
+        $request = $this->cancelPatchPlanRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function cancelPatchPlanAsync($body = null)
+    {
+        return $this->cancelPatchPlanAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function cancelPatchPlanAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\CancelPatchPlanResponse';
+        $request = $this->cancelPatchPlanRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function cancelPatchPlanRequest($body)
+    {
+        $resourcePath = '/CancelPatchPlan/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function copyImage($body = null)
     {
         list($response) = $this->copyImageWithHttpInfo($body);
@@ -852,6 +914,130 @@ class ECSApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createPatchBaseline($body = null)
+    {
+        list($response) = $this->createPatchBaselineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createPatchBaselineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\CreatePatchBaselineResponse';
+        $request = $this->createPatchBaselineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createPatchBaselineAsync($body = null)
+    {
+        return $this->createPatchBaselineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createPatchBaselineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\CreatePatchBaselineResponse';
+        $request = $this->createPatchBaselineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createPatchBaselineRequest($body)
+    {
+        $resourcePath = '/CreatePatchBaseline/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function createPatchPlan($body = null)
+    {
+        list($response) = $this->createPatchPlanWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createPatchPlanWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\CreatePatchPlanResponse';
+        $request = $this->createPatchPlanRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createPatchPlanAsync($body = null)
+    {
+        return $this->createPatchPlanAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createPatchPlanAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\CreatePatchPlanResponse';
+        $request = $this->createPatchPlanRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createPatchPlanRequest($body)
+    {
+        $resourcePath = '/CreatePatchPlan/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];
@@ -1720,6 +1906,130 @@ class ECSApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deletePatchBaseline($body = null)
+    {
+        list($response) = $this->deletePatchBaselineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deletePatchBaselineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\DeletePatchBaselineResponse';
+        $request = $this->deletePatchBaselineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deletePatchBaselineAsync($body = null)
+    {
+        return $this->deletePatchBaselineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deletePatchBaselineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\DeletePatchBaselineResponse';
+        $request = $this->deletePatchBaselineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deletePatchBaselineRequest($body)
+    {
+        $resourcePath = '/DeletePatchBaseline/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function deletePatchPlan($body = null)
+    {
+        list($response) = $this->deletePatchPlanWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deletePatchPlanWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\DeletePatchPlanResponse';
+        $request = $this->deletePatchPlanRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deletePatchPlanAsync($body = null)
+    {
+        return $this->deletePatchPlanAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deletePatchPlanAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\DeletePatchPlanResponse';
+        $request = $this->deletePatchPlanRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deletePatchPlanRequest($body)
+    {
+        $resourcePath = '/DeletePatchPlan/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];
@@ -4222,6 +4532,68 @@ class ECSApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function describeVolumeOnlineReplaceSupport($body = null)
+    {
+        list($response) = $this->describeVolumeOnlineReplaceSupportWithHttpInfo($body);
+        return $response;
+    }
+
+    public function describeVolumeOnlineReplaceSupportWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\DescribeVolumeOnlineReplaceSupportResponse';
+        $request = $this->describeVolumeOnlineReplaceSupportRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function describeVolumeOnlineReplaceSupportAsync($body = null)
+    {
+        return $this->describeVolumeOnlineReplaceSupportAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function describeVolumeOnlineReplaceSupportAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\DescribeVolumeOnlineReplaceSupportResponse';
+        $request = $this->describeVolumeOnlineReplaceSupportRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function describeVolumeOnlineReplaceSupportRequest($body)
+    {
+        $resourcePath = '/DescribeVolumeOnlineReplaceSupport/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function describeZones($body = null)
     {
         list($response) = $this->describeZonesWithHttpInfo($body);
@@ -4656,6 +5028,130 @@ class ECSApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function getPatchBaseline($body = null)
+    {
+        list($response) = $this->getPatchBaselineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPatchBaselineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\GetPatchBaselineResponse';
+        $request = $this->getPatchBaselineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPatchBaselineAsync($body = null)
+    {
+        return $this->getPatchBaselineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPatchBaselineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\GetPatchBaselineResponse';
+        $request = $this->getPatchBaselineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPatchBaselineRequest($body)
+    {
+        $resourcePath = '/GetPatchBaseline/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getPatchPlan($body = null)
+    {
+        list($response) = $this->getPatchPlanWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getPatchPlanWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\GetPatchPlanResponse';
+        $request = $this->getPatchPlanRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getPatchPlanAsync($body = null)
+    {
+        return $this->getPatchPlanAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getPatchPlanAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\GetPatchPlanResponse';
+        $request = $this->getPatchPlanRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getPatchPlanRequest($body)
+    {
+        $resourcePath = '/GetPatchPlan/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function getScheduledInstanceLatestReleaseAt($body = null)
     {
         list($response) = $this->getScheduledInstanceLatestReleaseAtWithHttpInfo($body);
@@ -4944,6 +5440,378 @@ class ECSApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listInstancePatchReports($body = null)
+    {
+        list($response) = $this->listInstancePatchReportsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listInstancePatchReportsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListInstancePatchReportsResponse';
+        $request = $this->listInstancePatchReportsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listInstancePatchReportsAsync($body = null)
+    {
+        return $this->listInstancePatchReportsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listInstancePatchReportsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListInstancePatchReportsResponse';
+        $request = $this->listInstancePatchReportsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listInstancePatchReportsRequest($body)
+    {
+        $resourcePath = '/ListInstancePatchReports/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listInstancePatches($body = null)
+    {
+        list($response) = $this->listInstancePatchesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listInstancePatchesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListInstancePatchesResponse';
+        $request = $this->listInstancePatchesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listInstancePatchesAsync($body = null)
+    {
+        return $this->listInstancePatchesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listInstancePatchesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListInstancePatchesResponse';
+        $request = $this->listInstancePatchesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listInstancePatchesRequest($body)
+    {
+        $resourcePath = '/ListInstancePatches/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPatchBaselines($body = null)
+    {
+        list($response) = $this->listPatchBaselinesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPatchBaselinesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchBaselinesResponse';
+        $request = $this->listPatchBaselinesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPatchBaselinesAsync($body = null)
+    {
+        return $this->listPatchBaselinesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPatchBaselinesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchBaselinesResponse';
+        $request = $this->listPatchBaselinesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPatchBaselinesRequest($body)
+    {
+        $resourcePath = '/ListPatchBaselines/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPatchPlanTasks($body = null)
+    {
+        list($response) = $this->listPatchPlanTasksWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPatchPlanTasksWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchPlanTasksResponse';
+        $request = $this->listPatchPlanTasksRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPatchPlanTasksAsync($body = null)
+    {
+        return $this->listPatchPlanTasksAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPatchPlanTasksAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchPlanTasksResponse';
+        $request = $this->listPatchPlanTasksRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPatchPlanTasksRequest($body)
+    {
+        $resourcePath = '/ListPatchPlanTasks/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPatchPlans($body = null)
+    {
+        list($response) = $this->listPatchPlansWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPatchPlansWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchPlansResponse';
+        $request = $this->listPatchPlansRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPatchPlansAsync($body = null)
+    {
+        return $this->listPatchPlansAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPatchPlansAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchPlansResponse';
+        $request = $this->listPatchPlansRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPatchPlansRequest($body)
+    {
+        $resourcePath = '/ListPatchPlans/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listPatchProperties($body = null)
+    {
+        list($response) = $this->listPatchPropertiesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listPatchPropertiesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchPropertiesResponse';
+        $request = $this->listPatchPropertiesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listPatchPropertiesAsync($body = null)
+    {
+        return $this->listPatchPropertiesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listPatchPropertiesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\ListPatchPropertiesResponse';
+        $request = $this->listPatchPropertiesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listPatchPropertiesRequest($body)
+    {
+        $resourcePath = '/ListPatchProperties/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];
@@ -6454,6 +7322,68 @@ class ECSApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function registerDefaultPatchBaseline($body = null)
+    {
+        list($response) = $this->registerDefaultPatchBaselineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function registerDefaultPatchBaselineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\RegisterDefaultPatchBaselineResponse';
+        $request = $this->registerDefaultPatchBaselineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function registerDefaultPatchBaselineAsync($body = null)
+    {
+        return $this->registerDefaultPatchBaselineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function registerDefaultPatchBaselineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\RegisterDefaultPatchBaselineResponse';
+        $request = $this->registerDefaultPatchBaselineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function registerDefaultPatchBaselineRequest($body)
+    {
+        $resourcePath = '/RegisterDefaultPatchBaseline/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function renewDedicatedHost($body = null)
     {
         list($response) = $this->renewDedicatedHostWithHttpInfo($body);
@@ -7424,6 +8354,130 @@ class ECSApi
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
             ['text/plain']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateInstancePatchReport($body = null)
+    {
+        list($response) = $this->updateInstancePatchReportWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateInstancePatchReportWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\UpdateInstancePatchReportResponse';
+        $request = $this->updateInstancePatchReportRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateInstancePatchReportAsync($body = null)
+    {
+        return $this->updateInstancePatchReportAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateInstancePatchReportAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\UpdateInstancePatchReportResponse';
+        $request = $this->updateInstancePatchReportRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateInstancePatchReportRequest($body)
+    {
+        $resourcePath = '/UpdateInstancePatchReport/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updatePatchBaseline($body = null)
+    {
+        list($response) = $this->updatePatchBaselineWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updatePatchBaselineWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\UpdatePatchBaselineResponse';
+        $request = $this->updatePatchBaselineRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updatePatchBaselineAsync($body = null)
+    {
+        return $this->updatePatchBaselineAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updatePatchBaselineAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Ecs\Model\UpdatePatchBaselineResponse';
+        $request = $this->updatePatchBaselineRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updatePatchBaselineRequest($body)
+    {
+        $resourcePath = '/UpdatePatchBaseline/2020-04-01/ecs/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
 
         $defaultHeaders = [];

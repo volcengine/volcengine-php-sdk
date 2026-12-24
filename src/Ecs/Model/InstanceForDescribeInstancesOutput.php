@@ -60,7 +60,7 @@ class InstanceForDescribeInstancesOutput implements ModelInterface, ArrayAccess
         'rdma_ip_addresses' => 'string[]',
         'rdma_network_interface_details' => '\Volcengine\Ecs\Model\RdmaNetworkInterfaceDetailForDescribeInstancesOutput[]',
         'scheduled_instance_id' => 'string',
-        'spot_price_limit' => 'float',
+        'spot_price_limit' => 'double',
         'spot_strategy' => 'string',
         'status' => 'string',
         'stopped_mode' => 'string',
@@ -110,7 +110,7 @@ class InstanceForDescribeInstancesOutput implements ModelInterface, ArrayAccess
         'rdma_ip_addresses' => null,
         'rdma_network_interface_details' => null,
         'scheduled_instance_id' => null,
-        'spot_price_limit' => 'float',
+        'spot_price_limit' => 'double',
         'spot_strategy' => null,
         'status' => null,
         'stopped_mode' => null,
@@ -699,7 +699,6 @@ class InstanceForDescribeInstancesOutput implements ModelInterface, ArrayAccess
         return $this;
     }
 
-
     /**
      * Gets hostname
      *
@@ -1183,7 +1182,7 @@ class InstanceForDescribeInstancesOutput implements ModelInterface, ArrayAccess
     /**
      * Gets spot_price_limit
      *
-     * @return float
+     * @return double
      */
     public function getSpotPriceLimit()
     {
@@ -1193,7 +1192,7 @@ class InstanceForDescribeInstancesOutput implements ModelInterface, ArrayAccess
     /**
      * Sets spot_price_limit
      *
-     * @param float $spot_price_limit spot_price_limit
+     * @param double $spot_price_limit spot_price_limit
      *
      * @return $this
      */

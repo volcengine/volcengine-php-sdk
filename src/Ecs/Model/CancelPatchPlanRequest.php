@@ -5,13 +5,13 @@
  * Do not edit the class manually.
  */
 
-namespace Volcengine\Waf\Model;
+namespace Volcengine\Ecs\Model;
 
 use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelInterface, ArrayAccess
+class CancelPatchPlanRequest implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
       *
       * @var string
       */
-    protected static $swaggerModelName = 'TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput';
+    protected static $swaggerModelName = 'CancelPatchPlanRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,7 +28,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'headers_config' => '\Volcengine\Waf\Model\HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput'
+        'patch_plan_id' => 'string'
     ];
 
     /**
@@ -37,7 +37,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'headers_config' => null
+        'patch_plan_id' => null
     ];
 
     /**
@@ -67,7 +67,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
      * @var string[]
      */
     protected static $attributeMap = [
-        'headers_config' => 'HeadersConfig'
+        'patch_plan_id' => 'PatchPlanId'
     ];
 
     /**
@@ -76,7 +76,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
      * @var string[]
      */
     protected static $setters = [
-        'headers_config' => 'setHeadersConfig'
+        'patch_plan_id' => 'setPatchPlanId'
     ];
 
     /**
@@ -85,7 +85,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
      * @var string[]
      */
     protected static $getters = [
-        'headers_config' => 'getHeadersConfig'
+        'patch_plan_id' => 'getPatchPlanId'
     ];
 
     /**
@@ -138,7 +138,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
      */
     public function __construct($data = null)
     {
-        $this->container['headers_config'] = isset($data['headers_config']) ? $data['headers_config'] : null;
+        $this->container['patch_plan_id'] = isset($data['patch_plan_id']) ? $data['patch_plan_id'] : null;
     }
 
     /**
@@ -150,6 +150,9 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
     {
         $invalidProperties = [];
 
+        if ($this->container['patch_plan_id'] === null) {
+            $invalidProperties[] = "'patch_plan_id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -166,25 +169,25 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
 
 
     /**
-     * Gets headers_config
+     * Gets patch_plan_id
      *
-     * @return \Volcengine\Waf\Model\HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput
+     * @return string
      */
-    public function getHeadersConfig()
+    public function getPatchPlanId()
     {
-        return $this->container['headers_config'];
+        return $this->container['patch_plan_id'];
     }
 
     /**
-     * Sets headers_config
+     * Sets patch_plan_id
      *
-     * @param \Volcengine\Waf\Model\HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput $headers_config headers_config
+     * @param string $patch_plan_id patch_plan_id
      *
      * @return $this
      */
-    public function setHeadersConfig($headers_config)
+    public function setPatchPlanId($patch_plan_id)
     {
-        $this->container['headers_config'] = $headers_config;
+        $this->container['patch_plan_id'] = $patch_plan_id;
 
         return $this;
     }

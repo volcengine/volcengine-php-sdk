@@ -43,6 +43,7 @@ class InstanceForCertificateGetInstanceListOutput implements ModelInterface, Arr
         'not_before' => 'string',
         'order_brand' => 'string',
         'order_period' => 'int',
+        'order_validity_days' => 'int',
         'project_name' => 'string',
         'san' => 'string[]',
         'source_id' => 'string',
@@ -72,6 +73,7 @@ class InstanceForCertificateGetInstanceListOutput implements ModelInterface, Arr
         'not_before' => null,
         'order_brand' => null,
         'order_period' => 'int32',
+        'order_validity_days' => 'int32',
         'project_name' => null,
         'san' => null,
         'source_id' => null,
@@ -122,6 +124,7 @@ class InstanceForCertificateGetInstanceListOutput implements ModelInterface, Arr
         'not_before' => 'NotBefore',
         'order_brand' => 'OrderBrand',
         'order_period' => 'OrderPeriod',
+        'order_validity_days' => 'OrderValidityDays',
         'project_name' => 'ProjectName',
         'san' => 'San',
         'source_id' => 'SourceId',
@@ -151,6 +154,7 @@ class InstanceForCertificateGetInstanceListOutput implements ModelInterface, Arr
         'not_before' => 'setNotBefore',
         'order_brand' => 'setOrderBrand',
         'order_period' => 'setOrderPeriod',
+        'order_validity_days' => 'setOrderValidityDays',
         'project_name' => 'setProjectName',
         'san' => 'setSan',
         'source_id' => 'setSourceId',
@@ -180,6 +184,7 @@ class InstanceForCertificateGetInstanceListOutput implements ModelInterface, Arr
         'not_before' => 'getNotBefore',
         'order_brand' => 'getOrderBrand',
         'order_period' => 'getOrderPeriod',
+        'order_validity_days' => 'getOrderValidityDays',
         'project_name' => 'getProjectName',
         'san' => 'getSan',
         'source_id' => 'getSourceId',
@@ -253,6 +258,7 @@ class InstanceForCertificateGetInstanceListOutput implements ModelInterface, Arr
         $this->container['not_before'] = isset($data['not_before']) ? $data['not_before'] : null;
         $this->container['order_brand'] = isset($data['order_brand']) ? $data['order_brand'] : null;
         $this->container['order_period'] = isset($data['order_period']) ? $data['order_period'] : null;
+        $this->container['order_validity_days'] = isset($data['order_validity_days']) ? $data['order_validity_days'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['san'] = isset($data['san']) ? $data['san'] : null;
         $this->container['source_id'] = isset($data['source_id']) ? $data['source_id'] : null;
@@ -641,6 +647,30 @@ class InstanceForCertificateGetInstanceListOutput implements ModelInterface, Arr
     public function setOrderPeriod($order_period)
     {
         $this->container['order_period'] = $order_period;
+
+        return $this;
+    }
+
+    /**
+     * Gets order_validity_days
+     *
+     * @return int
+     */
+    public function getOrderValidityDays()
+    {
+        return $this->container['order_validity_days'];
+    }
+
+    /**
+     * Sets order_validity_days
+     *
+     * @param int $order_validity_days order_validity_days
+     *
+     * @return $this
+     */
+    public function setOrderValidityDays($order_validity_days)
+    {
+        $this->container['order_validity_days'] = $order_validity_days;
 
         return $this;
     }

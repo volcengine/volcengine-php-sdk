@@ -31,7 +31,7 @@ class CreateScheduledInstancesRequest implements ModelInterface, ArrayAccess
         'auto_release_at' => 'string',
         'client_token' => 'string',
         'count' => 'int',
-        'cpu_max_frequency' => 'float',
+        'cpu_max_frequency' => 'double',
         'deletion_protection' => 'bool',
         'delivery_type' => 'string',
         'description' => 'string',
@@ -73,7 +73,7 @@ class CreateScheduledInstancesRequest implements ModelInterface, ArrayAccess
         'auto_release_at' => null,
         'client_token' => null,
         'count' => 'int32',
-        'cpu_max_frequency' => 'float',
+        'cpu_max_frequency' => 'double',
         'deletion_protection' => null,
         'delivery_type' => null,
         'description' => null,
@@ -453,7 +453,7 @@ class CreateScheduledInstancesRequest implements ModelInterface, ArrayAccess
     /**
      * Gets cpu_max_frequency
      *
-     * @return float
+     * @return double
      */
     public function getCpuMaxFrequency()
     {
@@ -463,7 +463,7 @@ class CreateScheduledInstancesRequest implements ModelInterface, ArrayAccess
     /**
      * Sets cpu_max_frequency
      *
-     * @param float $cpu_max_frequency cpu_max_frequency
+     * @param double $cpu_max_frequency cpu_max_frequency
      *
      * @return $this
      */

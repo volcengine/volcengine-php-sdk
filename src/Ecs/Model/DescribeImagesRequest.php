@@ -34,6 +34,7 @@ class DescribeImagesRequest implements ModelInterface, ArrayAccess
         'instance_type_id' => 'string',
         'is_lts' => 'bool',
         'is_support_cloud_init' => 'bool',
+        'lifecycle_status' => 'string[]',
         'max_results' => 'int',
         'next_token' => 'string',
         'os_type' => 'string',
@@ -56,6 +57,7 @@ class DescribeImagesRequest implements ModelInterface, ArrayAccess
         'instance_type_id' => null,
         'is_lts' => null,
         'is_support_cloud_init' => null,
+        'lifecycle_status' => null,
         'max_results' => 'int32',
         'next_token' => null,
         'os_type' => null,
@@ -99,6 +101,7 @@ class DescribeImagesRequest implements ModelInterface, ArrayAccess
         'instance_type_id' => 'InstanceTypeId',
         'is_lts' => 'IsLTS',
         'is_support_cloud_init' => 'IsSupportCloudInit',
+        'lifecycle_status' => 'LifecycleStatus',
         'max_results' => 'MaxResults',
         'next_token' => 'NextToken',
         'os_type' => 'OsType',
@@ -121,6 +124,7 @@ class DescribeImagesRequest implements ModelInterface, ArrayAccess
         'instance_type_id' => 'setInstanceTypeId',
         'is_lts' => 'setIsLts',
         'is_support_cloud_init' => 'setIsSupportCloudInit',
+        'lifecycle_status' => 'setLifecycleStatus',
         'max_results' => 'setMaxResults',
         'next_token' => 'setNextToken',
         'os_type' => 'setOsType',
@@ -143,6 +147,7 @@ class DescribeImagesRequest implements ModelInterface, ArrayAccess
         'instance_type_id' => 'getInstanceTypeId',
         'is_lts' => 'getIsLts',
         'is_support_cloud_init' => 'getIsSupportCloudInit',
+        'lifecycle_status' => 'getLifecycleStatus',
         'max_results' => 'getMaxResults',
         'next_token' => 'getNextToken',
         'os_type' => 'getOsType',
@@ -209,6 +214,7 @@ class DescribeImagesRequest implements ModelInterface, ArrayAccess
         $this->container['instance_type_id'] = isset($data['instance_type_id']) ? $data['instance_type_id'] : null;
         $this->container['is_lts'] = isset($data['is_lts']) ? $data['is_lts'] : null;
         $this->container['is_support_cloud_init'] = isset($data['is_support_cloud_init']) ? $data['is_support_cloud_init'] : null;
+        $this->container['lifecycle_status'] = isset($data['lifecycle_status']) ? $data['lifecycle_status'] : null;
         $this->container['max_results'] = isset($data['max_results']) ? $data['max_results'] : null;
         $this->container['next_token'] = isset($data['next_token']) ? $data['next_token'] : null;
         $this->container['os_type'] = isset($data['os_type']) ? $data['os_type'] : null;
@@ -383,6 +389,30 @@ class DescribeImagesRequest implements ModelInterface, ArrayAccess
     public function setIsSupportCloudInit($is_support_cloud_init)
     {
         $this->container['is_support_cloud_init'] = $is_support_cloud_init;
+
+        return $this;
+    }
+
+    /**
+     * Gets lifecycle_status
+     *
+     * @return string[]
+     */
+    public function getLifecycleStatus()
+    {
+        return $this->container['lifecycle_status'];
+    }
+
+    /**
+     * Sets lifecycle_status
+     *
+     * @param string[] $lifecycle_status lifecycle_status
+     *
+     * @return $this
+     */
+    public function setLifecycleStatus($lifecycle_status)
+    {
+        $this->container['lifecycle_status'] = $lifecycle_status;
 
         return $this;
     }

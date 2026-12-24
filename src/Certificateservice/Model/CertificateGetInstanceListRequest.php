@@ -40,6 +40,7 @@ class CertificateGetInstanceListRequest implements ModelInterface, ArrayAccess
         'page_size' => 'int',
         'project_name' => 'string',
         'status' => 'string[]',
+        'subscription_id' => 'string',
         'tag' => 'string',
         'tag_filters' => '\Volcengine\Certificateservice\Model\TagFilterForCertificateGetInstanceListInput[]'
     ];
@@ -62,6 +63,7 @@ class CertificateGetInstanceListRequest implements ModelInterface, ArrayAccess
         'page_size' => 'int32',
         'project_name' => null,
         'status' => null,
+        'subscription_id' => null,
         'tag' => null,
         'tag_filters' => null
     ];
@@ -105,6 +107,7 @@ class CertificateGetInstanceListRequest implements ModelInterface, ArrayAccess
         'page_size' => 'PageSize',
         'project_name' => 'ProjectName',
         'status' => 'Status',
+        'subscription_id' => 'SubscriptionId',
         'tag' => 'Tag',
         'tag_filters' => 'TagFilters'
     ];
@@ -127,6 +130,7 @@ class CertificateGetInstanceListRequest implements ModelInterface, ArrayAccess
         'page_size' => 'setPageSize',
         'project_name' => 'setProjectName',
         'status' => 'setStatus',
+        'subscription_id' => 'setSubscriptionId',
         'tag' => 'setTag',
         'tag_filters' => 'setTagFilters'
     ];
@@ -149,6 +153,7 @@ class CertificateGetInstanceListRequest implements ModelInterface, ArrayAccess
         'page_size' => 'getPageSize',
         'project_name' => 'getProjectName',
         'status' => 'getStatus',
+        'subscription_id' => 'getSubscriptionId',
         'tag' => 'getTag',
         'tag_filters' => 'getTagFilters'
     ];
@@ -263,6 +268,7 @@ class CertificateGetInstanceListRequest implements ModelInterface, ArrayAccess
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
+        $this->container['subscription_id'] = isset($data['subscription_id']) ? $data['subscription_id'] : null;
         $this->container['tag'] = isset($data['tag']) ? $data['tag'] : null;
         $this->container['tag_filters'] = isset($data['tag_filters']) ? $data['tag_filters'] : null;
     }
@@ -601,6 +607,30 @@ class CertificateGetInstanceListRequest implements ModelInterface, ArrayAccess
             );
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets subscription_id
+     *
+     * @return string
+     */
+    public function getSubscriptionId()
+    {
+        return $this->container['subscription_id'];
+    }
+
+    /**
+     * Sets subscription_id
+     *
+     * @param string $subscription_id subscription_id
+     *
+     * @return $this
+     */
+    public function setSubscriptionId($subscription_id)
+    {
+        $this->container['subscription_id'] = $subscription_id;
 
         return $this;
     }

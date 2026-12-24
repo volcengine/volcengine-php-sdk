@@ -32,7 +32,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest implements ModelInterface, Array
         'project_follow' => 'int',
         'project_name' => 'string',
         'tls_enable' => 'int',
-        'tls_field_config' => '\Volcengine\Waf\Model\TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput',
+        'tls_fields_config' => '\Volcengine\Waf\Model\TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput',
         'waf_instance_id' => 'string'
     ];
 
@@ -46,7 +46,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest implements ModelInterface, Array
         'project_follow' => 'int32',
         'project_name' => null,
         'tls_enable' => 'int32',
-        'tls_field_config' => null,
+        'tls_fields_config' => null,
         'waf_instance_id' => null
     ];
 
@@ -81,7 +81,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest implements ModelInterface, Array
         'project_follow' => 'ProjectFollow',
         'project_name' => 'ProjectName',
         'tls_enable' => 'TLSEnable',
-        'tls_field_config' => 'TLSFieldConfig',
+        'tls_fields_config' => 'TLSFieldsConfig',
         'waf_instance_id' => 'WAFInstanceID'
     ];
 
@@ -95,7 +95,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest implements ModelInterface, Array
         'project_follow' => 'setProjectFollow',
         'project_name' => 'setProjectName',
         'tls_enable' => 'setTlsEnable',
-        'tls_field_config' => 'setTlsFieldConfig',
+        'tls_fields_config' => 'setTlsFieldsConfig',
         'waf_instance_id' => 'setWafInstanceId'
     ];
 
@@ -109,7 +109,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest implements ModelInterface, Array
         'project_follow' => 'getProjectFollow',
         'project_name' => 'getProjectName',
         'tls_enable' => 'getTlsEnable',
-        'tls_field_config' => 'getTlsFieldConfig',
+        'tls_fields_config' => 'getTlsFieldsConfig',
         'waf_instance_id' => 'getWafInstanceId'
     ];
 
@@ -167,7 +167,7 @@ class CreateVolcWafServicesByBytePlusCDNRequest implements ModelInterface, Array
         $this->container['project_follow'] = isset($data['project_follow']) ? $data['project_follow'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['tls_enable'] = isset($data['tls_enable']) ? $data['tls_enable'] : null;
-        $this->container['tls_field_config'] = isset($data['tls_field_config']) ? $data['tls_field_config'] : null;
+        $this->container['tls_fields_config'] = isset($data['tls_fields_config']) ? $data['tls_fields_config'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
     }
 
@@ -292,25 +292,25 @@ class CreateVolcWafServicesByBytePlusCDNRequest implements ModelInterface, Array
     }
 
     /**
-     * Gets tls_field_config
+     * Gets tls_fields_config
      *
-     * @return \Volcengine\Waf\Model\TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput
+     * @return \Volcengine\Waf\Model\TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput
      */
-    public function getTlsFieldConfig()
+    public function getTlsFieldsConfig()
     {
-        return $this->container['tls_field_config'];
+        return $this->container['tls_fields_config'];
     }
 
     /**
-     * Sets tls_field_config
+     * Sets tls_fields_config
      *
-     * @param \Volcengine\Waf\Model\TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput $tls_field_config tls_field_config
+     * @param \Volcengine\Waf\Model\TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput $tls_fields_config tls_fields_config
      *
      * @return $this
      */
-    public function setTlsFieldConfig($tls_field_config)
+    public function setTlsFieldsConfig($tls_fields_config)
     {
-        $this->container['tls_field_config'] = $tls_field_config;
+        $this->container['tls_fields_config'] = $tls_fields_config;
 
         return $this;
     }

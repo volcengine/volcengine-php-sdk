@@ -30,8 +30,8 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'created_at' => 'int',
         'items' => '\Volcengine\Insight\Model\ItemForRefreshPostEngagementOutput[]',
+        'not_submitted_count' => 'int',
         'refresh_id' => 'string',
-        'skipped_count' => 'int',
         'submitted_count' => 'int',
         'total_count' => 'int'
     ];
@@ -44,8 +44,8 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'created_at' => 'int64',
         'items' => null,
+        'not_submitted_count' => 'int32',
         'refresh_id' => null,
-        'skipped_count' => 'int32',
         'submitted_count' => 'int32',
         'total_count' => 'int32'
     ];
@@ -79,8 +79,8 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'created_at' => 'CreatedAt',
         'items' => 'Items',
+        'not_submitted_count' => 'NotSubmittedCount',
         'refresh_id' => 'RefreshID',
-        'skipped_count' => 'SkippedCount',
         'submitted_count' => 'SubmittedCount',
         'total_count' => 'TotalCount'
     ];
@@ -93,8 +93,8 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     protected static $setters = [
         'created_at' => 'setCreatedAt',
         'items' => 'setItems',
+        'not_submitted_count' => 'setNotSubmittedCount',
         'refresh_id' => 'setRefreshId',
-        'skipped_count' => 'setSkippedCount',
         'submitted_count' => 'setSubmittedCount',
         'total_count' => 'setTotalCount'
     ];
@@ -107,8 +107,8 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     protected static $getters = [
         'created_at' => 'getCreatedAt',
         'items' => 'getItems',
+        'not_submitted_count' => 'getNotSubmittedCount',
         'refresh_id' => 'getRefreshId',
-        'skipped_count' => 'getSkippedCount',
         'submitted_count' => 'getSubmittedCount',
         'total_count' => 'getTotalCount'
     ];
@@ -165,8 +165,8 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     {
         $this->container['created_at'] = isset($data['created_at']) ? $data['created_at'] : null;
         $this->container['items'] = isset($data['items']) ? $data['items'] : null;
+        $this->container['not_submitted_count'] = isset($data['not_submitted_count']) ? $data['not_submitted_count'] : null;
         $this->container['refresh_id'] = isset($data['refresh_id']) ? $data['refresh_id'] : null;
-        $this->container['skipped_count'] = isset($data['skipped_count']) ? $data['skipped_count'] : null;
         $this->container['submitted_count'] = isset($data['submitted_count']) ? $data['submitted_count'] : null;
         $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
     }
@@ -244,6 +244,30 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets not_submitted_count
+     *
+     * @return int
+     */
+    public function getNotSubmittedCount()
+    {
+        return $this->container['not_submitted_count'];
+    }
+
+    /**
+     * Sets not_submitted_count
+     *
+     * @param int $not_submitted_count not_submitted_count
+     *
+     * @return $this
+     */
+    public function setNotSubmittedCount($not_submitted_count)
+    {
+        $this->container['not_submitted_count'] = $not_submitted_count;
+
+        return $this;
+    }
+
+    /**
      * Gets refresh_id
      *
      * @return string
@@ -263,30 +287,6 @@ class RefreshPostEngagementResponse implements ModelInterface, ArrayAccess
     public function setRefreshId($refresh_id)
     {
         $this->container['refresh_id'] = $refresh_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets skipped_count
-     *
-     * @return int
-     */
-    public function getSkippedCount()
-    {
-        return $this->container['skipped_count'];
-    }
-
-    /**
-     * Sets skipped_count
-     *
-     * @param int $skipped_count skipped_count
-     *
-     * @return $this
-     */
-    public function setSkippedCount($skipped_count)
-    {
-        $this->container['skipped_count'] = $skipped_count;
 
         return $this;
     }

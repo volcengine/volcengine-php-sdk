@@ -47,7 +47,7 @@ class CreateLaunchTemplateVersionRequest implements ModelInterface, ArrayAccess
         'project_name' => 'string',
         'scheduled_instance' => '\Volcengine\Ecs\Model\ScheduledInstanceForCreateLaunchTemplateVersionInput',
         'security_enhancement_strategy' => 'string',
-        'spot_price_limit' => 'float',
+        'spot_price_limit' => 'double',
         'spot_strategy' => 'string',
         'suffix_index' => 'int',
         'tags' => '\Volcengine\Ecs\Model\TagForCreateLaunchTemplateVersionInput[]',
@@ -84,7 +84,7 @@ class CreateLaunchTemplateVersionRequest implements ModelInterface, ArrayAccess
         'project_name' => null,
         'scheduled_instance' => null,
         'security_enhancement_strategy' => null,
-        'spot_price_limit' => 'float',
+        'spot_price_limit' => 'double',
         'spot_strategy' => null,
         'suffix_index' => 'int32',
         'tags' => null,
@@ -792,7 +792,7 @@ class CreateLaunchTemplateVersionRequest implements ModelInterface, ArrayAccess
     /**
      * Gets spot_price_limit
      *
-     * @return float
+     * @return double
      */
     public function getSpotPriceLimit()
     {
@@ -802,7 +802,7 @@ class CreateLaunchTemplateVersionRequest implements ModelInterface, ArrayAccess
     /**
      * Sets spot_price_limit
      *
-     * @param float $spot_price_limit spot_price_limit
+     * @param double $spot_price_limit spot_price_limit
      *
      * @return $this
      */

@@ -28,10 +28,10 @@ class ProcessorForDescribeInstanceTypesOutput implements ModelInterface, ArrayAc
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'base_frequency' => 'float',
+        'base_frequency' => 'double',
         'cpus' => 'int',
         'model' => 'string',
-        'turbo_frequency' => 'float'
+        'turbo_frequency' => 'double'
     ];
 
     /**
@@ -40,10 +40,10 @@ class ProcessorForDescribeInstanceTypesOutput implements ModelInterface, ArrayAc
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'base_frequency' => 'float',
+        'base_frequency' => 'double',
         'cpus' => 'int32',
         'model' => null,
-        'turbo_frequency' => 'float'
+        'turbo_frequency' => 'double'
     ];
 
     /**
@@ -186,7 +186,7 @@ class ProcessorForDescribeInstanceTypesOutput implements ModelInterface, ArrayAc
     /**
      * Gets base_frequency
      *
-     * @return float
+     * @return double
      */
     public function getBaseFrequency()
     {
@@ -196,7 +196,7 @@ class ProcessorForDescribeInstanceTypesOutput implements ModelInterface, ArrayAc
     /**
      * Sets base_frequency
      *
-     * @param float $base_frequency base_frequency
+     * @param double $base_frequency base_frequency
      *
      * @return $this
      */
@@ -258,7 +258,7 @@ class ProcessorForDescribeInstanceTypesOutput implements ModelInterface, ArrayAc
     /**
      * Gets turbo_frequency
      *
-     * @return float
+     * @return double
      */
     public function getTurboFrequency()
     {
@@ -268,7 +268,7 @@ class ProcessorForDescribeInstanceTypesOutput implements ModelInterface, ArrayAc
     /**
      * Sets turbo_frequency
      *
-     * @param float $turbo_frequency turbo_frequency
+     * @param double $turbo_frequency turbo_frequency
      *
      * @return $this
      */

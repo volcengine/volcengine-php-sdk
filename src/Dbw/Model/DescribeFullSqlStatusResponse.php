@@ -28,7 +28,16 @@ class DescribeFullSqlStatusResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        
+        'archive_storage_days' => 'int',
+        'business_status' => 'string',
+        'cold_storage_days' => 'int',
+        'custom_storage_sql_methods' => 'string[]',
+        'detail_status' => 'string',
+        'hot_storage_days' => 'int',
+        'instance_id' => 'string',
+        'instance_status' => 'string',
+        'sql_analysis_fun_status' => 'string',
+        'sql_retention_day' => 'int'
     ];
 
     /**
@@ -37,7 +46,16 @@ class DescribeFullSqlStatusResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        
+        'archive_storage_days' => 'int32',
+        'business_status' => null,
+        'cold_storage_days' => 'int32',
+        'custom_storage_sql_methods' => null,
+        'detail_status' => null,
+        'hot_storage_days' => 'int32',
+        'instance_id' => null,
+        'instance_status' => null,
+        'sql_analysis_fun_status' => null,
+        'sql_retention_day' => 'int32'
     ];
 
     /**
@@ -67,7 +85,16 @@ class DescribeFullSqlStatusResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        
+        'archive_storage_days' => 'ArchiveStorageDays',
+        'business_status' => 'BusinessStatus',
+        'cold_storage_days' => 'ColdStorageDays',
+        'custom_storage_sql_methods' => 'CustomStorageSqlMethods',
+        'detail_status' => 'DetailStatus',
+        'hot_storage_days' => 'HotStorageDays',
+        'instance_id' => 'InstanceID',
+        'instance_status' => 'InstanceStatus',
+        'sql_analysis_fun_status' => 'SqlAnalysisFunStatus',
+        'sql_retention_day' => 'SqlRetentionDay'
     ];
 
     /**
@@ -76,7 +103,16 @@ class DescribeFullSqlStatusResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        
+        'archive_storage_days' => 'setArchiveStorageDays',
+        'business_status' => 'setBusinessStatus',
+        'cold_storage_days' => 'setColdStorageDays',
+        'custom_storage_sql_methods' => 'setCustomStorageSqlMethods',
+        'detail_status' => 'setDetailStatus',
+        'hot_storage_days' => 'setHotStorageDays',
+        'instance_id' => 'setInstanceId',
+        'instance_status' => 'setInstanceStatus',
+        'sql_analysis_fun_status' => 'setSqlAnalysisFunStatus',
+        'sql_retention_day' => 'setSqlRetentionDay'
     ];
 
     /**
@@ -85,7 +121,16 @@ class DescribeFullSqlStatusResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        
+        'archive_storage_days' => 'getArchiveStorageDays',
+        'business_status' => 'getBusinessStatus',
+        'cold_storage_days' => 'getColdStorageDays',
+        'custom_storage_sql_methods' => 'getCustomStorageSqlMethods',
+        'detail_status' => 'getDetailStatus',
+        'hot_storage_days' => 'getHotStorageDays',
+        'instance_id' => 'getInstanceId',
+        'instance_status' => 'getInstanceStatus',
+        'sql_analysis_fun_status' => 'getSqlAnalysisFunStatus',
+        'sql_retention_day' => 'getSqlRetentionDay'
     ];
 
     /**
@@ -138,6 +183,16 @@ class DescribeFullSqlStatusResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['archive_storage_days'] = isset($data['archive_storage_days']) ? $data['archive_storage_days'] : null;
+        $this->container['business_status'] = isset($data['business_status']) ? $data['business_status'] : null;
+        $this->container['cold_storage_days'] = isset($data['cold_storage_days']) ? $data['cold_storage_days'] : null;
+        $this->container['custom_storage_sql_methods'] = isset($data['custom_storage_sql_methods']) ? $data['custom_storage_sql_methods'] : null;
+        $this->container['detail_status'] = isset($data['detail_status']) ? $data['detail_status'] : null;
+        $this->container['hot_storage_days'] = isset($data['hot_storage_days']) ? $data['hot_storage_days'] : null;
+        $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
+        $this->container['instance_status'] = isset($data['instance_status']) ? $data['instance_status'] : null;
+        $this->container['sql_analysis_fun_status'] = isset($data['sql_analysis_fun_status']) ? $data['sql_analysis_fun_status'] : null;
+        $this->container['sql_retention_day'] = isset($data['sql_retention_day']) ? $data['sql_retention_day'] : null;
     }
 
     /**
@@ -163,6 +218,246 @@ class DescribeFullSqlStatusResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets archive_storage_days
+     *
+     * @return int
+     */
+    public function getArchiveStorageDays()
+    {
+        return $this->container['archive_storage_days'];
+    }
+
+    /**
+     * Sets archive_storage_days
+     *
+     * @param int $archive_storage_days archive_storage_days
+     *
+     * @return $this
+     */
+    public function setArchiveStorageDays($archive_storage_days)
+    {
+        $this->container['archive_storage_days'] = $archive_storage_days;
+
+        return $this;
+    }
+
+    /**
+     * Gets business_status
+     *
+     * @return string
+     */
+    public function getBusinessStatus()
+    {
+        return $this->container['business_status'];
+    }
+
+    /**
+     * Sets business_status
+     *
+     * @param string $business_status business_status
+     *
+     * @return $this
+     */
+    public function setBusinessStatus($business_status)
+    {
+        $this->container['business_status'] = $business_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets cold_storage_days
+     *
+     * @return int
+     */
+    public function getColdStorageDays()
+    {
+        return $this->container['cold_storage_days'];
+    }
+
+    /**
+     * Sets cold_storage_days
+     *
+     * @param int $cold_storage_days cold_storage_days
+     *
+     * @return $this
+     */
+    public function setColdStorageDays($cold_storage_days)
+    {
+        $this->container['cold_storage_days'] = $cold_storage_days;
+
+        return $this;
+    }
+
+    /**
+     * Gets custom_storage_sql_methods
+     *
+     * @return string[]
+     */
+    public function getCustomStorageSqlMethods()
+    {
+        return $this->container['custom_storage_sql_methods'];
+    }
+
+    /**
+     * Sets custom_storage_sql_methods
+     *
+     * @param string[] $custom_storage_sql_methods custom_storage_sql_methods
+     *
+     * @return $this
+     */
+    public function setCustomStorageSqlMethods($custom_storage_sql_methods)
+    {
+        $this->container['custom_storage_sql_methods'] = $custom_storage_sql_methods;
+
+        return $this;
+    }
+
+    /**
+     * Gets detail_status
+     *
+     * @return string
+     */
+    public function getDetailStatus()
+    {
+        return $this->container['detail_status'];
+    }
+
+    /**
+     * Sets detail_status
+     *
+     * @param string $detail_status detail_status
+     *
+     * @return $this
+     */
+    public function setDetailStatus($detail_status)
+    {
+        $this->container['detail_status'] = $detail_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets hot_storage_days
+     *
+     * @return int
+     */
+    public function getHotStorageDays()
+    {
+        return $this->container['hot_storage_days'];
+    }
+
+    /**
+     * Sets hot_storage_days
+     *
+     * @param int $hot_storage_days hot_storage_days
+     *
+     * @return $this
+     */
+    public function setHotStorageDays($hot_storage_days)
+    {
+        $this->container['hot_storage_days'] = $hot_storage_days;
+
+        return $this;
+    }
+
+    /**
+     * Gets instance_id
+     *
+     * @return string
+     */
+    public function getInstanceId()
+    {
+        return $this->container['instance_id'];
+    }
+
+    /**
+     * Sets instance_id
+     *
+     * @param string $instance_id instance_id
+     *
+     * @return $this
+     */
+    public function setInstanceId($instance_id)
+    {
+        $this->container['instance_id'] = $instance_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets instance_status
+     *
+     * @return string
+     */
+    public function getInstanceStatus()
+    {
+        return $this->container['instance_status'];
+    }
+
+    /**
+     * Sets instance_status
+     *
+     * @param string $instance_status instance_status
+     *
+     * @return $this
+     */
+    public function setInstanceStatus($instance_status)
+    {
+        $this->container['instance_status'] = $instance_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets sql_analysis_fun_status
+     *
+     * @return string
+     */
+    public function getSqlAnalysisFunStatus()
+    {
+        return $this->container['sql_analysis_fun_status'];
+    }
+
+    /**
+     * Sets sql_analysis_fun_status
+     *
+     * @param string $sql_analysis_fun_status sql_analysis_fun_status
+     *
+     * @return $this
+     */
+    public function setSqlAnalysisFunStatus($sql_analysis_fun_status)
+    {
+        $this->container['sql_analysis_fun_status'] = $sql_analysis_fun_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets sql_retention_day
+     *
+     * @return int
+     */
+    public function getSqlRetentionDay()
+    {
+        return $this->container['sql_retention_day'];
+    }
+
+    /**
+     * Sets sql_retention_day
+     *
+     * @param int $sql_retention_day sql_retention_day
+     *
+     * @return $this
+     */
+    public function setSqlRetentionDay($sql_retention_day)
+    {
+        $this->container['sql_retention_day'] = $sql_retention_day;
+
+        return $this;
+    }
     /**
      * Returns true if offset exists. False otherwise.
      *

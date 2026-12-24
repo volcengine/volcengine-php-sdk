@@ -28,7 +28,12 @@ class DescribeSqlAuditStatusResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        
+        'business_status' => 'string',
+        'capabilities_flags' => '\Volcengine\Dbw\Model\CapabilitiesFlagsForDescribeSqlAuditStatusOutput',
+        'instance_id' => 'string',
+        'instance_status' => 'string',
+        'sql_analysis_fun_status' => 'string',
+        'func_status' => 'string'
     ];
 
     /**
@@ -37,7 +42,12 @@ class DescribeSqlAuditStatusResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        
+        'business_status' => null,
+        'capabilities_flags' => null,
+        'instance_id' => null,
+        'instance_status' => null,
+        'sql_analysis_fun_status' => null,
+        'func_status' => null
     ];
 
     /**
@@ -67,7 +77,12 @@ class DescribeSqlAuditStatusResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        
+        'business_status' => 'BusinessStatus',
+        'capabilities_flags' => 'CapabilitiesFlags',
+        'instance_id' => 'InstanceID',
+        'instance_status' => 'InstanceStatus',
+        'sql_analysis_fun_status' => 'SqlAnalysisFunStatus',
+        'func_status' => 'funcStatus'
     ];
 
     /**
@@ -76,7 +91,12 @@ class DescribeSqlAuditStatusResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        
+        'business_status' => 'setBusinessStatus',
+        'capabilities_flags' => 'setCapabilitiesFlags',
+        'instance_id' => 'setInstanceId',
+        'instance_status' => 'setInstanceStatus',
+        'sql_analysis_fun_status' => 'setSqlAnalysisFunStatus',
+        'func_status' => 'setFuncStatus'
     ];
 
     /**
@@ -85,7 +105,12 @@ class DescribeSqlAuditStatusResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        
+        'business_status' => 'getBusinessStatus',
+        'capabilities_flags' => 'getCapabilitiesFlags',
+        'instance_id' => 'getInstanceId',
+        'instance_status' => 'getInstanceStatus',
+        'sql_analysis_fun_status' => 'getSqlAnalysisFunStatus',
+        'func_status' => 'getFuncStatus'
     ];
 
     /**
@@ -138,6 +163,12 @@ class DescribeSqlAuditStatusResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['business_status'] = isset($data['business_status']) ? $data['business_status'] : null;
+        $this->container['capabilities_flags'] = isset($data['capabilities_flags']) ? $data['capabilities_flags'] : null;
+        $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
+        $this->container['instance_status'] = isset($data['instance_status']) ? $data['instance_status'] : null;
+        $this->container['sql_analysis_fun_status'] = isset($data['sql_analysis_fun_status']) ? $data['sql_analysis_fun_status'] : null;
+        $this->container['func_status'] = isset($data['func_status']) ? $data['func_status'] : null;
     }
 
     /**
@@ -163,6 +194,150 @@ class DescribeSqlAuditStatusResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets business_status
+     *
+     * @return string
+     */
+    public function getBusinessStatus()
+    {
+        return $this->container['business_status'];
+    }
+
+    /**
+     * Sets business_status
+     *
+     * @param string $business_status business_status
+     *
+     * @return $this
+     */
+    public function setBusinessStatus($business_status)
+    {
+        $this->container['business_status'] = $business_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets capabilities_flags
+     *
+     * @return \Volcengine\Dbw\Model\CapabilitiesFlagsForDescribeSqlAuditStatusOutput
+     */
+    public function getCapabilitiesFlags()
+    {
+        return $this->container['capabilities_flags'];
+    }
+
+    /**
+     * Sets capabilities_flags
+     *
+     * @param \Volcengine\Dbw\Model\CapabilitiesFlagsForDescribeSqlAuditStatusOutput $capabilities_flags capabilities_flags
+     *
+     * @return $this
+     */
+    public function setCapabilitiesFlags($capabilities_flags)
+    {
+        $this->container['capabilities_flags'] = $capabilities_flags;
+
+        return $this;
+    }
+
+    /**
+     * Gets instance_id
+     *
+     * @return string
+     */
+    public function getInstanceId()
+    {
+        return $this->container['instance_id'];
+    }
+
+    /**
+     * Sets instance_id
+     *
+     * @param string $instance_id instance_id
+     *
+     * @return $this
+     */
+    public function setInstanceId($instance_id)
+    {
+        $this->container['instance_id'] = $instance_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets instance_status
+     *
+     * @return string
+     */
+    public function getInstanceStatus()
+    {
+        return $this->container['instance_status'];
+    }
+
+    /**
+     * Sets instance_status
+     *
+     * @param string $instance_status instance_status
+     *
+     * @return $this
+     */
+    public function setInstanceStatus($instance_status)
+    {
+        $this->container['instance_status'] = $instance_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets sql_analysis_fun_status
+     *
+     * @return string
+     */
+    public function getSqlAnalysisFunStatus()
+    {
+        return $this->container['sql_analysis_fun_status'];
+    }
+
+    /**
+     * Sets sql_analysis_fun_status
+     *
+     * @param string $sql_analysis_fun_status sql_analysis_fun_status
+     *
+     * @return $this
+     */
+    public function setSqlAnalysisFunStatus($sql_analysis_fun_status)
+    {
+        $this->container['sql_analysis_fun_status'] = $sql_analysis_fun_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets func_status
+     *
+     * @return string
+     */
+    public function getFuncStatus()
+    {
+        return $this->container['func_status'];
+    }
+
+    /**
+     * Sets func_status
+     *
+     * @param string $func_status func_status
+     *
+     * @return $this
+     */
+    public function setFuncStatus($func_status)
+    {
+        $this->container['func_status'] = $func_status;
+
+        return $this;
+    }
     /**
      * Returns true if offset exists. False otherwise.
      *

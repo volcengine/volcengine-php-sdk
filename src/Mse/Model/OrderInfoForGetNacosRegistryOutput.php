@@ -32,6 +32,7 @@ class OrderInfoForGetNacosRegistryOutput implements ModelInterface, ArrayAccess
         'charge_type' => 'string',
         'expired_time' => 'string',
         'instance_nos' => 'string',
+        'renew_type' => 'int',
         'status' => 'string'
     ];
 
@@ -45,6 +46,7 @@ class OrderInfoForGetNacosRegistryOutput implements ModelInterface, ArrayAccess
         'charge_type' => null,
         'expired_time' => null,
         'instance_nos' => null,
+        'renew_type' => 'int32',
         'status' => null
     ];
 
@@ -79,6 +81,7 @@ class OrderInfoForGetNacosRegistryOutput implements ModelInterface, ArrayAccess
         'charge_type' => 'ChargeType',
         'expired_time' => 'ExpiredTime',
         'instance_nos' => 'InstanceNos',
+        'renew_type' => 'RenewType',
         'status' => 'Status'
     ];
 
@@ -92,6 +95,7 @@ class OrderInfoForGetNacosRegistryOutput implements ModelInterface, ArrayAccess
         'charge_type' => 'setChargeType',
         'expired_time' => 'setExpiredTime',
         'instance_nos' => 'setInstanceNos',
+        'renew_type' => 'setRenewType',
         'status' => 'setStatus'
     ];
 
@@ -105,6 +109,7 @@ class OrderInfoForGetNacosRegistryOutput implements ModelInterface, ArrayAccess
         'charge_type' => 'getChargeType',
         'expired_time' => 'getExpiredTime',
         'instance_nos' => 'getInstanceNos',
+        'renew_type' => 'getRenewType',
         'status' => 'getStatus'
     ];
 
@@ -162,6 +167,7 @@ class OrderInfoForGetNacosRegistryOutput implements ModelInterface, ArrayAccess
         $this->container['charge_type'] = isset($data['charge_type']) ? $data['charge_type'] : null;
         $this->container['expired_time'] = isset($data['expired_time']) ? $data['expired_time'] : null;
         $this->container['instance_nos'] = isset($data['instance_nos']) ? $data['instance_nos'] : null;
+        $this->container['renew_type'] = isset($data['renew_type']) ? $data['renew_type'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
     }
 
@@ -281,6 +287,30 @@ class OrderInfoForGetNacosRegistryOutput implements ModelInterface, ArrayAccess
     public function setInstanceNos($instance_nos)
     {
         $this->container['instance_nos'] = $instance_nos;
+
+        return $this;
+    }
+
+    /**
+     * Gets renew_type
+     *
+     * @return int
+     */
+    public function getRenewType()
+    {
+        return $this->container['renew_type'];
+    }
+
+    /**
+     * Sets renew_type
+     *
+     * @param int $renew_type renew_type
+     *
+     * @return $this
+     */
+    public function setRenewType($renew_type)
+    {
+        $this->container['renew_type'] = $renew_type;
 
         return $this;
     }

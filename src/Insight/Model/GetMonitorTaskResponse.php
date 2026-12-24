@@ -36,7 +36,7 @@ class GetMonitorTaskResponse implements ModelInterface, ArrayAccess
         'source' => 'string',
         'task_id' => 'int',
         'task_status' => 'int',
-        'version' => 'string'
+        'version_info' => 'string'
     ];
 
     /**
@@ -53,7 +53,7 @@ class GetMonitorTaskResponse implements ModelInterface, ArrayAccess
         'source' => null,
         'task_id' => 'int64',
         'task_status' => 'int32',
-        'version' => null
+        'version_info' => null
     ];
 
     /**
@@ -91,7 +91,7 @@ class GetMonitorTaskResponse implements ModelInterface, ArrayAccess
         'source' => 'Source',
         'task_id' => 'TaskID',
         'task_status' => 'TaskStatus',
-        'version' => 'Version'
+        'version_info' => 'versionInfo'
     ];
 
     /**
@@ -108,7 +108,7 @@ class GetMonitorTaskResponse implements ModelInterface, ArrayAccess
         'source' => 'setSource',
         'task_id' => 'setTaskId',
         'task_status' => 'setTaskStatus',
-        'version' => 'setVersion'
+        'version_info' => 'setVersionInfo'
     ];
 
     /**
@@ -125,7 +125,7 @@ class GetMonitorTaskResponse implements ModelInterface, ArrayAccess
         'source' => 'getSource',
         'task_id' => 'getTaskId',
         'task_status' => 'getTaskStatus',
-        'version' => 'getVersion'
+        'version_info' => 'getVersionInfo'
     ];
 
     /**
@@ -186,7 +186,7 @@ class GetMonitorTaskResponse implements ModelInterface, ArrayAccess
         $this->container['source'] = isset($data['source']) ? $data['source'] : null;
         $this->container['task_id'] = isset($data['task_id']) ? $data['task_id'] : null;
         $this->container['task_status'] = isset($data['task_status']) ? $data['task_status'] : null;
-        $this->container['version'] = isset($data['version']) ? $data['version'] : null;
+        $this->container['version_info'] = isset($data['version_info']) ? $data['version_info'] : null;
     }
 
     /**
@@ -406,25 +406,25 @@ class GetMonitorTaskResponse implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets version
+     * Gets version_info
      *
      * @return string
      */
-    public function getVersion()
+    public function getVersionInfo()
     {
-        return $this->container['version'];
+        return $this->container['version_info'];
     }
 
     /**
-     * Sets version
+     * Sets version_info
      *
-     * @param string $version version
+     * @param string $version_info version_info
      *
      * @return $this
      */
-    public function setVersion($version)
+    public function setVersionInfo($version_info)
     {
-        $this->container['version'] = $version;
+        $this->container['version_info'] = $version_info;
 
         return $this;
     }

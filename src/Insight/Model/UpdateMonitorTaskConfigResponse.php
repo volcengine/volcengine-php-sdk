@@ -30,7 +30,7 @@ class UpdateMonitorTaskConfigResponse implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'modify_at' => 'int',
         'task_id' => 'int',
-        'version' => 'string'
+        'version_info' => 'string'
     ];
 
     /**
@@ -41,7 +41,7 @@ class UpdateMonitorTaskConfigResponse implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'modify_at' => 'int64',
         'task_id' => 'int64',
-        'version' => null
+        'version_info' => null
     ];
 
     /**
@@ -73,7 +73,7 @@ class UpdateMonitorTaskConfigResponse implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'modify_at' => 'ModifyAt',
         'task_id' => 'TaskID',
-        'version' => 'Version'
+        'version_info' => 'versionInfo'
     ];
 
     /**
@@ -84,7 +84,7 @@ class UpdateMonitorTaskConfigResponse implements ModelInterface, ArrayAccess
     protected static $setters = [
         'modify_at' => 'setModifyAt',
         'task_id' => 'setTaskId',
-        'version' => 'setVersion'
+        'version_info' => 'setVersionInfo'
     ];
 
     /**
@@ -95,7 +95,7 @@ class UpdateMonitorTaskConfigResponse implements ModelInterface, ArrayAccess
     protected static $getters = [
         'modify_at' => 'getModifyAt',
         'task_id' => 'getTaskId',
-        'version' => 'getVersion'
+        'version_info' => 'getVersionInfo'
     ];
 
     /**
@@ -150,7 +150,7 @@ class UpdateMonitorTaskConfigResponse implements ModelInterface, ArrayAccess
     {
         $this->container['modify_at'] = isset($data['modify_at']) ? $data['modify_at'] : null;
         $this->container['task_id'] = isset($data['task_id']) ? $data['task_id'] : null;
-        $this->container['version'] = isset($data['version']) ? $data['version'] : null;
+        $this->container['version_info'] = isset($data['version_info']) ? $data['version_info'] : null;
     }
 
     /**
@@ -226,25 +226,25 @@ class UpdateMonitorTaskConfigResponse implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets version
+     * Gets version_info
      *
      * @return string
      */
-    public function getVersion()
+    public function getVersionInfo()
     {
-        return $this->container['version'];
+        return $this->container['version_info'];
     }
 
     /**
-     * Sets version
+     * Sets version_info
      *
-     * @param string $version version
+     * @param string $version_info version_info
      *
      * @return $this
      */
-    public function setVersion($version)
+    public function setVersionInfo($version_info)
     {
-        $this->container['version'] = $version;
+        $this->container['version_info'] = $version_info;
 
         return $this;
     }

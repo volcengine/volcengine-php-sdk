@@ -29,6 +29,7 @@ class CreateNacosRegistryRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'charge_spec' => '\Volcengine\Mse\Model\ChargeSpecForCreateNacosRegistryInput',
+        'deletion_protection_enabled' => 'bool',
         'env' => '\Volcengine\Mse\Model\EnvForCreateNacosRegistryInput[]',
         'instance_spec' => 'string',
         'monitor_spec' => '\Volcengine\Mse\Model\MonitorSpecForCreateNacosRegistryInput',
@@ -47,6 +48,7 @@ class CreateNacosRegistryRequest implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'charge_spec' => null,
+        'deletion_protection_enabled' => null,
         'env' => null,
         'instance_spec' => null,
         'monitor_spec' => null,
@@ -86,6 +88,7 @@ class CreateNacosRegistryRequest implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'charge_spec' => 'ChargeSpec',
+        'deletion_protection_enabled' => 'DeletionProtectionEnabled',
         'env' => 'Env',
         'instance_spec' => 'InstanceSpec',
         'monitor_spec' => 'MonitorSpec',
@@ -104,6 +107,7 @@ class CreateNacosRegistryRequest implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'charge_spec' => 'setChargeSpec',
+        'deletion_protection_enabled' => 'setDeletionProtectionEnabled',
         'env' => 'setEnv',
         'instance_spec' => 'setInstanceSpec',
         'monitor_spec' => 'setMonitorSpec',
@@ -122,6 +126,7 @@ class CreateNacosRegistryRequest implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'charge_spec' => 'getChargeSpec',
+        'deletion_protection_enabled' => 'getDeletionProtectionEnabled',
         'env' => 'getEnv',
         'instance_spec' => 'getInstanceSpec',
         'monitor_spec' => 'getMonitorSpec',
@@ -184,6 +189,7 @@ class CreateNacosRegistryRequest implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['charge_spec'] = isset($data['charge_spec']) ? $data['charge_spec'] : null;
+        $this->container['deletion_protection_enabled'] = isset($data['deletion_protection_enabled']) ? $data['deletion_protection_enabled'] : null;
         $this->container['env'] = isset($data['env']) ? $data['env'] : null;
         $this->container['instance_spec'] = isset($data['instance_spec']) ? $data['instance_spec'] : null;
         $this->container['monitor_spec'] = isset($data['monitor_spec']) ? $data['monitor_spec'] : null;
@@ -251,6 +257,30 @@ class CreateNacosRegistryRequest implements ModelInterface, ArrayAccess
     public function setChargeSpec($charge_spec)
     {
         $this->container['charge_spec'] = $charge_spec;
+
+        return $this;
+    }
+
+    /**
+     * Gets deletion_protection_enabled
+     *
+     * @return bool
+     */
+    public function getDeletionProtectionEnabled()
+    {
+        return $this->container['deletion_protection_enabled'];
+    }
+
+    /**
+     * Sets deletion_protection_enabled
+     *
+     * @param bool $deletion_protection_enabled deletion_protection_enabled
+     *
+     * @return $this
+     */
+    public function setDeletionProtectionEnabled($deletion_protection_enabled)
+    {
+        $this->container['deletion_protection_enabled'] = $deletion_protection_enabled;
 
         return $this;
     }

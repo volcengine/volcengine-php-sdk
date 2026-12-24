@@ -198,12 +198,6 @@ class CreateNatProxyRuleRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['egress_type'] === null) {
-            $invalidProperties[] = "'egress_type' can't be null";
-        }
-        if ($this->container['eip_ids'] === null) {
-            $invalidProperties[] = "'eip_ids' can't be null";
-        }
         if ($this->container['nat_gateway_id'] === null) {
             $invalidProperties[] = "'nat_gateway_id' can't be null";
         }

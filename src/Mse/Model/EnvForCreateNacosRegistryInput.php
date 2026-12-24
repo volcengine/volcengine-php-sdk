@@ -28,7 +28,7 @@ class EnvForCreateNacosRegistryInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'key' => 'string',
+        'name' => 'string',
         'value' => 'string'
     ];
 
@@ -38,7 +38,7 @@ class EnvForCreateNacosRegistryInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'key' => null,
+        'name' => null,
         'value' => null
     ];
 
@@ -69,7 +69,7 @@ class EnvForCreateNacosRegistryInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'key' => 'Key',
+        'name' => 'Name',
         'value' => 'Value'
     ];
 
@@ -79,7 +79,7 @@ class EnvForCreateNacosRegistryInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'key' => 'setKey',
+        'name' => 'setName',
         'value' => 'setValue'
     ];
 
@@ -89,7 +89,7 @@ class EnvForCreateNacosRegistryInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'key' => 'getKey',
+        'name' => 'getName',
         'value' => 'getValue'
     ];
 
@@ -143,7 +143,7 @@ class EnvForCreateNacosRegistryInput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['key'] = isset($data['key']) ? $data['key'] : null;
+        $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['value'] = isset($data['value']) ? $data['value'] : null;
     }
 
@@ -172,25 +172,25 @@ class EnvForCreateNacosRegistryInput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets key
+     * Gets name
      *
      * @return string
      */
-    public function getKey()
+    public function getName()
     {
-        return $this->container['key'];
+        return $this->container['name'];
     }
 
     /**
-     * Sets key
+     * Sets name
      *
-     * @param string $key key
+     * @param string $name name
      *
      * @return $this
      */
-    public function setKey($key)
+    public function setName($name)
     {
-        $this->container['key'] = $key;
+        $this->container['name'] = $name;
 
         return $this;
     }

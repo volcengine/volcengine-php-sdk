@@ -5,13 +5,13 @@
  * Do not edit the class manually.
  */
 
-namespace Volcengine\Insight\Model;
+namespace Volcengine\Ecs\Model;
 
 use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAccess
+class UpdatePatchBaselineResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
       *
       * @var string
       */
-    protected static $swaggerModelName = 'KeywordForUpdateMonitorTaskConfigInput';
+    protected static $swaggerModelName = 'UpdatePatchBaselineResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,7 +28,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'keywords' => 'string[]'
+        'baseline_id' => 'string'
     ];
 
     /**
@@ -37,7 +37,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'keywords' => null
+        'baseline_id' => null
     ];
 
     /**
@@ -67,7 +67,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $attributeMap = [
-        'keywords' => 'Keywords'
+        'baseline_id' => 'BaselineId'
     ];
 
     /**
@@ -76,7 +76,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $setters = [
-        'keywords' => 'setKeywords'
+        'baseline_id' => 'setBaselineId'
     ];
 
     /**
@@ -85,7 +85,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $getters = [
-        'keywords' => 'getKeywords'
+        'baseline_id' => 'getBaselineId'
     ];
 
     /**
@@ -138,7 +138,7 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
      */
     public function __construct($data = null)
     {
-        $this->container['keywords'] = isset($data['keywords']) ? $data['keywords'] : null;
+        $this->container['baseline_id'] = isset($data['baseline_id']) ? $data['baseline_id'] : null;
     }
 
     /**
@@ -166,25 +166,25 @@ class KeywordForUpdateMonitorTaskConfigInput implements ModelInterface, ArrayAcc
 
 
     /**
-     * Gets keywords
+     * Gets baseline_id
      *
-     * @return string[]
+     * @return string
      */
-    public function getKeywords()
+    public function getBaselineId()
     {
-        return $this->container['keywords'];
+        return $this->container['baseline_id'];
     }
 
     /**
-     * Sets keywords
+     * Sets baseline_id
      *
-     * @param string[] $keywords keywords
+     * @param string $baseline_id baseline_id
      *
      * @return $this
      */
-    public function setKeywords($keywords)
+    public function setBaselineId($baseline_id)
     {
-        $this->container['keywords'] = $keywords;
+        $this->container['baseline_id'] = $baseline_id;
 
         return $this;
     }

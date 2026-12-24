@@ -28,7 +28,7 @@ class ChargeSpecForCreateNacosRegistryInput implements ModelInterface, ArrayAcce
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'auto_renew' => 'bool',
+        'auto_renew' => 'int',
         'charge_type' => 'string',
         'period' => 'int',
         'period_unit' => 'string'
@@ -40,7 +40,7 @@ class ChargeSpecForCreateNacosRegistryInput implements ModelInterface, ArrayAcce
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'auto_renew' => null,
+        'auto_renew' => 'int32',
         'charge_type' => null,
         'period' => 'int32',
         'period_unit' => null
@@ -186,7 +186,7 @@ class ChargeSpecForCreateNacosRegistryInput implements ModelInterface, ArrayAcce
     /**
      * Gets auto_renew
      *
-     * @return bool
+     * @return int
      */
     public function getAutoRenew()
     {
@@ -196,7 +196,7 @@ class ChargeSpecForCreateNacosRegistryInput implements ModelInterface, ArrayAcce
     /**
      * Sets auto_renew
      *
-     * @param bool $auto_renew auto_renew
+     * @param int $auto_renew auto_renew
      *
      * @return $this
      */

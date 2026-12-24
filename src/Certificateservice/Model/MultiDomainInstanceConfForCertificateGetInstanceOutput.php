@@ -5,13 +5,13 @@
  * Do not edit the class manually.
  */
 
-namespace Volcengine\Insight\Model;
+namespace Volcengine\Certificateservice\Model;
 
 use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
+class MultiDomainInstanceConfForCertificateGetInstanceOutput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'KeywordForCreateMonitorTaskInput';
+    protected static $swaggerModelName = 'MultiDomainInstanceConfForCertificateGetInstanceOutput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,7 +28,8 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'keywords' => 'string[]'
+        'standard_domain_number' => 'int',
+        'wildcard_domain_number' => 'int'
     ];
 
     /**
@@ -37,7 +38,8 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'keywords' => null
+        'standard_domain_number' => 'int32',
+        'wildcard_domain_number' => 'int32'
     ];
 
     /**
@@ -67,7 +69,8 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'keywords' => 'Keywords'
+        'standard_domain_number' => 'StandardDomainNumber',
+        'wildcard_domain_number' => 'WildcardDomainNumber'
     ];
 
     /**
@@ -76,7 +79,8 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'keywords' => 'setKeywords'
+        'standard_domain_number' => 'setStandardDomainNumber',
+        'wildcard_domain_number' => 'setWildcardDomainNumber'
     ];
 
     /**
@@ -85,7 +89,8 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'keywords' => 'getKeywords'
+        'standard_domain_number' => 'getStandardDomainNumber',
+        'wildcard_domain_number' => 'getWildcardDomainNumber'
     ];
 
     /**
@@ -138,7 +143,8 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['keywords'] = isset($data['keywords']) ? $data['keywords'] : null;
+        $this->container['standard_domain_number'] = isset($data['standard_domain_number']) ? $data['standard_domain_number'] : null;
+        $this->container['wildcard_domain_number'] = isset($data['wildcard_domain_number']) ? $data['wildcard_domain_number'] : null;
     }
 
     /**
@@ -166,25 +172,49 @@ class KeywordForCreateMonitorTaskInput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets keywords
+     * Gets standard_domain_number
      *
-     * @return string[]
+     * @return int
      */
-    public function getKeywords()
+    public function getStandardDomainNumber()
     {
-        return $this->container['keywords'];
+        return $this->container['standard_domain_number'];
     }
 
     /**
-     * Sets keywords
+     * Sets standard_domain_number
      *
-     * @param string[] $keywords keywords
+     * @param int $standard_domain_number standard_domain_number
      *
      * @return $this
      */
-    public function setKeywords($keywords)
+    public function setStandardDomainNumber($standard_domain_number)
     {
-        $this->container['keywords'] = $keywords;
+        $this->container['standard_domain_number'] = $standard_domain_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets wildcard_domain_number
+     *
+     * @return int
+     */
+    public function getWildcardDomainNumber()
+    {
+        return $this->container['wildcard_domain_number'];
+    }
+
+    /**
+     * Sets wildcard_domain_number
+     *
+     * @param int $wildcard_domain_number wildcard_domain_number
+     *
+     * @return $this
+     */
+    public function setWildcardDomainNumber($wildcard_domain_number)
+    {
+        $this->container['wildcard_domain_number'] = $wildcard_domain_number;
 
         return $this;
     }
