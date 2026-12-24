@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelInterface, ArrayAccess
+class TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput implements ModelI
       *
       * @var string
       */
-    protected static $swaggerModelName = 'TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput';
+    protected static $swaggerModelName = 'TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
