@@ -198,9 +198,6 @@ class ModifyNatProxyRuleAttributesRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['eip_ids'] === null) {
-            $invalidProperties[] = "'eip_ids' can't be null";
-        }
         if ($this->container['proxy_rule_id'] === null) {
             $invalidProperties[] = "'proxy_rule_id' can't be null";
         }
