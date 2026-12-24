@@ -29,6 +29,7 @@ class DescribeUserDataResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'instance_id' => 'string',
+        'scheduled_instance_id' => 'string',
         'user_data' => 'string'
     ];
 
@@ -39,6 +40,7 @@ class DescribeUserDataResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'instance_id' => null,
+        'scheduled_instance_id' => null,
         'user_data' => null
     ];
 
@@ -70,6 +72,7 @@ class DescribeUserDataResponse implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'instance_id' => 'InstanceId',
+        'scheduled_instance_id' => 'ScheduledInstanceId',
         'user_data' => 'UserData'
     ];
 
@@ -80,6 +83,7 @@ class DescribeUserDataResponse implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'instance_id' => 'setInstanceId',
+        'scheduled_instance_id' => 'setScheduledInstanceId',
         'user_data' => 'setUserData'
     ];
 
@@ -90,6 +94,7 @@ class DescribeUserDataResponse implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'instance_id' => 'getInstanceId',
+        'scheduled_instance_id' => 'getScheduledInstanceId',
         'user_data' => 'getUserData'
     ];
 
@@ -144,6 +149,7 @@ class DescribeUserDataResponse implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
+        $this->container['scheduled_instance_id'] = isset($data['scheduled_instance_id']) ? $data['scheduled_instance_id'] : null;
         $this->container['user_data'] = isset($data['user_data']) ? $data['user_data'] : null;
     }
 
@@ -191,6 +197,30 @@ class DescribeUserDataResponse implements ModelInterface, ArrayAccess
     public function setInstanceId($instance_id)
     {
         $this->container['instance_id'] = $instance_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets scheduled_instance_id
+     *
+     * @return string
+     */
+    public function getScheduledInstanceId()
+    {
+        return $this->container['scheduled_instance_id'];
+    }
+
+    /**
+     * Sets scheduled_instance_id
+     *
+     * @param string $scheduled_instance_id scheduled_instance_id
+     *
+     * @return $this
+     */
+    public function setScheduledInstanceId($scheduled_instance_id)
+    {
+        $this->container['scheduled_instance_id'] = $scheduled_instance_id;
 
         return $this;
     }

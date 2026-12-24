@@ -56,7 +56,7 @@ class AllocateInstancesRequest implements ModelInterface, ArrayAccess
         'placement' => '\Volcengine\Ecs\Model\PlacementForAllocateInstancesInput',
         'project_name' => 'string',
         'security_enhancement_strategy' => 'string',
-        'spot_price_limit' => 'float',
+        'spot_price_limit' => 'double',
         'spot_strategy' => 'string',
         'suffix_index' => 'int',
         'tags' => '\Volcengine\Ecs\Model\TagForAllocateInstancesInput[]',
@@ -100,7 +100,7 @@ class AllocateInstancesRequest implements ModelInterface, ArrayAccess
         'placement' => null,
         'project_name' => null,
         'security_enhancement_strategy' => null,
-        'spot_price_limit' => 'float',
+        'spot_price_limit' => 'double',
         'spot_strategy' => null,
         'suffix_index' => 'int32',
         'tags' => null,
@@ -1059,7 +1059,7 @@ class AllocateInstancesRequest implements ModelInterface, ArrayAccess
     /**
      * Gets spot_price_limit
      *
-     * @return float
+     * @return double
      */
     public function getSpotPriceLimit()
     {
@@ -1069,7 +1069,7 @@ class AllocateInstancesRequest implements ModelInterface, ArrayAccess
     /**
      * Sets spot_price_limit
      *
-     * @param float $spot_price_limit spot_price_limit
+     * @param double $spot_price_limit spot_price_limit
      *
      * @return $this
      */

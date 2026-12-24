@@ -31,7 +31,7 @@ class DedicatedHostForDescribeDedicatedHostsOutput implements ModelInterface, Ar
         'auto_placement' => 'string',
         'capacity' => '\Volcengine\Ecs\Model\CapacityForDescribeDedicatedHostsOutput',
         'charge_type' => 'string',
-        'cpu_overcommit_ratio' => 'float',
+        'cpu_overcommit_ratio' => 'double',
         'created_at' => 'string',
         'dedicated_host_cluster_id' => 'string',
         'dedicated_host_id' => 'string',
@@ -55,7 +55,7 @@ class DedicatedHostForDescribeDedicatedHostsOutput implements ModelInterface, Ar
         'auto_placement' => null,
         'capacity' => null,
         'charge_type' => null,
-        'cpu_overcommit_ratio' => 'float',
+        'cpu_overcommit_ratio' => 'double',
         'created_at' => null,
         'dedicated_host_cluster_id' => null,
         'dedicated_host_id' => null,
@@ -330,7 +330,7 @@ class DedicatedHostForDescribeDedicatedHostsOutput implements ModelInterface, Ar
     /**
      * Gets cpu_overcommit_ratio
      *
-     * @return float
+     * @return double
      */
     public function getCpuOvercommitRatio()
     {
@@ -340,7 +340,7 @@ class DedicatedHostForDescribeDedicatedHostsOutput implements ModelInterface, Ar
     /**
      * Sets cpu_overcommit_ratio
      *
-     * @param float $cpu_overcommit_ratio cpu_overcommit_ratio
+     * @param double $cpu_overcommit_ratio cpu_overcommit_ratio
      *
      * @return $this
      */
