@@ -28,7 +28,8 @@ class UpdateNacosRegistryResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'id' => 'string'
+        'id' => 'string',
+        'tags' => '\Volcengine\Mse\Model\TagForUpdateNacosRegistryOutput[]'
     ];
 
     /**
@@ -37,7 +38,8 @@ class UpdateNacosRegistryResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'id' => null
+        'id' => null,
+        'tags' => null
     ];
 
     /**
@@ -67,7 +69,8 @@ class UpdateNacosRegistryResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'Id'
+        'id' => 'Id',
+        'tags' => 'Tags'
     ];
 
     /**
@@ -76,7 +79,8 @@ class UpdateNacosRegistryResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId'
+        'id' => 'setId',
+        'tags' => 'setTags'
     ];
 
     /**
@@ -85,7 +89,8 @@ class UpdateNacosRegistryResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId'
+        'id' => 'getId',
+        'tags' => 'getTags'
     ];
 
     /**
@@ -139,6 +144,7 @@ class UpdateNacosRegistryResponse implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
+        $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
     }
 
     /**
@@ -185,6 +191,30 @@ class UpdateNacosRegistryResponse implements ModelInterface, ArrayAccess
     public function setId($id)
     {
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets tags
+     *
+     * @return \Volcengine\Mse\Model\TagForUpdateNacosRegistryOutput[]
+     */
+    public function getTags()
+    {
+        return $this->container['tags'];
+    }
+
+    /**
+     * Sets tags
+     *
+     * @param \Volcengine\Mse\Model\TagForUpdateNacosRegistryOutput[] $tags tags
+     *
+     * @return $this
+     */
+    public function setTags($tags)
+    {
+        $this->container['tags'] = $tags;
 
         return $this;
     }

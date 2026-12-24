@@ -31,7 +31,7 @@ class NacosRegistryForGetNacosRegistryOutput implements ModelInterface, ArrayAcc
         'account' => 'int',
         'component_status' => '\Volcengine\Mse\Model\ComponentStatusForGetNacosRegistryOutput[]',
         'create_time' => 'string',
-        'description' => 'string',
+        'deletion_protection_enabled' => 'bool',
         'env' => '\Volcengine\Mse\Model\EnvForGetNacosRegistryOutput[]',
         'id' => 'string',
         'instance_spec' => 'string',
@@ -60,7 +60,7 @@ class NacosRegistryForGetNacosRegistryOutput implements ModelInterface, ArrayAcc
         'account' => 'int64',
         'component_status' => null,
         'create_time' => null,
-        'description' => null,
+        'deletion_protection_enabled' => null,
         'env' => null,
         'id' => null,
         'instance_spec' => null,
@@ -110,7 +110,7 @@ class NacosRegistryForGetNacosRegistryOutput implements ModelInterface, ArrayAcc
         'account' => 'Account',
         'component_status' => 'ComponentStatus',
         'create_time' => 'CreateTime',
-        'description' => 'Description',
+        'deletion_protection_enabled' => 'DeletionProtectionEnabled',
         'env' => 'Env',
         'id' => 'Id',
         'instance_spec' => 'InstanceSpec',
@@ -139,7 +139,7 @@ class NacosRegistryForGetNacosRegistryOutput implements ModelInterface, ArrayAcc
         'account' => 'setAccount',
         'component_status' => 'setComponentStatus',
         'create_time' => 'setCreateTime',
-        'description' => 'setDescription',
+        'deletion_protection_enabled' => 'setDeletionProtectionEnabled',
         'env' => 'setEnv',
         'id' => 'setId',
         'instance_spec' => 'setInstanceSpec',
@@ -168,7 +168,7 @@ class NacosRegistryForGetNacosRegistryOutput implements ModelInterface, ArrayAcc
         'account' => 'getAccount',
         'component_status' => 'getComponentStatus',
         'create_time' => 'getCreateTime',
-        'description' => 'getDescription',
+        'deletion_protection_enabled' => 'getDeletionProtectionEnabled',
         'env' => 'getEnv',
         'id' => 'getId',
         'instance_spec' => 'getInstanceSpec',
@@ -241,7 +241,7 @@ class NacosRegistryForGetNacosRegistryOutput implements ModelInterface, ArrayAcc
         $this->container['account'] = isset($data['account']) ? $data['account'] : null;
         $this->container['component_status'] = isset($data['component_status']) ? $data['component_status'] : null;
         $this->container['create_time'] = isset($data['create_time']) ? $data['create_time'] : null;
-        $this->container['description'] = isset($data['description']) ? $data['description'] : null;
+        $this->container['deletion_protection_enabled'] = isset($data['deletion_protection_enabled']) ? $data['deletion_protection_enabled'] : null;
         $this->container['env'] = isset($data['env']) ? $data['env'] : null;
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
         $this->container['instance_spec'] = isset($data['instance_spec']) ? $data['instance_spec'] : null;
@@ -358,25 +358,25 @@ class NacosRegistryForGetNacosRegistryOutput implements ModelInterface, ArrayAcc
     }
 
     /**
-     * Gets description
+     * Gets deletion_protection_enabled
      *
-     * @return string
+     * @return bool
      */
-    public function getDescription()
+    public function getDeletionProtectionEnabled()
     {
-        return $this->container['description'];
+        return $this->container['deletion_protection_enabled'];
     }
 
     /**
-     * Sets description
+     * Sets deletion_protection_enabled
      *
-     * @param string $description description
+     * @param bool $deletion_protection_enabled deletion_protection_enabled
      *
      * @return $this
      */
-    public function setDescription($description)
+    public function setDeletionProtectionEnabled($deletion_protection_enabled)
     {
-        $this->container['description'] = $description;
+        $this->container['deletion_protection_enabled'] = $deletion_protection_enabled;
 
         return $this;
     }

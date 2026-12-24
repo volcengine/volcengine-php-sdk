@@ -316,6 +316,68 @@ class MSEApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function listRegistryChangelog($body = null)
+    {
+        list($response) = $this->listRegistryChangelogWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listRegistryChangelogWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Mse\Model\ListRegistryChangelogResponse';
+        $request = $this->listRegistryChangelogRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listRegistryChangelogAsync($body = null)
+    {
+        return $this->listRegistryChangelogAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listRegistryChangelogAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Mse\Model\ListRegistryChangelogResponse';
+        $request = $this->listRegistryChangelogRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listRegistryChangelogRequest($body)
+    {
+        $resourcePath = '/ListRegistryChangelog/2022-01-01/mse/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function updateNacosRegistry($body = null)
     {
         list($response) = $this->updateNacosRegistryWithHttpInfo($body);
