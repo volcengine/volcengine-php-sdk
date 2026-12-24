@@ -31,7 +31,7 @@ class UpdateMonitorTaskConfigRequest implements ModelInterface, ArrayAccess
         'client_token' => 'string',
         'config' => '\Volcengine\Insight\Model\ConfigForUpdateMonitorTaskConfigInput',
         'task_id' => 'int',
-        'version' => 'string'
+        'version_info' => 'string'
     ];
 
     /**
@@ -43,7 +43,7 @@ class UpdateMonitorTaskConfigRequest implements ModelInterface, ArrayAccess
         'client_token' => null,
         'config' => null,
         'task_id' => 'int64',
-        'version' => null
+        'version_info' => null
     ];
 
     /**
@@ -76,7 +76,7 @@ class UpdateMonitorTaskConfigRequest implements ModelInterface, ArrayAccess
         'client_token' => 'ClientToken',
         'config' => 'Config',
         'task_id' => 'TaskID',
-        'version' => 'Version'
+        'version_info' => 'versionInfo'
     ];
 
     /**
@@ -88,7 +88,7 @@ class UpdateMonitorTaskConfigRequest implements ModelInterface, ArrayAccess
         'client_token' => 'setClientToken',
         'config' => 'setConfig',
         'task_id' => 'setTaskId',
-        'version' => 'setVersion'
+        'version_info' => 'setVersionInfo'
     ];
 
     /**
@@ -100,7 +100,7 @@ class UpdateMonitorTaskConfigRequest implements ModelInterface, ArrayAccess
         'client_token' => 'getClientToken',
         'config' => 'getConfig',
         'task_id' => 'getTaskId',
-        'version' => 'getVersion'
+        'version_info' => 'getVersionInfo'
     ];
 
     /**
@@ -156,7 +156,7 @@ class UpdateMonitorTaskConfigRequest implements ModelInterface, ArrayAccess
         $this->container['client_token'] = isset($data['client_token']) ? $data['client_token'] : null;
         $this->container['config'] = isset($data['config']) ? $data['config'] : null;
         $this->container['task_id'] = isset($data['task_id']) ? $data['task_id'] : null;
-        $this->container['version'] = isset($data['version']) ? $data['version'] : null;
+        $this->container['version_info'] = isset($data['version_info']) ? $data['version_info'] : null;
     }
 
     /**
@@ -262,25 +262,25 @@ class UpdateMonitorTaskConfigRequest implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets version
+     * Gets version_info
      *
      * @return string
      */
-    public function getVersion()
+    public function getVersionInfo()
     {
-        return $this->container['version'];
+        return $this->container['version_info'];
     }
 
     /**
-     * Sets version
+     * Sets version_info
      *
-     * @param string $version version
+     * @param string $version_info version_info
      *
      * @return $this
      */
-    public function setVersion($version)
+    public function setVersionInfo($version_info)
     {
-        $this->container['version'] = $version;
+        $this->container['version_info'] = $version_info;
 
         return $this;
     }
