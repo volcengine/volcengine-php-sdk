@@ -1,0 +1,11 @@
+{
+  "actions": [
+    "CertificateGetInstance",
+    "CertificateGetInstanceList",
+    "CertificateGetOrganization",
+    "QuickApplyCertificate"
+  ],
+  "description": "CERTIFICATE_SERVICE: 修改 CertificateGetInstance, CertificateGetInstanceList, CertificateGetOrganization, QuickApplyCertificate",
+  "modules": "service/certificate_service",
+  "type": "feature"
+}
