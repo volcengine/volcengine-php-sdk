@@ -29,7 +29,13 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
       */
     protected static $swaggerTypes = [
         'created_time' => 'string',
+        'detection_id' => 'string',
+        'detection_status' => 'string',
+        'detection_status_reason' => 'string',
+        'drift_status' => 'string',
+        'drifted_stack_resource_count' => 'int',
         'last_deployment_id' => 'string',
+        'last_drift_check_time' => 'string',
         'last_operation_id' => 'string',
         'stack_instance_id' => 'string',
         'stack_set_id' => 'string',
@@ -49,7 +55,13 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
       */
     protected static $swaggerFormats = [
         'created_time' => null,
+        'detection_id' => null,
+        'detection_status' => null,
+        'detection_status_reason' => null,
+        'drift_status' => null,
+        'drifted_stack_resource_count' => 'int32',
         'last_deployment_id' => null,
+        'last_drift_check_time' => null,
         'last_operation_id' => null,
         'stack_instance_id' => null,
         'stack_set_id' => null,
@@ -90,7 +102,13 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
      */
     protected static $attributeMap = [
         'created_time' => 'CreatedTime',
+        'detection_id' => 'DetectionID',
+        'detection_status' => 'DetectionStatus',
+        'detection_status_reason' => 'DetectionStatusReason',
+        'drift_status' => 'DriftStatus',
+        'drifted_stack_resource_count' => 'DriftedStackResourceCount',
         'last_deployment_id' => 'LastDeploymentID',
+        'last_drift_check_time' => 'LastDriftCheckTime',
         'last_operation_id' => 'LastOperationID',
         'stack_instance_id' => 'StackInstanceID',
         'stack_set_id' => 'StackSetID',
@@ -110,7 +128,13 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
      */
     protected static $setters = [
         'created_time' => 'setCreatedTime',
+        'detection_id' => 'setDetectionId',
+        'detection_status' => 'setDetectionStatus',
+        'detection_status_reason' => 'setDetectionStatusReason',
+        'drift_status' => 'setDriftStatus',
+        'drifted_stack_resource_count' => 'setDriftedStackResourceCount',
         'last_deployment_id' => 'setLastDeploymentId',
+        'last_drift_check_time' => 'setLastDriftCheckTime',
         'last_operation_id' => 'setLastOperationId',
         'stack_instance_id' => 'setStackInstanceId',
         'stack_set_id' => 'setStackSetId',
@@ -130,7 +154,13 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
      */
     protected static $getters = [
         'created_time' => 'getCreatedTime',
+        'detection_id' => 'getDetectionId',
+        'detection_status' => 'getDetectionStatus',
+        'detection_status_reason' => 'getDetectionStatusReason',
+        'drift_status' => 'getDriftStatus',
+        'drifted_stack_resource_count' => 'getDriftedStackResourceCount',
         'last_deployment_id' => 'getLastDeploymentId',
+        'last_drift_check_time' => 'getLastDriftCheckTime',
         'last_operation_id' => 'getLastOperationId',
         'stack_instance_id' => 'getStackInstanceId',
         'stack_set_id' => 'getStackSetId',
@@ -194,7 +224,13 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
     public function __construct($data = null)
     {
         $this->container['created_time'] = isset($data['created_time']) ? $data['created_time'] : null;
+        $this->container['detection_id'] = isset($data['detection_id']) ? $data['detection_id'] : null;
+        $this->container['detection_status'] = isset($data['detection_status']) ? $data['detection_status'] : null;
+        $this->container['detection_status_reason'] = isset($data['detection_status_reason']) ? $data['detection_status_reason'] : null;
+        $this->container['drift_status'] = isset($data['drift_status']) ? $data['drift_status'] : null;
+        $this->container['drifted_stack_resource_count'] = isset($data['drifted_stack_resource_count']) ? $data['drifted_stack_resource_count'] : null;
         $this->container['last_deployment_id'] = isset($data['last_deployment_id']) ? $data['last_deployment_id'] : null;
+        $this->container['last_drift_check_time'] = isset($data['last_drift_check_time']) ? $data['last_drift_check_time'] : null;
         $this->container['last_operation_id'] = isset($data['last_operation_id']) ? $data['last_operation_id'] : null;
         $this->container['stack_instance_id'] = isset($data['stack_instance_id']) ? $data['stack_instance_id'] : null;
         $this->container['stack_set_id'] = isset($data['stack_set_id']) ? $data['stack_set_id'] : null;
@@ -256,6 +292,126 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
     }
 
     /**
+     * Gets detection_id
+     *
+     * @return string
+     */
+    public function getDetectionId()
+    {
+        return $this->container['detection_id'];
+    }
+
+    /**
+     * Sets detection_id
+     *
+     * @param string $detection_id detection_id
+     *
+     * @return $this
+     */
+    public function setDetectionId($detection_id)
+    {
+        $this->container['detection_id'] = $detection_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets detection_status
+     *
+     * @return string
+     */
+    public function getDetectionStatus()
+    {
+        return $this->container['detection_status'];
+    }
+
+    /**
+     * Sets detection_status
+     *
+     * @param string $detection_status detection_status
+     *
+     * @return $this
+     */
+    public function setDetectionStatus($detection_status)
+    {
+        $this->container['detection_status'] = $detection_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets detection_status_reason
+     *
+     * @return string
+     */
+    public function getDetectionStatusReason()
+    {
+        return $this->container['detection_status_reason'];
+    }
+
+    /**
+     * Sets detection_status_reason
+     *
+     * @param string $detection_status_reason detection_status_reason
+     *
+     * @return $this
+     */
+    public function setDetectionStatusReason($detection_status_reason)
+    {
+        $this->container['detection_status_reason'] = $detection_status_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets drift_status
+     *
+     * @return string
+     */
+    public function getDriftStatus()
+    {
+        return $this->container['drift_status'];
+    }
+
+    /**
+     * Sets drift_status
+     *
+     * @param string $drift_status drift_status
+     *
+     * @return $this
+     */
+    public function setDriftStatus($drift_status)
+    {
+        $this->container['drift_status'] = $drift_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets drifted_stack_resource_count
+     *
+     * @return int
+     */
+    public function getDriftedStackResourceCount()
+    {
+        return $this->container['drifted_stack_resource_count'];
+    }
+
+    /**
+     * Sets drifted_stack_resource_count
+     *
+     * @param int $drifted_stack_resource_count drifted_stack_resource_count
+     *
+     * @return $this
+     */
+    public function setDriftedStackResourceCount($drifted_stack_resource_count)
+    {
+        $this->container['drifted_stack_resource_count'] = $drifted_stack_resource_count;
+
+        return $this;
+    }
+
+    /**
      * Gets last_deployment_id
      *
      * @return string
@@ -275,6 +431,30 @@ class StackInstanceForGetStackInstanceOutput implements ModelInterface, ArrayAcc
     public function setLastDeploymentId($last_deployment_id)
     {
         $this->container['last_deployment_id'] = $last_deployment_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_drift_check_time
+     *
+     * @return string
+     */
+    public function getLastDriftCheckTime()
+    {
+        return $this->container['last_drift_check_time'];
+    }
+
+    /**
+     * Sets last_drift_check_time
+     *
+     * @param string $last_drift_check_time last_drift_check_time
+     *
+     * @return $this
+     */
+    public function setLastDriftCheckTime($last_drift_check_time)
+    {
+        $this->container['last_drift_check_time'] = $last_drift_check_time;
 
         return $this;
     }

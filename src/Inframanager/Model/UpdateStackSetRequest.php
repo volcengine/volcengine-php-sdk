@@ -43,6 +43,7 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
         'template_path' => 'string',
         'template_url' => 'string',
         'template_version' => 'int',
+        'use_previous_variables' => 'bool',
         'variables' => '\Volcengine\Inframanager\Model\VariableForUpdateStackSetInput[]'
     ];
 
@@ -67,6 +68,7 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
         'template_path' => null,
         'template_url' => null,
         'template_version' => 'int64',
+        'use_previous_variables' => null,
         'variables' => null
     ];
 
@@ -112,6 +114,7 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
         'template_path' => 'TemplatePath',
         'template_url' => 'TemplateURL',
         'template_version' => 'TemplateVersion',
+        'use_previous_variables' => 'UsePreviousVariables',
         'variables' => 'Variables'
     ];
 
@@ -136,6 +139,7 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
         'template_path' => 'setTemplatePath',
         'template_url' => 'setTemplateUrl',
         'template_version' => 'setTemplateVersion',
+        'use_previous_variables' => 'setUsePreviousVariables',
         'variables' => 'setVariables'
     ];
 
@@ -160,6 +164,7 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
         'template_path' => 'getTemplatePath',
         'template_url' => 'getTemplateUrl',
         'template_version' => 'getTemplateVersion',
+        'use_previous_variables' => 'getUsePreviousVariables',
         'variables' => 'getVariables'
     ];
 
@@ -253,6 +258,7 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
         $this->container['template_path'] = isset($data['template_path']) ? $data['template_path'] : null;
         $this->container['template_url'] = isset($data['template_url']) ? $data['template_url'] : null;
         $this->container['template_version'] = isset($data['template_version']) ? $data['template_version'] : null;
+        $this->container['use_previous_variables'] = isset($data['use_previous_variables']) ? $data['use_previous_variables'] : null;
         $this->container['variables'] = isset($data['variables']) ? $data['variables'] : null;
     }
 
@@ -656,6 +662,30 @@ class UpdateStackSetRequest implements ModelInterface, ArrayAccess
     public function setTemplateVersion($template_version)
     {
         $this->container['template_version'] = $template_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets use_previous_variables
+     *
+     * @return bool
+     */
+    public function getUsePreviousVariables()
+    {
+        return $this->container['use_previous_variables'];
+    }
+
+    /**
+     * Sets use_previous_variables
+     *
+     * @param bool $use_previous_variables use_previous_variables
+     *
+     * @return $this
+     */
+    public function setUsePreviousVariables($use_previous_variables)
+    {
+        $this->container['use_previous_variables'] = $use_previous_variables;
 
         return $this;
     }

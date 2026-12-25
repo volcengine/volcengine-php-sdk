@@ -874,6 +874,130 @@ class INFRAMANAGERApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function detectStackDrift($body = null)
+    {
+        list($response) = $this->detectStackDriftWithHttpInfo($body);
+        return $response;
+    }
+
+    public function detectStackDriftWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\DetectStackDriftResponse';
+        $request = $this->detectStackDriftRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function detectStackDriftAsync($body = null)
+    {
+        return $this->detectStackDriftAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function detectStackDriftAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\DetectStackDriftResponse';
+        $request = $this->detectStackDriftRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function detectStackDriftRequest($body)
+    {
+        $resourcePath = '/DetectStackDrift/2026-05-01/inframanager/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function detectStackSetDrift($body = null)
+    {
+        list($response) = $this->detectStackSetDriftWithHttpInfo($body);
+        return $response;
+    }
+
+    public function detectStackSetDriftWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\DetectStackSetDriftResponse';
+        $request = $this->detectStackSetDriftRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function detectStackSetDriftAsync($body = null)
+    {
+        return $this->detectStackSetDriftAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function detectStackSetDriftAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\DetectStackSetDriftResponse';
+        $request = $this->detectStackSetDriftRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function detectStackSetDriftRequest($body)
+    {
+        $resourcePath = '/DetectStackSetDrift/2026-05-01/inframanager/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function disableOrganizationAccess($body = null)
     {
         list($response) = $this->disableOrganizationAccessWithHttpInfo($body);
@@ -1218,6 +1342,68 @@ class INFRAMANAGERApi
     protected function getStackRequest($body)
     {
         $resourcePath = '/GetStack/2026-05-01/inframanager/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getStackDriftDetection($body = null)
+    {
+        list($response) = $this->getStackDriftDetectionWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getStackDriftDetectionWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\GetStackDriftDetectionResponse';
+        $request = $this->getStackDriftDetectionRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getStackDriftDetectionAsync($body = null)
+    {
+        return $this->getStackDriftDetectionAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getStackDriftDetectionAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\GetStackDriftDetectionResponse';
+        $request = $this->getStackDriftDetectionRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getStackDriftDetectionRequest($body)
+    {
+        $resourcePath = '/GetStackDriftDetection/2026-05-01/inframanager/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -1866,6 +2052,68 @@ class INFRAMANAGERApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function listStackInstanceResourceDrifts($body = null)
+    {
+        list($response) = $this->listStackInstanceResourceDriftsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listStackInstanceResourceDriftsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\ListStackInstanceResourceDriftsResponse';
+        $request = $this->listStackInstanceResourceDriftsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listStackInstanceResourceDriftsAsync($body = null)
+    {
+        return $this->listStackInstanceResourceDriftsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listStackInstanceResourceDriftsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\ListStackInstanceResourceDriftsResponse';
+        $request = $this->listStackInstanceResourceDriftsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listStackInstanceResourceDriftsRequest($body)
+    {
+        $resourcePath = '/ListStackInstanceResourceDrifts/2026-05-01/inframanager/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function listStackInstances($body = null)
     {
         list($response) = $this->listStackInstancesWithHttpInfo($body);
@@ -1900,6 +2148,68 @@ class INFRAMANAGERApi
     protected function listStackInstancesRequest($body)
     {
         $resourcePath = '/ListStackInstances/2026-05-01/inframanager/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listStackResourceDrifts($body = null)
+    {
+        list($response) = $this->listStackResourceDriftsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listStackResourceDriftsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\ListStackResourceDriftsResponse';
+        $request = $this->listStackResourceDriftsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listStackResourceDriftsAsync($body = null)
+    {
+        return $this->listStackResourceDriftsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listStackResourceDriftsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Inframanager\Model\ListStackResourceDriftsResponse';
+        $request = $this->listStackResourceDriftsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listStackResourceDriftsRequest($body)
+    {
+        $resourcePath = '/ListStackResourceDrifts/2026-05-01/inframanager/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 

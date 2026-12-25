@@ -28,6 +28,9 @@ class ResultForListStackSetOperationResultsOutput implements ModelInterface, Arr
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'detection_id' => 'string',
+        'drift_status' => 'string',
+        'drifted_stack_resource_count' => 'int',
         'ended_time' => 'string',
         'stack_instance_id' => 'string',
         'started_time' => 'string',
@@ -43,6 +46,9 @@ class ResultForListStackSetOperationResultsOutput implements ModelInterface, Arr
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'detection_id' => null,
+        'drift_status' => null,
+        'drifted_stack_resource_count' => 'int32',
         'ended_time' => null,
         'stack_instance_id' => null,
         'started_time' => null,
@@ -79,6 +85,9 @@ class ResultForListStackSetOperationResultsOutput implements ModelInterface, Arr
      * @var string[]
      */
     protected static $attributeMap = [
+        'detection_id' => 'DetectionID',
+        'drift_status' => 'DriftStatus',
+        'drifted_stack_resource_count' => 'DriftedStackResourceCount',
         'ended_time' => 'EndedTime',
         'stack_instance_id' => 'StackInstanceID',
         'started_time' => 'StartedTime',
@@ -94,6 +103,9 @@ class ResultForListStackSetOperationResultsOutput implements ModelInterface, Arr
      * @var string[]
      */
     protected static $setters = [
+        'detection_id' => 'setDetectionId',
+        'drift_status' => 'setDriftStatus',
+        'drifted_stack_resource_count' => 'setDriftedStackResourceCount',
         'ended_time' => 'setEndedTime',
         'stack_instance_id' => 'setStackInstanceId',
         'started_time' => 'setStartedTime',
@@ -109,6 +121,9 @@ class ResultForListStackSetOperationResultsOutput implements ModelInterface, Arr
      * @var string[]
      */
     protected static $getters = [
+        'detection_id' => 'getDetectionId',
+        'drift_status' => 'getDriftStatus',
+        'drifted_stack_resource_count' => 'getDriftedStackResourceCount',
         'ended_time' => 'getEndedTime',
         'stack_instance_id' => 'getStackInstanceId',
         'started_time' => 'getStartedTime',
@@ -168,6 +183,9 @@ class ResultForListStackSetOperationResultsOutput implements ModelInterface, Arr
      */
     public function __construct($data = null)
     {
+        $this->container['detection_id'] = isset($data['detection_id']) ? $data['detection_id'] : null;
+        $this->container['drift_status'] = isset($data['drift_status']) ? $data['drift_status'] : null;
+        $this->container['drifted_stack_resource_count'] = isset($data['drifted_stack_resource_count']) ? $data['drifted_stack_resource_count'] : null;
         $this->container['ended_time'] = isset($data['ended_time']) ? $data['ended_time'] : null;
         $this->container['stack_instance_id'] = isset($data['stack_instance_id']) ? $data['stack_instance_id'] : null;
         $this->container['started_time'] = isset($data['started_time']) ? $data['started_time'] : null;
@@ -200,6 +218,78 @@ class ResultForListStackSetOperationResultsOutput implements ModelInterface, Arr
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets detection_id
+     *
+     * @return string
+     */
+    public function getDetectionId()
+    {
+        return $this->container['detection_id'];
+    }
+
+    /**
+     * Sets detection_id
+     *
+     * @param string $detection_id detection_id
+     *
+     * @return $this
+     */
+    public function setDetectionId($detection_id)
+    {
+        $this->container['detection_id'] = $detection_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets drift_status
+     *
+     * @return string
+     */
+    public function getDriftStatus()
+    {
+        return $this->container['drift_status'];
+    }
+
+    /**
+     * Sets drift_status
+     *
+     * @param string $drift_status drift_status
+     *
+     * @return $this
+     */
+    public function setDriftStatus($drift_status)
+    {
+        $this->container['drift_status'] = $drift_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets drifted_stack_resource_count
+     *
+     * @return int
+     */
+    public function getDriftedStackResourceCount()
+    {
+        return $this->container['drifted_stack_resource_count'];
+    }
+
+    /**
+     * Sets drifted_stack_resource_count
+     *
+     * @param int $drifted_stack_resource_count drifted_stack_resource_count
+     *
+     * @return $this
+     */
+    public function setDriftedStackResourceCount($drifted_stack_resource_count)
+    {
+        $this->container['drifted_stack_resource_count'] = $drifted_stack_resource_count;
+
+        return $this;
+    }
 
     /**
      * Gets ended_time

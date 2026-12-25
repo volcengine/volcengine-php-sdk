@@ -34,6 +34,7 @@ class ExecutionPlanForGetExecutionPlanOutput implements ModelInterface, ArrayAcc
         'executed_time' => 'string',
         'execution_plan_id' => 'string',
         'execution_plan_name' => 'string',
+        'mode' => 'string',
         'stack_id' => 'string',
         'status' => 'string',
         'status_reason' => 'string',
@@ -52,6 +53,7 @@ class ExecutionPlanForGetExecutionPlanOutput implements ModelInterface, ArrayAcc
         'executed_time' => null,
         'execution_plan_id' => null,
         'execution_plan_name' => null,
+        'mode' => null,
         'stack_id' => null,
         'status' => null,
         'status_reason' => null,
@@ -91,6 +93,7 @@ class ExecutionPlanForGetExecutionPlanOutput implements ModelInterface, ArrayAcc
         'executed_time' => 'ExecutedTime',
         'execution_plan_id' => 'ExecutionPlanID',
         'execution_plan_name' => 'ExecutionPlanName',
+        'mode' => 'Mode',
         'stack_id' => 'StackID',
         'status' => 'Status',
         'status_reason' => 'StatusReason',
@@ -109,6 +112,7 @@ class ExecutionPlanForGetExecutionPlanOutput implements ModelInterface, ArrayAcc
         'executed_time' => 'setExecutedTime',
         'execution_plan_id' => 'setExecutionPlanId',
         'execution_plan_name' => 'setExecutionPlanName',
+        'mode' => 'setMode',
         'stack_id' => 'setStackId',
         'status' => 'setStatus',
         'status_reason' => 'setStatusReason',
@@ -127,6 +131,7 @@ class ExecutionPlanForGetExecutionPlanOutput implements ModelInterface, ArrayAcc
         'executed_time' => 'getExecutedTime',
         'execution_plan_id' => 'getExecutionPlanId',
         'execution_plan_name' => 'getExecutionPlanName',
+        'mode' => 'getMode',
         'stack_id' => 'getStackId',
         'status' => 'getStatus',
         'status_reason' => 'getStatusReason',
@@ -189,6 +194,7 @@ class ExecutionPlanForGetExecutionPlanOutput implements ModelInterface, ArrayAcc
         $this->container['executed_time'] = isset($data['executed_time']) ? $data['executed_time'] : null;
         $this->container['execution_plan_id'] = isset($data['execution_plan_id']) ? $data['execution_plan_id'] : null;
         $this->container['execution_plan_name'] = isset($data['execution_plan_name']) ? $data['execution_plan_name'] : null;
+        $this->container['mode'] = isset($data['mode']) ? $data['mode'] : null;
         $this->container['stack_id'] = isset($data['stack_id']) ? $data['stack_id'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
         $this->container['status_reason'] = isset($data['status_reason']) ? $data['status_reason'] : null;
@@ -359,6 +365,30 @@ class ExecutionPlanForGetExecutionPlanOutput implements ModelInterface, ArrayAcc
     public function setExecutionPlanName($execution_plan_name)
     {
         $this->container['execution_plan_name'] = $execution_plan_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string $mode mode
+     *
+     * @return $this
+     */
+    public function setMode($mode)
+    {
+        $this->container['mode'] = $mode;
 
         return $this;
     }
