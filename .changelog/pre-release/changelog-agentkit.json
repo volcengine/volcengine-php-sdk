@@ -1,0 +1,29 @@
+{
+  "actions": [
+    "UpdateOrganization",
+    "UpdateTool",
+    "CreateTool",
+    "UpdateModelGatewayProvider",
+    "CreateOrganization",
+    "GetMemoryCollection",
+    "CreateOrgService",
+    "GetSkillEvaluation",
+    "GetWorkspace",
+    "DeleteWorkspace",
+    "GetOrganization",
+    "CreateWorkspace",
+    "ListTools",
+    "GetModelGatewayProvider",
+    "GetTool",
+    "ListModelGatewayProviders",
+    "ListWorkspaces",
+    "GetOrgService",
+    "StartSkillEvaluation",
+    "UpdateOrgService",
+    "CreateModelGatewayProvider",
+    "UpdateWorkspace"
+  ],
+  "description": "AGENTKIT: 新增 UpdateOrganization；修改 GetMemoryCollection, UpdateOrganization, CreateOrgService, GetSkillEvaluation, GetWorkspace, ListTools, CreateTool, GetModelGatewayProvider, GetTool, ListModelGatewayProviders, StartSkillEvaluation, UpdateModelGatewayProvider, UpdateOrgService, CreateModelGatewayProvider, DeleteWorkspace, UpdateWorkspace, GetOrganization, CreateWorkspace, ListWorkspaces, UpdateTool, CreateOrganization, GetOrgService",
+  "modules": "service/agentkit",
+  "type": "breaking-change"
+}
