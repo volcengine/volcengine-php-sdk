@@ -39,6 +39,7 @@ class GetUserProvisioningResponse implements ModelInterface, ArrayAccess
         'principal_type' => 'string',
         'provision_status' => 'string',
         'target_id' => 'string',
+        'target_name' => 'string',
         'updated_time' => 'string',
         'user_provisioning_id' => 'string'
     ];
@@ -60,6 +61,7 @@ class GetUserProvisioningResponse implements ModelInterface, ArrayAccess
         'principal_type' => null,
         'provision_status' => null,
         'target_id' => null,
+        'target_name' => null,
         'updated_time' => null,
         'user_provisioning_id' => null
     ];
@@ -102,6 +104,7 @@ class GetUserProvisioningResponse implements ModelInterface, ArrayAccess
         'principal_type' => 'PrincipalType',
         'provision_status' => 'ProvisionStatus',
         'target_id' => 'TargetId',
+        'target_name' => 'TargetName',
         'updated_time' => 'UpdatedTime',
         'user_provisioning_id' => 'UserProvisioningId'
     ];
@@ -123,6 +126,7 @@ class GetUserProvisioningResponse implements ModelInterface, ArrayAccess
         'principal_type' => 'setPrincipalType',
         'provision_status' => 'setProvisionStatus',
         'target_id' => 'setTargetId',
+        'target_name' => 'setTargetName',
         'updated_time' => 'setUpdatedTime',
         'user_provisioning_id' => 'setUserProvisioningId'
     ];
@@ -144,6 +148,7 @@ class GetUserProvisioningResponse implements ModelInterface, ArrayAccess
         'principal_type' => 'getPrincipalType',
         'provision_status' => 'getProvisionStatus',
         'target_id' => 'getTargetId',
+        'target_name' => 'getTargetName',
         'updated_time' => 'getUpdatedTime',
         'user_provisioning_id' => 'getUserProvisioningId'
     ];
@@ -209,6 +214,7 @@ class GetUserProvisioningResponse implements ModelInterface, ArrayAccess
         $this->container['principal_type'] = isset($data['principal_type']) ? $data['principal_type'] : null;
         $this->container['provision_status'] = isset($data['provision_status']) ? $data['provision_status'] : null;
         $this->container['target_id'] = isset($data['target_id']) ? $data['target_id'] : null;
+        $this->container['target_name'] = isset($data['target_name']) ? $data['target_name'] : null;
         $this->container['updated_time'] = isset($data['updated_time']) ? $data['updated_time'] : null;
         $this->container['user_provisioning_id'] = isset($data['user_provisioning_id']) ? $data['user_provisioning_id'] : null;
     }
@@ -497,6 +503,30 @@ class GetUserProvisioningResponse implements ModelInterface, ArrayAccess
     public function setTargetId($target_id)
     {
         $this->container['target_id'] = $target_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets target_name
+     *
+     * @return string
+     */
+    public function getTargetName()
+    {
+        return $this->container['target_name'];
+    }
+
+    /**
+     * Sets target_name
+     *
+     * @param string $target_name target_name
+     *
+     * @return $this
+     */
+    public function setTargetName($target_name)
+    {
+        $this->container['target_name'] = $target_name;
 
         return $this;
     }

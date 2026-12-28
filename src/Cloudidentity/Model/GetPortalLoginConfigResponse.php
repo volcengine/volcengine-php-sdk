@@ -30,6 +30,7 @@ class GetPortalLoginConfigResponse implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'login_type' => 'string',
         'portal_url' => 'string',
+        'session_duration' => 'int',
         'subdomain' => 'string'
     ];
 
@@ -41,6 +42,7 @@ class GetPortalLoginConfigResponse implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'login_type' => null,
         'portal_url' => null,
+        'session_duration' => 'int64',
         'subdomain' => null
     ];
 
@@ -73,6 +75,7 @@ class GetPortalLoginConfigResponse implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'login_type' => 'LoginType',
         'portal_url' => 'PortalURL',
+        'session_duration' => 'SessionDuration',
         'subdomain' => 'Subdomain'
     ];
 
@@ -84,6 +87,7 @@ class GetPortalLoginConfigResponse implements ModelInterface, ArrayAccess
     protected static $setters = [
         'login_type' => 'setLoginType',
         'portal_url' => 'setPortalUrl',
+        'session_duration' => 'setSessionDuration',
         'subdomain' => 'setSubdomain'
     ];
 
@@ -95,6 +99,7 @@ class GetPortalLoginConfigResponse implements ModelInterface, ArrayAccess
     protected static $getters = [
         'login_type' => 'getLoginType',
         'portal_url' => 'getPortalUrl',
+        'session_duration' => 'getSessionDuration',
         'subdomain' => 'getSubdomain'
     ];
 
@@ -150,6 +155,7 @@ class GetPortalLoginConfigResponse implements ModelInterface, ArrayAccess
     {
         $this->container['login_type'] = isset($data['login_type']) ? $data['login_type'] : null;
         $this->container['portal_url'] = isset($data['portal_url']) ? $data['portal_url'] : null;
+        $this->container['session_duration'] = isset($data['session_duration']) ? $data['session_duration'] : null;
         $this->container['subdomain'] = isset($data['subdomain']) ? $data['subdomain'] : null;
     }
 
@@ -221,6 +227,30 @@ class GetPortalLoginConfigResponse implements ModelInterface, ArrayAccess
     public function setPortalUrl($portal_url)
     {
         $this->container['portal_url'] = $portal_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets session_duration
+     *
+     * @return int
+     */
+    public function getSessionDuration()
+    {
+        return $this->container['session_duration'];
+    }
+
+    /**
+     * Sets session_duration
+     *
+     * @param int $session_duration session_duration
+     *
+     * @return $this
+     */
+    public function setSessionDuration($session_duration)
+    {
+        $this->container['session_duration'] = $session_duration;
 
         return $this;
     }
