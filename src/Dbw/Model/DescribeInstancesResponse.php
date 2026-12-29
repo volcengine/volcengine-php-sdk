@@ -28,6 +28,7 @@ class DescribeInstancesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'instances' => '\Volcengine\Dbw\Model\InstanceForDescribeInstancesOutput[]',
         'total' => 'int'
     ];
 
@@ -37,6 +38,7 @@ class DescribeInstancesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'instances' => null,
         'total' => 'int32'
     ];
 
@@ -67,6 +69,7 @@ class DescribeInstancesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'instances' => 'Instances',
         'total' => 'Total'
     ];
 
@@ -76,6 +79,7 @@ class DescribeInstancesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'instances' => 'setInstances',
         'total' => 'setTotal'
     ];
 
@@ -85,6 +89,7 @@ class DescribeInstancesResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'instances' => 'getInstances',
         'total' => 'getTotal'
     ];
 
@@ -138,6 +143,7 @@ class DescribeInstancesResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['instances'] = isset($data['instances']) ? $data['instances'] : null;
         $this->container['total'] = isset($data['total']) ? $data['total'] : null;
     }
 
@@ -164,6 +170,30 @@ class DescribeInstancesResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets instances
+     *
+     * @return \Volcengine\Dbw\Model\InstanceForDescribeInstancesOutput[]
+     */
+    public function getInstances()
+    {
+        return $this->container['instances'];
+    }
+
+    /**
+     * Sets instances
+     *
+     * @param \Volcengine\Dbw\Model\InstanceForDescribeInstancesOutput[] $instances instances
+     *
+     * @return $this
+     */
+    public function setInstances($instances)
+    {
+        $this->container['instances'] = $instances;
+
+        return $this;
+    }
 
     /**
      * Gets total
