@@ -31,8 +31,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
         'accurate_group' => '\Volcengine\Waf\Model\AccurateGroupForListBotAnalyseProtectRulePriorityAvailableInput',
         'bot_space' => 'string',
         'host' => 'string',
-        'page' => 'int',
-        'page_size' => 'int',
         'path' => 'string',
         'project_name' => 'string',
         'waf_instance_id' => 'string'
@@ -47,8 +45,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
         'accurate_group' => null,
         'bot_space' => null,
         'host' => null,
-        'page' => 'int32',
-        'page_size' => 'int32',
         'path' => null,
         'project_name' => null,
         'waf_instance_id' => null
@@ -84,8 +80,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
         'accurate_group' => 'AccurateGroup',
         'bot_space' => 'BotSpace',
         'host' => 'Host',
-        'page' => 'Page',
-        'page_size' => 'PageSize',
         'path' => 'Path',
         'project_name' => 'ProjectName',
         'waf_instance_id' => 'WAFInstanceID'
@@ -100,8 +94,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
         'accurate_group' => 'setAccurateGroup',
         'bot_space' => 'setBotSpace',
         'host' => 'setHost',
-        'page' => 'setPage',
-        'page_size' => 'setPageSize',
         'path' => 'setPath',
         'project_name' => 'setProjectName',
         'waf_instance_id' => 'setWafInstanceId'
@@ -116,8 +108,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
         'accurate_group' => 'getAccurateGroup',
         'bot_space' => 'getBotSpace',
         'host' => 'getHost',
-        'page' => 'getPage',
-        'page_size' => 'getPageSize',
         'path' => 'getPath',
         'project_name' => 'getProjectName',
         'waf_instance_id' => 'getWafInstanceId'
@@ -191,8 +181,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
         $this->container['accurate_group'] = isset($data['accurate_group']) ? $data['accurate_group'] : null;
         $this->container['bot_space'] = isset($data['bot_space']) ? $data['bot_space'] : null;
         $this->container['host'] = isset($data['host']) ? $data['host'] : null;
-        $this->container['page'] = isset($data['page']) ? $data['page'] : null;
-        $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
         $this->container['path'] = isset($data['path']) ? $data['path'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
@@ -316,54 +304,6 @@ class ListBotAnalyseProtectRulePriorityAvailableRequest implements ModelInterfac
     public function setHost($host)
     {
         $this->container['host'] = $host;
-
-        return $this;
-    }
-
-    /**
-     * Gets page
-     *
-     * @return int
-     */
-    public function getPage()
-    {
-        return $this->container['page'];
-    }
-
-    /**
-     * Sets page
-     *
-     * @param int $page page
-     *
-     * @return $this
-     */
-    public function setPage($page)
-    {
-        $this->container['page'] = $page;
-
-        return $this;
-    }
-
-    /**
-     * Gets page_size
-     *
-     * @return int
-     */
-    public function getPageSize()
-    {
-        return $this->container['page_size'];
-    }
-
-    /**
-     * Sets page_size
-     *
-     * @param int $page_size page_size
-     *
-     * @return $this
-     */
-    public function setPageSize($page_size)
-    {
-        $this->container['page_size'] = $page_size;
 
         return $this;
     }

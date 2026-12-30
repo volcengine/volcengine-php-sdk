@@ -28,6 +28,7 @@ class CreateVulWhiteFieldResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'id_list' => 'int[]',
         'id' => 'int'
     ];
 
@@ -37,6 +38,7 @@ class CreateVulWhiteFieldResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'id_list' => 'int32',
         'id' => 'int32'
     ];
 
@@ -67,6 +69,7 @@ class CreateVulWhiteFieldResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'id_list' => 'IDList',
         'id' => 'Id'
     ];
 
@@ -76,6 +79,7 @@ class CreateVulWhiteFieldResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'id_list' => 'setIdList',
         'id' => 'setId'
     ];
 
@@ -85,6 +89,7 @@ class CreateVulWhiteFieldResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'id_list' => 'getIdList',
         'id' => 'getId'
     ];
 
@@ -138,6 +143,7 @@ class CreateVulWhiteFieldResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['id_list'] = isset($data['id_list']) ? $data['id_list'] : null;
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
     }
 
@@ -164,6 +170,30 @@ class CreateVulWhiteFieldResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets id_list
+     *
+     * @return int[]
+     */
+    public function getIdList()
+    {
+        return $this->container['id_list'];
+    }
+
+    /**
+     * Sets id_list
+     *
+     * @param int[] $id_list id_list
+     *
+     * @return $this
+     */
+    public function setIdList($id_list)
+    {
+        $this->container['id_list'] = $id_list;
+
+        return $this;
+    }
 
     /**
      * Gets id

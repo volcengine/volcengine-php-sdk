@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAccess
+class ListCustomResponsePagesResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ResponseMetadataForListCustomPageOutput';
+    protected static $swaggerModelName = 'ListCustomResponsePagesResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,12 +28,11 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'action' => 'string',
-        'error' => '\Volcengine\Waf\Model\ErrorForListCustomPageOutput',
-        'region' => 'string',
-        'request_id' => 'string',
-        'service' => 'string',
-        'version' => 'string'
+        'count' => 'int',
+        'current_page' => 'int',
+        'data' => '\Volcengine\Waf\Model\DataForListCustomResponsePagesOutput[]',
+        'page_size' => 'int',
+        'total_count' => 'int'
     ];
 
     /**
@@ -42,12 +41,11 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'action' => null,
-        'error' => null,
-        'region' => null,
-        'request_id' => null,
-        'service' => null,
-        'version' => null
+        'count' => 'int32',
+        'current_page' => 'int32',
+        'data' => null,
+        'page_size' => 'int32',
+        'total_count' => 'int32'
     ];
 
     /**
@@ -77,12 +75,11 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
      * @var string[]
      */
     protected static $attributeMap = [
-        'action' => 'Action',
-        'error' => 'Error',
-        'region' => 'Region',
-        'request_id' => 'RequestId',
-        'service' => 'Service',
-        'version' => 'Version'
+        'count' => 'Count',
+        'current_page' => 'CurrentPage',
+        'data' => 'Data',
+        'page_size' => 'PageSize',
+        'total_count' => 'TotalCount'
     ];
 
     /**
@@ -91,12 +88,11 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
      * @var string[]
      */
     protected static $setters = [
-        'action' => 'setAction',
-        'error' => 'setError',
-        'region' => 'setRegion',
-        'request_id' => 'setRequestId',
-        'service' => 'setService',
-        'version' => 'setVersion'
+        'count' => 'setCount',
+        'current_page' => 'setCurrentPage',
+        'data' => 'setData',
+        'page_size' => 'setPageSize',
+        'total_count' => 'setTotalCount'
     ];
 
     /**
@@ -105,12 +101,11 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
      * @var string[]
      */
     protected static $getters = [
-        'action' => 'getAction',
-        'error' => 'getError',
-        'region' => 'getRegion',
-        'request_id' => 'getRequestId',
-        'service' => 'getService',
-        'version' => 'getVersion'
+        'count' => 'getCount',
+        'current_page' => 'getCurrentPage',
+        'data' => 'getData',
+        'page_size' => 'getPageSize',
+        'total_count' => 'getTotalCount'
     ];
 
     /**
@@ -163,12 +158,11 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
      */
     public function __construct($data = null)
     {
-        $this->container['action'] = isset($data['action']) ? $data['action'] : null;
-        $this->container['error'] = isset($data['error']) ? $data['error'] : null;
-        $this->container['region'] = isset($data['region']) ? $data['region'] : null;
-        $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
-        $this->container['service'] = isset($data['service']) ? $data['service'] : null;
-        $this->container['version'] = isset($data['version']) ? $data['version'] : null;
+        $this->container['count'] = isset($data['count']) ? $data['count'] : null;
+        $this->container['current_page'] = isset($data['current_page']) ? $data['current_page'] : null;
+        $this->container['data'] = isset($data['data']) ? $data['data'] : null;
+        $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
+        $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
     }
 
     /**
@@ -196,145 +190,121 @@ class ResponseMetadataForListCustomPageOutput implements ModelInterface, ArrayAc
 
 
     /**
-     * Gets action
+     * Gets count
      *
-     * @return string
+     * @return int
      */
-    public function getAction()
+    public function getCount()
     {
-        return $this->container['action'];
+        return $this->container['count'];
     }
 
     /**
-     * Sets action
+     * Sets count
      *
-     * @param string $action action
+     * @param int $count count
      *
      * @return $this
      */
-    public function setAction($action)
+    public function setCount($count)
     {
-        $this->container['action'] = $action;
+        $this->container['count'] = $count;
 
         return $this;
     }
 
     /**
-     * Gets error
+     * Gets current_page
      *
-     * @return \Volcengine\Waf\Model\ErrorForListCustomPageOutput
+     * @return int
      */
-    public function getError()
+    public function getCurrentPage()
     {
-        return $this->container['error'];
+        return $this->container['current_page'];
     }
 
     /**
-     * Sets error
+     * Sets current_page
      *
-     * @param \Volcengine\Waf\Model\ErrorForListCustomPageOutput $error error
+     * @param int $current_page current_page
      *
      * @return $this
      */
-    public function setError($error)
+    public function setCurrentPage($current_page)
     {
-        $this->container['error'] = $error;
+        $this->container['current_page'] = $current_page;
 
         return $this;
     }
 
     /**
-     * Gets region
+     * Gets data
      *
-     * @return string
+     * @return \Volcengine\Waf\Model\DataForListCustomResponsePagesOutput[]
      */
-    public function getRegion()
+    public function getData()
     {
-        return $this->container['region'];
+        return $this->container['data'];
     }
 
     /**
-     * Sets region
+     * Sets data
      *
-     * @param string $region region
+     * @param \Volcengine\Waf\Model\DataForListCustomResponsePagesOutput[] $data data
      *
      * @return $this
      */
-    public function setRegion($region)
+    public function setData($data)
     {
-        $this->container['region'] = $region;
+        $this->container['data'] = $data;
 
         return $this;
     }
 
     /**
-     * Gets request_id
+     * Gets page_size
      *
-     * @return string
+     * @return int
      */
-    public function getRequestId()
+    public function getPageSize()
     {
-        return $this->container['request_id'];
+        return $this->container['page_size'];
     }
 
     /**
-     * Sets request_id
+     * Sets page_size
      *
-     * @param string $request_id request_id
+     * @param int $page_size page_size
      *
      * @return $this
      */
-    public function setRequestId($request_id)
+    public function setPageSize($page_size)
     {
-        $this->container['request_id'] = $request_id;
+        $this->container['page_size'] = $page_size;
 
         return $this;
     }
 
     /**
-     * Gets service
+     * Gets total_count
      *
-     * @return string
+     * @return int
      */
-    public function getService()
+    public function getTotalCount()
     {
-        return $this->container['service'];
+        return $this->container['total_count'];
     }
 
     /**
-     * Sets service
+     * Sets total_count
      *
-     * @param string $service service
+     * @param int $total_count total_count
      *
      * @return $this
      */
-    public function setService($service)
+    public function setTotalCount($total_count)
     {
-        $this->container['service'] = $service;
-
-        return $this;
-    }
-
-    /**
-     * Gets version
-     *
-     * @return string
-     */
-    public function getVersion()
-    {
-        return $this->container['version'];
-    }
-
-    /**
-     * Sets version
-     *
-     * @param string $version version
-     *
-     * @return $this
-     */
-    public function setVersion($version)
-    {
-        $this->container['version'] = $version;
+        $this->container['total_count'] = $total_count;
 
         return $this;
     }

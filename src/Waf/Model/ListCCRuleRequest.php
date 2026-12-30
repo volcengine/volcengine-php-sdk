@@ -30,13 +30,16 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'cc_type' => 'int[]',
         'host' => 'string',
+        'order_by_priority' => 'string',
         'page' => 'int',
         'page_size' => 'int',
         'path_order_by' => 'string',
         'project_name' => 'string',
         'rule_name' => 'string',
         'rule_tag' => 'string',
+        'time_order_by' => 'string',
         'url' => 'string',
+        'view_mode' => 'string',
         'waf_instance_id' => 'string'
     ];
 
@@ -48,13 +51,16 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'cc_type' => 'int32',
         'host' => null,
+        'order_by_priority' => null,
         'page' => 'int32',
         'page_size' => 'int32',
         'path_order_by' => null,
         'project_name' => null,
         'rule_name' => null,
         'rule_tag' => null,
+        'time_order_by' => null,
         'url' => null,
+        'view_mode' => null,
         'waf_instance_id' => null
     ];
 
@@ -87,13 +93,16 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'cc_type' => 'CCType',
         'host' => 'Host',
+        'order_by_priority' => 'OrderByPriority',
         'page' => 'Page',
         'page_size' => 'PageSize',
         'path_order_by' => 'PathOrderBy',
         'project_name' => 'ProjectName',
         'rule_name' => 'RuleName',
         'rule_tag' => 'RuleTag',
+        'time_order_by' => 'TimeOrderBy',
         'url' => 'Url',
+        'view_mode' => 'ViewMode',
         'waf_instance_id' => 'WAFInstanceID'
     ];
 
@@ -105,13 +114,16 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     protected static $setters = [
         'cc_type' => 'setCcType',
         'host' => 'setHost',
+        'order_by_priority' => 'setOrderByPriority',
         'page' => 'setPage',
         'page_size' => 'setPageSize',
         'path_order_by' => 'setPathOrderBy',
         'project_name' => 'setProjectName',
         'rule_name' => 'setRuleName',
         'rule_tag' => 'setRuleTag',
+        'time_order_by' => 'setTimeOrderBy',
         'url' => 'setUrl',
+        'view_mode' => 'setViewMode',
         'waf_instance_id' => 'setWafInstanceId'
     ];
 
@@ -123,13 +135,16 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     protected static $getters = [
         'cc_type' => 'getCcType',
         'host' => 'getHost',
+        'order_by_priority' => 'getOrderByPriority',
         'page' => 'getPage',
         'page_size' => 'getPageSize',
         'path_order_by' => 'getPathOrderBy',
         'project_name' => 'getProjectName',
         'rule_name' => 'getRuleName',
         'rule_tag' => 'getRuleTag',
+        'time_order_by' => 'getTimeOrderBy',
         'url' => 'getUrl',
+        'view_mode' => 'getViewMode',
         'waf_instance_id' => 'getWafInstanceId'
     ];
 
@@ -164,10 +179,29 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const ORDER_BY_PRIORITY_ASC = 'ASC';
+    const ORDER_BY_PRIORITY_DESC = 'DESC';
     const PATH_ORDER_BY_ASC = 'ASC';
     const PATH_ORDER_BY_DESC = 'DESC';
+    const TIME_ORDER_BY_ASC = 'ASC';
+    const TIME_ORDER_BY_DESC = 'DESC';
+    const VIEW_MODE_GROUP_LEGACY = 'group_legacy';
+    const VIEW_MODE_PRIORITY_FLAT = 'priority_flat';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getOrderByPriorityAllowableValues()
+    {
+        return [
+            self::ORDER_BY_PRIORITY_ASC,
+            self::ORDER_BY_PRIORITY_DESC,
+        ];
+    }
     
     /**
      * Gets allowable values of the enum
@@ -179,6 +213,32 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
         return [
             self::PATH_ORDER_BY_ASC,
             self::PATH_ORDER_BY_DESC,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTimeOrderByAllowableValues()
+    {
+        return [
+            self::TIME_ORDER_BY_ASC,
+            self::TIME_ORDER_BY_DESC,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getViewModeAllowableValues()
+    {
+        return [
+            self::VIEW_MODE_GROUP_LEGACY,
+            self::VIEW_MODE_PRIORITY_FLAT,
         ];
     }
     
@@ -200,13 +260,16 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     {
         $this->container['cc_type'] = isset($data['cc_type']) ? $data['cc_type'] : null;
         $this->container['host'] = isset($data['host']) ? $data['host'] : null;
+        $this->container['order_by_priority'] = isset($data['order_by_priority']) ? $data['order_by_priority'] : null;
         $this->container['page'] = isset($data['page']) ? $data['page'] : null;
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
         $this->container['path_order_by'] = isset($data['path_order_by']) ? $data['path_order_by'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['rule_name'] = isset($data['rule_name']) ? $data['rule_name'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
+        $this->container['time_order_by'] = isset($data['time_order_by']) ? $data['time_order_by'] : null;
         $this->container['url'] = isset($data['url']) ? $data['url'] : null;
+        $this->container['view_mode'] = isset($data['view_mode']) ? $data['view_mode'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
     }
 
@@ -222,10 +285,34 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
         if ($this->container['host'] === null) {
             $invalidProperties[] = "'host' can't be null";
         }
+        $allowedValues = $this->getOrderByPriorityAllowableValues();
+        if (!is_null($this->container['order_by_priority']) && !in_array($this->container['order_by_priority'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'order_by_priority', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
         $allowedValues = $this->getPathOrderByAllowableValues();
         if (!is_null($this->container['path_order_by']) && !in_array($this->container['path_order_by'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value for 'path_order_by', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getTimeOrderByAllowableValues();
+        if (!is_null($this->container['time_order_by']) && !in_array($this->container['time_order_by'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'time_order_by', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getViewModeAllowableValues();
+        if (!is_null($this->container['view_mode']) && !in_array($this->container['view_mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'view_mode', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -289,6 +376,39 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     public function setHost($host)
     {
         $this->container['host'] = $host;
+
+        return $this;
+    }
+
+    /**
+     * Gets order_by_priority
+     *
+     * @return string
+     */
+    public function getOrderByPriority()
+    {
+        return $this->container['order_by_priority'];
+    }
+
+    /**
+     * Sets order_by_priority
+     *
+     * @param string $order_by_priority order_by_priority
+     *
+     * @return $this
+     */
+    public function setOrderByPriority($order_by_priority)
+    {
+        $allowedValues = $this->getOrderByPriorityAllowableValues();
+        if (!is_null($order_by_priority) && !in_array($order_by_priority, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'order_by_priority', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['order_by_priority'] = $order_by_priority;
 
         return $this;
     }
@@ -447,6 +567,39 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets time_order_by
+     *
+     * @return string
+     */
+    public function getTimeOrderBy()
+    {
+        return $this->container['time_order_by'];
+    }
+
+    /**
+     * Sets time_order_by
+     *
+     * @param string $time_order_by time_order_by
+     *
+     * @return $this
+     */
+    public function setTimeOrderBy($time_order_by)
+    {
+        $allowedValues = $this->getTimeOrderByAllowableValues();
+        if (!is_null($time_order_by) && !in_array($time_order_by, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'time_order_by', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['time_order_by'] = $time_order_by;
+
+        return $this;
+    }
+
+    /**
      * Gets url
      *
      * @return string
@@ -466,6 +619,39 @@ class ListCCRuleRequest implements ModelInterface, ArrayAccess
     public function setUrl($url)
     {
         $this->container['url'] = $url;
+
+        return $this;
+    }
+
+    /**
+     * Gets view_mode
+     *
+     * @return string
+     */
+    public function getViewMode()
+    {
+        return $this->container['view_mode'];
+    }
+
+    /**
+     * Sets view_mode
+     *
+     * @param string $view_mode view_mode
+     *
+     * @return $this
+     */
+    public function setViewMode($view_mode)
+    {
+        $allowedValues = $this->getViewModeAllowableValues();
+        if (!is_null($view_mode) && !in_array($view_mode, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'view_mode', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['view_mode'] = $view_mode;
 
         return $this;
     }

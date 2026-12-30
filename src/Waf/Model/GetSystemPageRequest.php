@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
+class GetSystemPageRequest implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ConvertRuleGroupForListCCRuleOutput';
+    protected static $swaggerModelName = 'GetSystemPageRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,8 +28,7 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'group' => '\Volcengine\Waf\Model\ConvertGroupForListCCRuleOutput',
-        'rules' => '\Volcengine\Waf\Model\ConvertRuleForListCCRuleOutput[]'
+        'project_name' => 'string'
     ];
 
     /**
@@ -38,8 +37,7 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'group' => null,
-        'rules' => null
+        'project_name' => null
     ];
 
     /**
@@ -69,8 +67,7 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'group' => 'Group',
-        'rules' => 'Rules'
+        'project_name' => 'ProjectName'
     ];
 
     /**
@@ -79,8 +76,7 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'group' => 'setGroup',
-        'rules' => 'setRules'
+        'project_name' => 'setProjectName'
     ];
 
     /**
@@ -89,8 +85,7 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'group' => 'getGroup',
-        'rules' => 'getRules'
+        'project_name' => 'getProjectName'
     ];
 
     /**
@@ -143,8 +138,7 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['group'] = isset($data['group']) ? $data['group'] : null;
-        $this->container['rules'] = isset($data['rules']) ? $data['rules'] : null;
+        $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
     }
 
     /**
@@ -172,49 +166,25 @@ class ConvertRuleGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets group
+     * Gets project_name
      *
-     * @return \Volcengine\Waf\Model\ConvertGroupForListCCRuleOutput
+     * @return string
      */
-    public function getGroup()
+    public function getProjectName()
     {
-        return $this->container['group'];
+        return $this->container['project_name'];
     }
 
     /**
-     * Sets group
+     * Sets project_name
      *
-     * @param \Volcengine\Waf\Model\ConvertGroupForListCCRuleOutput $group group
+     * @param string $project_name project_name
      *
      * @return $this
      */
-    public function setGroup($group)
+    public function setProjectName($project_name)
     {
-        $this->container['group'] = $group;
-
-        return $this;
-    }
-
-    /**
-     * Gets rules
-     *
-     * @return \Volcengine\Waf\Model\ConvertRuleForListCCRuleOutput[]
-     */
-    public function getRules()
-    {
-        return $this->container['rules'];
-    }
-
-    /**
-     * Sets rules
-     *
-     * @param \Volcengine\Waf\Model\ConvertRuleForListCCRuleOutput[] $rules rules
-     *
-     * @return $this
-     */
-    public function setRules($rules)
-    {
-        $this->container['rules'] = $rules;
+        $this->container['project_name'] = $project_name;
 
         return $this;
     }

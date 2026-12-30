@@ -42,6 +42,7 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
         'host' => 'string',
         'name' => 'string',
         'path_threshold' => 'int',
+        'priority' => 'int',
         'project_name' => 'string',
         'rule_priority' => 'int',
         'rule_tag' => 'string',
@@ -74,6 +75,7 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
         'host' => null,
         'name' => null,
         'path_threshold' => 'int32',
+        'priority' => 'int32',
         'project_name' => null,
         'rule_priority' => 'int32',
         'rule_tag' => null,
@@ -127,6 +129,7 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
         'host' => 'Host',
         'name' => 'Name',
         'path_threshold' => 'PathThreshold',
+        'priority' => 'Priority',
         'project_name' => 'ProjectName',
         'rule_priority' => 'RulePriority',
         'rule_tag' => 'RuleTag',
@@ -159,6 +162,7 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
         'host' => 'setHost',
         'name' => 'setName',
         'path_threshold' => 'setPathThreshold',
+        'priority' => 'setPriority',
         'project_name' => 'setProjectName',
         'rule_priority' => 'setRulePriority',
         'rule_tag' => 'setRuleTag',
@@ -191,6 +195,7 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
         'host' => 'getHost',
         'name' => 'getName',
         'path_threshold' => 'getPathThreshold',
+        'priority' => 'getPriority',
         'project_name' => 'getProjectName',
         'rule_priority' => 'getRulePriority',
         'rule_tag' => 'getRuleTag',
@@ -284,6 +289,7 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
         $this->container['host'] = isset($data['host']) ? $data['host'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['path_threshold'] = isset($data['path_threshold']) ? $data['path_threshold'] : null;
+        $this->container['priority'] = isset($data['priority']) ? $data['priority'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['rule_priority'] = isset($data['rule_priority']) ? $data['rule_priority'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
@@ -319,9 +325,6 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
         }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
-        }
-        if ($this->container['rule_priority'] === null) {
-            $invalidProperties[] = "'rule_priority' can't be null";
         }
         if ($this->container['url'] === null) {
             $invalidProperties[] = "'url' can't be null";
@@ -681,6 +684,30 @@ class CreateCCRuleRequest implements ModelInterface, ArrayAccess
     public function setPathThreshold($path_threshold)
     {
         $this->container['path_threshold'] = $path_threshold;
+
+        return $this;
+    }
+
+    /**
+     * Gets priority
+     *
+     * @return int
+     */
+    public function getPriority()
+    {
+        return $this->container['priority'];
+    }
+
+    /**
+     * Sets priority
+     *
+     * @param int $priority priority
+     *
+     * @return $this
+     */
+    public function setPriority($priority)
+    {
+        $this->container['priority'] = $priority;
 
         return $this;
     }

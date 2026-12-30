@@ -36,7 +36,8 @@ class DataForListSystemBotConfigOutput implements ModelInterface, ArrayAccess
         'name' => 'string',
         'rule_tag' => 'string',
         'sub_rules' => '\Volcengine\Waf\Model\SubRuleForListSystemBotConfigOutput[]',
-        'verification_exemption_time' => 'int'
+        'verification_exemption_time' => 'int',
+        'wba_available' => 'bool'
     ];
 
     /**
@@ -53,7 +54,8 @@ class DataForListSystemBotConfigOutput implements ModelInterface, ArrayAccess
         'name' => null,
         'rule_tag' => null,
         'sub_rules' => null,
-        'verification_exemption_time' => 'int32'
+        'verification_exemption_time' => 'int32',
+        'wba_available' => null
     ];
 
     /**
@@ -91,7 +93,8 @@ class DataForListSystemBotConfigOutput implements ModelInterface, ArrayAccess
         'name' => 'Name',
         'rule_tag' => 'RuleTag',
         'sub_rules' => 'SubRules',
-        'verification_exemption_time' => 'VerificationExemptionTime'
+        'verification_exemption_time' => 'VerificationExemptionTime',
+        'wba_available' => 'WBAAvailable'
     ];
 
     /**
@@ -108,7 +111,8 @@ class DataForListSystemBotConfigOutput implements ModelInterface, ArrayAccess
         'name' => 'setName',
         'rule_tag' => 'setRuleTag',
         'sub_rules' => 'setSubRules',
-        'verification_exemption_time' => 'setVerificationExemptionTime'
+        'verification_exemption_time' => 'setVerificationExemptionTime',
+        'wba_available' => 'setWbaAvailable'
     ];
 
     /**
@@ -125,7 +129,8 @@ class DataForListSystemBotConfigOutput implements ModelInterface, ArrayAccess
         'name' => 'getName',
         'rule_tag' => 'getRuleTag',
         'sub_rules' => 'getSubRules',
-        'verification_exemption_time' => 'getVerificationExemptionTime'
+        'verification_exemption_time' => 'getVerificationExemptionTime',
+        'wba_available' => 'getWbaAvailable'
     ];
 
     /**
@@ -187,6 +192,7 @@ class DataForListSystemBotConfigOutput implements ModelInterface, ArrayAccess
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
         $this->container['sub_rules'] = isset($data['sub_rules']) ? $data['sub_rules'] : null;
         $this->container['verification_exemption_time'] = isset($data['verification_exemption_time']) ? $data['verification_exemption_time'] : null;
+        $this->container['wba_available'] = isset($data['wba_available']) ? $data['wba_available'] : null;
     }
 
     /**
@@ -425,6 +431,30 @@ class DataForListSystemBotConfigOutput implements ModelInterface, ArrayAccess
     public function setVerificationExemptionTime($verification_exemption_time)
     {
         $this->container['verification_exemption_time'] = $verification_exemption_time;
+
+        return $this;
+    }
+
+    /**
+     * Gets wba_available
+     *
+     * @return bool
+     */
+    public function getWbaAvailable()
+    {
+        return $this->container['wba_available'];
+    }
+
+    /**
+     * Sets wba_available
+     *
+     * @param bool $wba_available wba_available
+     *
+     * @return $this
+     */
+    public function setWbaAvailable($wba_available)
+    {
+        $this->container['wba_available'] = $wba_available;
 
         return $this;
     }

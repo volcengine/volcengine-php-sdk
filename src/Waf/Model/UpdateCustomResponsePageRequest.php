@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
+class UpdateCustomResponsePageRequest implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ResultForListCustomPageOutput';
+    protected static $swaggerModelName = 'UpdateCustomResponsePageRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,24 +28,17 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'accurate' => '\Volcengine\Waf\Model\AccurateForListCustomPageOutput',
-        'advanced' => 'int',
         'body' => 'string',
-        'client_ip' => 'string',
-        'code' => 'string',
         'content_type' => 'string',
         'description' => 'string',
         'enable' => 'int',
-        'host' => 'string',
+        'headers' => '\Volcengine\Waf\Model\HeaderForUpdateCustomResponsePageInput[]',
         'id' => 'int',
+        'is_default' => 'bool',
         'name' => 'string',
-        'page_mode' => 'int',
-        'policy' => 'int',
-        'prefix_switch' => 'int',
-        'redirect_url' => 'string',
-        'rule_tag' => 'string',
-        'update_time' => 'string',
-        'url' => 'string'
+        'project_name' => 'string',
+        'response_code' => 'string',
+        'trace_id_enabled' => 'int'
     ];
 
     /**
@@ -54,24 +47,17 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'accurate' => null,
-        'advanced' => 'int32',
         'body' => null,
-        'client_ip' => null,
-        'code' => null,
         'content_type' => null,
         'description' => null,
         'enable' => 'int32',
-        'host' => null,
+        'headers' => null,
         'id' => 'int32',
+        'is_default' => null,
         'name' => null,
-        'page_mode' => 'int32',
-        'policy' => 'int32',
-        'prefix_switch' => 'int32',
-        'redirect_url' => null,
-        'rule_tag' => null,
-        'update_time' => null,
-        'url' => null
+        'project_name' => null,
+        'response_code' => null,
+        'trace_id_enabled' => 'int32'
     ];
 
     /**
@@ -101,24 +87,17 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'accurate' => 'Accurate',
-        'advanced' => 'Advanced',
         'body' => 'Body',
-        'client_ip' => 'ClientIp',
-        'code' => 'Code',
         'content_type' => 'ContentType',
         'description' => 'Description',
         'enable' => 'Enable',
-        'host' => 'Host',
+        'headers' => 'Headers',
         'id' => 'Id',
+        'is_default' => 'IsDefault',
         'name' => 'Name',
-        'page_mode' => 'PageMode',
-        'policy' => 'Policy',
-        'prefix_switch' => 'PrefixSwitch',
-        'redirect_url' => 'RedirectUrl',
-        'rule_tag' => 'RuleTag',
-        'update_time' => 'UpdateTime',
-        'url' => 'Url'
+        'project_name' => 'ProjectName',
+        'response_code' => 'ResponseCode',
+        'trace_id_enabled' => 'TraceIdEnabled'
     ];
 
     /**
@@ -127,24 +106,17 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'accurate' => 'setAccurate',
-        'advanced' => 'setAdvanced',
         'body' => 'setBody',
-        'client_ip' => 'setClientIp',
-        'code' => 'setCode',
         'content_type' => 'setContentType',
         'description' => 'setDescription',
         'enable' => 'setEnable',
-        'host' => 'setHost',
+        'headers' => 'setHeaders',
         'id' => 'setId',
+        'is_default' => 'setIsDefault',
         'name' => 'setName',
-        'page_mode' => 'setPageMode',
-        'policy' => 'setPolicy',
-        'prefix_switch' => 'setPrefixSwitch',
-        'redirect_url' => 'setRedirectUrl',
-        'rule_tag' => 'setRuleTag',
-        'update_time' => 'setUpdateTime',
-        'url' => 'setUrl'
+        'project_name' => 'setProjectName',
+        'response_code' => 'setResponseCode',
+        'trace_id_enabled' => 'setTraceIdEnabled'
     ];
 
     /**
@@ -153,24 +125,17 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'accurate' => 'getAccurate',
-        'advanced' => 'getAdvanced',
         'body' => 'getBody',
-        'client_ip' => 'getClientIp',
-        'code' => 'getCode',
         'content_type' => 'getContentType',
         'description' => 'getDescription',
         'enable' => 'getEnable',
-        'host' => 'getHost',
+        'headers' => 'getHeaders',
         'id' => 'getId',
+        'is_default' => 'getIsDefault',
         'name' => 'getName',
-        'page_mode' => 'getPageMode',
-        'policy' => 'getPolicy',
-        'prefix_switch' => 'getPrefixSwitch',
-        'redirect_url' => 'getRedirectUrl',
-        'rule_tag' => 'getRuleTag',
-        'update_time' => 'getUpdateTime',
-        'url' => 'getUrl'
+        'project_name' => 'getProjectName',
+        'response_code' => 'getResponseCode',
+        'trace_id_enabled' => 'getTraceIdEnabled'
     ];
 
     /**
@@ -223,24 +188,17 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['accurate'] = isset($data['accurate']) ? $data['accurate'] : null;
-        $this->container['advanced'] = isset($data['advanced']) ? $data['advanced'] : null;
         $this->container['body'] = isset($data['body']) ? $data['body'] : null;
-        $this->container['client_ip'] = isset($data['client_ip']) ? $data['client_ip'] : null;
-        $this->container['code'] = isset($data['code']) ? $data['code'] : null;
         $this->container['content_type'] = isset($data['content_type']) ? $data['content_type'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['enable'] = isset($data['enable']) ? $data['enable'] : null;
-        $this->container['host'] = isset($data['host']) ? $data['host'] : null;
+        $this->container['headers'] = isset($data['headers']) ? $data['headers'] : null;
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
+        $this->container['is_default'] = isset($data['is_default']) ? $data['is_default'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
-        $this->container['page_mode'] = isset($data['page_mode']) ? $data['page_mode'] : null;
-        $this->container['policy'] = isset($data['policy']) ? $data['policy'] : null;
-        $this->container['prefix_switch'] = isset($data['prefix_switch']) ? $data['prefix_switch'] : null;
-        $this->container['redirect_url'] = isset($data['redirect_url']) ? $data['redirect_url'] : null;
-        $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
-        $this->container['update_time'] = isset($data['update_time']) ? $data['update_time'] : null;
-        $this->container['url'] = isset($data['url']) ? $data['url'] : null;
+        $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
+        $this->container['response_code'] = isset($data['response_code']) ? $data['response_code'] : null;
+        $this->container['trace_id_enabled'] = isset($data['trace_id_enabled']) ? $data['trace_id_enabled'] : null;
     }
 
     /**
@@ -252,6 +210,18 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['content_type'] === null) {
+            $invalidProperties[] = "'content_type' can't be null";
+        }
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['response_code'] === null) {
+            $invalidProperties[] = "'response_code' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -266,54 +236,6 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets accurate
-     *
-     * @return \Volcengine\Waf\Model\AccurateForListCustomPageOutput
-     */
-    public function getAccurate()
-    {
-        return $this->container['accurate'];
-    }
-
-    /**
-     * Sets accurate
-     *
-     * @param \Volcengine\Waf\Model\AccurateForListCustomPageOutput $accurate accurate
-     *
-     * @return $this
-     */
-    public function setAccurate($accurate)
-    {
-        $this->container['accurate'] = $accurate;
-
-        return $this;
-    }
-
-    /**
-     * Gets advanced
-     *
-     * @return int
-     */
-    public function getAdvanced()
-    {
-        return $this->container['advanced'];
-    }
-
-    /**
-     * Sets advanced
-     *
-     * @param int $advanced advanced
-     *
-     * @return $this
-     */
-    public function setAdvanced($advanced)
-    {
-        $this->container['advanced'] = $advanced;
-
-        return $this;
-    }
 
     /**
      * Gets body
@@ -335,54 +257,6 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
     public function setBody($body)
     {
         $this->container['body'] = $body;
-
-        return $this;
-    }
-
-    /**
-     * Gets client_ip
-     *
-     * @return string
-     */
-    public function getClientIp()
-    {
-        return $this->container['client_ip'];
-    }
-
-    /**
-     * Sets client_ip
-     *
-     * @param string $client_ip client_ip
-     *
-     * @return $this
-     */
-    public function setClientIp($client_ip)
-    {
-        $this->container['client_ip'] = $client_ip;
-
-        return $this;
-    }
-
-    /**
-     * Gets code
-     *
-     * @return string
-     */
-    public function getCode()
-    {
-        return $this->container['code'];
-    }
-
-    /**
-     * Sets code
-     *
-     * @param string $code code
-     *
-     * @return $this
-     */
-    public function setCode($code)
-    {
-        $this->container['code'] = $code;
 
         return $this;
     }
@@ -460,25 +334,25 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets host
+     * Gets headers
      *
-     * @return string
+     * @return \Volcengine\Waf\Model\HeaderForUpdateCustomResponsePageInput[]
      */
-    public function getHost()
+    public function getHeaders()
     {
-        return $this->container['host'];
+        return $this->container['headers'];
     }
 
     /**
-     * Sets host
+     * Sets headers
      *
-     * @param string $host host
+     * @param \Volcengine\Waf\Model\HeaderForUpdateCustomResponsePageInput[] $headers headers
      *
      * @return $this
      */
-    public function setHost($host)
+    public function setHeaders($headers)
     {
-        $this->container['host'] = $host;
+        $this->container['headers'] = $headers;
 
         return $this;
     }
@@ -508,6 +382,30 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets is_default
+     *
+     * @return bool
+     */
+    public function getIsDefault()
+    {
+        return $this->container['is_default'];
+    }
+
+    /**
+     * Sets is_default
+     *
+     * @param bool $is_default is_default
+     *
+     * @return $this
+     */
+    public function setIsDefault($is_default)
+    {
+        $this->container['is_default'] = $is_default;
+
+        return $this;
+    }
+
+    /**
      * Gets name
      *
      * @return string
@@ -532,169 +430,73 @@ class ResultForListCustomPageOutput implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets page_mode
+     * Gets project_name
+     *
+     * @return string
+     */
+    public function getProjectName()
+    {
+        return $this->container['project_name'];
+    }
+
+    /**
+     * Sets project_name
+     *
+     * @param string $project_name project_name
+     *
+     * @return $this
+     */
+    public function setProjectName($project_name)
+    {
+        $this->container['project_name'] = $project_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets response_code
+     *
+     * @return string
+     */
+    public function getResponseCode()
+    {
+        return $this->container['response_code'];
+    }
+
+    /**
+     * Sets response_code
+     *
+     * @param string $response_code response_code
+     *
+     * @return $this
+     */
+    public function setResponseCode($response_code)
+    {
+        $this->container['response_code'] = $response_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets trace_id_enabled
      *
      * @return int
      */
-    public function getPageMode()
+    public function getTraceIdEnabled()
     {
-        return $this->container['page_mode'];
+        return $this->container['trace_id_enabled'];
     }
 
     /**
-     * Sets page_mode
+     * Sets trace_id_enabled
      *
-     * @param int $page_mode page_mode
+     * @param int $trace_id_enabled trace_id_enabled
      *
      * @return $this
      */
-    public function setPageMode($page_mode)
+    public function setTraceIdEnabled($trace_id_enabled)
     {
-        $this->container['page_mode'] = $page_mode;
-
-        return $this;
-    }
-
-    /**
-     * Gets policy
-     *
-     * @return int
-     */
-    public function getPolicy()
-    {
-        return $this->container['policy'];
-    }
-
-    /**
-     * Sets policy
-     *
-     * @param int $policy policy
-     *
-     * @return $this
-     */
-    public function setPolicy($policy)
-    {
-        $this->container['policy'] = $policy;
-
-        return $this;
-    }
-
-    /**
-     * Gets prefix_switch
-     *
-     * @return int
-     */
-    public function getPrefixSwitch()
-    {
-        return $this->container['prefix_switch'];
-    }
-
-    /**
-     * Sets prefix_switch
-     *
-     * @param int $prefix_switch prefix_switch
-     *
-     * @return $this
-     */
-    public function setPrefixSwitch($prefix_switch)
-    {
-        $this->container['prefix_switch'] = $prefix_switch;
-
-        return $this;
-    }
-
-    /**
-     * Gets redirect_url
-     *
-     * @return string
-     */
-    public function getRedirectUrl()
-    {
-        return $this->container['redirect_url'];
-    }
-
-    /**
-     * Sets redirect_url
-     *
-     * @param string $redirect_url redirect_url
-     *
-     * @return $this
-     */
-    public function setRedirectUrl($redirect_url)
-    {
-        $this->container['redirect_url'] = $redirect_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets rule_tag
-     *
-     * @return string
-     */
-    public function getRuleTag()
-    {
-        return $this->container['rule_tag'];
-    }
-
-    /**
-     * Sets rule_tag
-     *
-     * @param string $rule_tag rule_tag
-     *
-     * @return $this
-     */
-    public function setRuleTag($rule_tag)
-    {
-        $this->container['rule_tag'] = $rule_tag;
-
-        return $this;
-    }
-
-    /**
-     * Gets update_time
-     *
-     * @return string
-     */
-    public function getUpdateTime()
-    {
-        return $this->container['update_time'];
-    }
-
-    /**
-     * Sets update_time
-     *
-     * @param string $update_time update_time
-     *
-     * @return $this
-     */
-    public function setUpdateTime($update_time)
-    {
-        $this->container['update_time'] = $update_time;
-
-        return $this;
-    }
-
-    /**
-     * Gets url
-     *
-     * @return string
-     */
-    public function getUrl()
-    {
-        return $this->container['url'];
-    }
-
-    /**
-     * Sets url
-     *
-     * @param string $url url
-     *
-     * @return $this
-     */
-    public function setUrl($url)
-    {
-        $this->container['url'] = $url;
+        $this->container['trace_id_enabled'] = $trace_id_enabled;
 
         return $this;
     }

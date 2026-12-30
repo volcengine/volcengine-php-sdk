@@ -28,9 +28,7 @@ class CreateCustomPageResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'id' => 'int',
-        'response_metadata' => '\Volcengine\Waf\Model\ResponseMetadataForCreateCustomPageOutput',
-        'result' => '\Volcengine\Waf\Model\ResultForCreateCustomPageOutput'
+        'id' => 'int'
     ];
 
     /**
@@ -39,9 +37,7 @@ class CreateCustomPageResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'id' => 'int32',
-        'response_metadata' => null,
-        'result' => null
+        'id' => 'int32'
     ];
 
     /**
@@ -71,9 +67,7 @@ class CreateCustomPageResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'Id',
-        'response_metadata' => 'ResponseMetadata',
-        'result' => 'Result'
+        'id' => 'Id'
     ];
 
     /**
@@ -82,9 +76,7 @@ class CreateCustomPageResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId',
-        'response_metadata' => 'setResponseMetadata',
-        'result' => 'setResult'
+        'id' => 'setId'
     ];
 
     /**
@@ -93,9 +85,7 @@ class CreateCustomPageResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId',
-        'response_metadata' => 'getResponseMetadata',
-        'result' => 'getResult'
+        'id' => 'getId'
     ];
 
     /**
@@ -149,8 +139,6 @@ class CreateCustomPageResponse implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
-        $this->container['response_metadata'] = isset($data['response_metadata']) ? $data['response_metadata'] : null;
-        $this->container['result'] = isset($data['result']) ? $data['result'] : null;
     }
 
     /**
@@ -197,54 +185,6 @@ class CreateCustomPageResponse implements ModelInterface, ArrayAccess
     public function setId($id)
     {
         $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
-     * Gets response_metadata
-     *
-     * @return \Volcengine\Waf\Model\ResponseMetadataForCreateCustomPageOutput
-     */
-    public function getResponseMetadata()
-    {
-        return $this->container['response_metadata'];
-    }
-
-    /**
-     * Sets response_metadata
-     *
-     * @param \Volcengine\Waf\Model\ResponseMetadataForCreateCustomPageOutput $response_metadata response_metadata
-     *
-     * @return $this
-     */
-    public function setResponseMetadata($response_metadata)
-    {
-        $this->container['response_metadata'] = $response_metadata;
-
-        return $this;
-    }
-
-    /**
-     * Gets result
-     *
-     * @return \Volcengine\Waf\Model\ResultForCreateCustomPageOutput
-     */
-    public function getResult()
-    {
-        return $this->container['result'];
-    }
-
-    /**
-     * Sets result
-     *
-     * @param \Volcengine\Waf\Model\ResultForCreateCustomPageOutput $result result
-     *
-     * @return $this
-     */
-    public function setResult($result)
-    {
-        $this->container['result'] = $result;
 
         return $this;
     }

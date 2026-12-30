@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
+class AccurateGroupForListCCRuleOutput implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ErrorForUpdateCustomPageOutput';
+    protected static $swaggerModelName = 'AccurateGroupForListCCRuleOutput';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,7 +28,10 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        
+        'accurate_group_priority' => 'int',
+        'accurate_rules' => '\Volcengine\Waf\Model\AccurateRuleForListCCRuleOutput[]',
+        'id' => 'int',
+        'logic' => 'int'
     ];
 
     /**
@@ -37,7 +40,10 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        
+        'accurate_group_priority' => 'int32',
+        'accurate_rules' => null,
+        'id' => 'int32',
+        'logic' => 'int32'
     ];
 
     /**
@@ -67,7 +73,10 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        
+        'accurate_group_priority' => 'AccurateGroupPriority',
+        'accurate_rules' => 'AccurateRules',
+        'id' => 'Id',
+        'logic' => 'Logic'
     ];
 
     /**
@@ -76,7 +85,10 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        
+        'accurate_group_priority' => 'setAccurateGroupPriority',
+        'accurate_rules' => 'setAccurateRules',
+        'id' => 'setId',
+        'logic' => 'setLogic'
     ];
 
     /**
@@ -85,7 +97,10 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        
+        'accurate_group_priority' => 'getAccurateGroupPriority',
+        'accurate_rules' => 'getAccurateRules',
+        'id' => 'getId',
+        'logic' => 'getLogic'
     ];
 
     /**
@@ -138,6 +153,10 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['accurate_group_priority'] = isset($data['accurate_group_priority']) ? $data['accurate_group_priority'] : null;
+        $this->container['accurate_rules'] = isset($data['accurate_rules']) ? $data['accurate_rules'] : null;
+        $this->container['id'] = isset($data['id']) ? $data['id'] : null;
+        $this->container['logic'] = isset($data['logic']) ? $data['logic'] : null;
     }
 
     /**
@@ -163,6 +182,102 @@ class ErrorForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets accurate_group_priority
+     *
+     * @return int
+     */
+    public function getAccurateGroupPriority()
+    {
+        return $this->container['accurate_group_priority'];
+    }
+
+    /**
+     * Sets accurate_group_priority
+     *
+     * @param int $accurate_group_priority accurate_group_priority
+     *
+     * @return $this
+     */
+    public function setAccurateGroupPriority($accurate_group_priority)
+    {
+        $this->container['accurate_group_priority'] = $accurate_group_priority;
+
+        return $this;
+    }
+
+    /**
+     * Gets accurate_rules
+     *
+     * @return \Volcengine\Waf\Model\AccurateRuleForListCCRuleOutput[]
+     */
+    public function getAccurateRules()
+    {
+        return $this->container['accurate_rules'];
+    }
+
+    /**
+     * Sets accurate_rules
+     *
+     * @param \Volcengine\Waf\Model\AccurateRuleForListCCRuleOutput[] $accurate_rules accurate_rules
+     *
+     * @return $this
+     */
+    public function setAccurateRules($accurate_rules)
+    {
+        $this->container['accurate_rules'] = $accurate_rules;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return int
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param int $id id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets logic
+     *
+     * @return int
+     */
+    public function getLogic()
+    {
+        return $this->container['logic'];
+    }
+
+    /**
+     * Sets logic
+     *
+     * @param int $logic logic
+     *
+     * @return $this
+     */
+    public function setLogic($logic)
+    {
+        $this->container['logic'] = $logic;
+
+        return $this;
+    }
     /**
      * Returns true if offset exists. False otherwise.
      *

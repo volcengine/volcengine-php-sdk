@@ -43,6 +43,7 @@ class RuleForListCCRuleOutput implements ModelInterface, ArrayAccess
         'id' => 'int',
         'name' => 'string',
         'path_threshold' => 'int',
+        'priority' => 'int',
         'rule_priority' => 'int',
         'rule_tag' => 'string',
         'single_threshold' => 'int',
@@ -75,6 +76,7 @@ class RuleForListCCRuleOutput implements ModelInterface, ArrayAccess
         'id' => 'int32',
         'name' => null,
         'path_threshold' => 'int32',
+        'priority' => 'int32',
         'rule_priority' => 'int32',
         'rule_tag' => null,
         'single_threshold' => 'int32',
@@ -128,6 +130,7 @@ class RuleForListCCRuleOutput implements ModelInterface, ArrayAccess
         'id' => 'Id',
         'name' => 'Name',
         'path_threshold' => 'PathThreshold',
+        'priority' => 'Priority',
         'rule_priority' => 'RulePriority',
         'rule_tag' => 'RuleTag',
         'single_threshold' => 'SingleThreshold',
@@ -160,6 +163,7 @@ class RuleForListCCRuleOutput implements ModelInterface, ArrayAccess
         'id' => 'setId',
         'name' => 'setName',
         'path_threshold' => 'setPathThreshold',
+        'priority' => 'setPriority',
         'rule_priority' => 'setRulePriority',
         'rule_tag' => 'setRuleTag',
         'single_threshold' => 'setSingleThreshold',
@@ -192,6 +196,7 @@ class RuleForListCCRuleOutput implements ModelInterface, ArrayAccess
         'id' => 'getId',
         'name' => 'getName',
         'path_threshold' => 'getPathThreshold',
+        'priority' => 'getPriority',
         'rule_priority' => 'getRulePriority',
         'rule_tag' => 'getRuleTag',
         'single_threshold' => 'getSingleThreshold',
@@ -285,6 +290,7 @@ class RuleForListCCRuleOutput implements ModelInterface, ArrayAccess
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['path_threshold'] = isset($data['path_threshold']) ? $data['path_threshold'] : null;
+        $this->container['priority'] = isset($data['priority']) ? $data['priority'] : null;
         $this->container['rule_priority'] = isset($data['rule_priority']) ? $data['rule_priority'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
         $this->container['single_threshold'] = isset($data['single_threshold']) ? $data['single_threshold'] : null;
@@ -684,6 +690,30 @@ class RuleForListCCRuleOutput implements ModelInterface, ArrayAccess
     public function setPathThreshold($path_threshold)
     {
         $this->container['path_threshold'] = $path_threshold;
+
+        return $this;
+    }
+
+    /**
+     * Gets priority
+     *
+     * @return int
+     */
+    public function getPriority()
+    {
+        return $this->container['priority'];
+    }
+
+    /**
+     * Sets priority
+     *
+     * @param int $priority priority
+     *
+     * @return $this
+     */
+    public function setPriority($priority)
+    {
+        $this->container['priority'] = $priority;
 
         return $this;
     }

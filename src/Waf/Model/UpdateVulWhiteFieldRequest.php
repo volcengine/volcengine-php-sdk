@@ -37,6 +37,7 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'id' => 'int',
         'name' => 'string',
         'project_name' => 'string',
+        'rule_id_list' => 'string[]',
         'waf_instance_id' => 'string'
     ];
 
@@ -55,6 +56,7 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'id' => 'int32',
         'name' => null,
         'project_name' => null,
+        'rule_id_list' => null,
         'waf_instance_id' => null
     ];
 
@@ -94,6 +96,7 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'id' => 'ID',
         'name' => 'Name',
         'project_name' => 'ProjectName',
+        'rule_id_list' => 'RuleIDList',
         'waf_instance_id' => 'WAFInstanceID'
     ];
 
@@ -112,6 +115,7 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'id' => 'setId',
         'name' => 'setName',
         'project_name' => 'setProjectName',
+        'rule_id_list' => 'setRuleIdList',
         'waf_instance_id' => 'setWafInstanceId'
     ];
 
@@ -130,6 +134,7 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'id' => 'getId',
         'name' => 'getName',
         'project_name' => 'getProjectName',
+        'rule_id_list' => 'getRuleIdList',
         'waf_instance_id' => 'getWafInstanceId'
     ];
 
@@ -164,8 +169,37 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const FIELD_AREA_URL = 'url';
+    const FIELD_AREA_ARGS = 'args';
+    const FIELD_AREA_HEADERS = 'headers';
+    const FIELD_AREA_COOKIES = 'cookies';
+    const FIELD_AREA_BODYDETAIL = 'bodydetail';
+    const FIELD_AREA_BODYPARAM = 'bodyparam';
+    const FIELD_AREA_BODY = 'body';
+    const FIELD_AREA_BODYJSON = 'bodyjson';
+    const FIELD_AREA_BODYXML = 'bodyxml';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFieldAreaAllowableValues()
+    {
+        return [
+            self::FIELD_AREA_URL,
+            self::FIELD_AREA_ARGS,
+            self::FIELD_AREA_HEADERS,
+            self::FIELD_AREA_COOKIES,
+            self::FIELD_AREA_BODYDETAIL,
+            self::FIELD_AREA_BODYPARAM,
+            self::FIELD_AREA_BODY,
+            self::FIELD_AREA_BODYJSON,
+            self::FIELD_AREA_BODYXML,
+        ];
+    }
     
 
     /**
@@ -192,6 +226,7 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
+        $this->container['rule_id_list'] = isset($data['rule_id_list']) ? $data['rule_id_list'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
     }
 
@@ -207,9 +242,14 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         if ($this->container['enable'] === null) {
             $invalidProperties[] = "'enable' can't be null";
         }
-        if ($this->container['field_area'] === null) {
-            $invalidProperties[] = "'field_area' can't be null";
+        $allowedValues = $this->getFieldAreaAllowableValues();
+        if (!is_null($this->container['field_area']) && !in_array($this->container['field_area'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'field_area', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
         }
+
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
         }
@@ -274,6 +314,15 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
      */
     public function setFieldArea($field_area)
     {
+        $allowedValues = $this->getFieldAreaAllowableValues();
+        if (!is_null($field_area) && !in_array($field_area, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'field_area', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['field_area'] = $field_area;
 
         return $this;
@@ -443,6 +492,30 @@ class UpdateVulWhiteFieldRequest implements ModelInterface, ArrayAccess
     public function setProjectName($project_name)
     {
         $this->container['project_name'] = $project_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets rule_id_list
+     *
+     * @return string[]
+     */
+    public function getRuleIdList()
+    {
+        return $this->container['rule_id_list'];
+    }
+
+    /**
+     * Sets rule_id_list
+     *
+     * @param string[] $rule_id_list rule_id_list
+     *
+     * @return $this
+     */
+    public function setRuleIdList($rule_id_list)
+    {
+        $this->container['rule_id_list'] = $rule_id_list;
 
         return $this;
     }

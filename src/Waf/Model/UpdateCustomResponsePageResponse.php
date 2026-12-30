@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
+class UpdateCustomResponsePageResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'PageInfoForCreateAclRuleOutput';
+    protected static $swaggerModelName = 'UpdateCustomResponsePageResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,10 +28,7 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'count' => 'int',
-        'current_page' => 'int',
-        'page_size' => 'int',
-        'total_count' => 'int'
+        
     ];
 
     /**
@@ -40,10 +37,7 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'count' => 'int32',
-        'current_page' => 'int32',
-        'page_size' => 'int32',
-        'total_count' => 'int32'
+        
     ];
 
     /**
@@ -73,10 +67,7 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'count' => 'Count',
-        'current_page' => 'CurrentPage',
-        'page_size' => 'PageSize',
-        'total_count' => 'TotalCount'
+        
     ];
 
     /**
@@ -85,10 +76,7 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'count' => 'setCount',
-        'current_page' => 'setCurrentPage',
-        'page_size' => 'setPageSize',
-        'total_count' => 'setTotalCount'
+        
     ];
 
     /**
@@ -97,10 +85,7 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'count' => 'getCount',
-        'current_page' => 'getCurrentPage',
-        'page_size' => 'getPageSize',
-        'total_count' => 'getTotalCount'
+        
     ];
 
     /**
@@ -153,10 +138,6 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['count'] = isset($data['count']) ? $data['count'] : null;
-        $this->container['current_page'] = isset($data['current_page']) ? $data['current_page'] : null;
-        $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
-        $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
     }
 
     /**
@@ -182,102 +163,6 @@ class PageInfoForCreateAclRuleOutput implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets count
-     *
-     * @return int
-     */
-    public function getCount()
-    {
-        return $this->container['count'];
-    }
-
-    /**
-     * Sets count
-     *
-     * @param int $count count
-     *
-     * @return $this
-     */
-    public function setCount($count)
-    {
-        $this->container['count'] = $count;
-
-        return $this;
-    }
-
-    /**
-     * Gets current_page
-     *
-     * @return int
-     */
-    public function getCurrentPage()
-    {
-        return $this->container['current_page'];
-    }
-
-    /**
-     * Sets current_page
-     *
-     * @param int $current_page current_page
-     *
-     * @return $this
-     */
-    public function setCurrentPage($current_page)
-    {
-        $this->container['current_page'] = $current_page;
-
-        return $this;
-    }
-
-    /**
-     * Gets page_size
-     *
-     * @return int
-     */
-    public function getPageSize()
-    {
-        return $this->container['page_size'];
-    }
-
-    /**
-     * Sets page_size
-     *
-     * @param int $page_size page_size
-     *
-     * @return $this
-     */
-    public function setPageSize($page_size)
-    {
-        $this->container['page_size'] = $page_size;
-
-        return $this;
-    }
-
-    /**
-     * Gets total_count
-     *
-     * @return int
-     */
-    public function getTotalCount()
-    {
-        return $this->container['total_count'];
-    }
-
-    /**
-     * Sets total_count
-     *
-     * @param int $total_count total_count
-     *
-     * @return $this
-     */
-    public function setTotalCount($total_count)
-    {
-        $this->container['total_count'] = $total_count;
-
-        return $this;
-    }
     /**
      * Returns true if offset exists. False otherwise.
      *
