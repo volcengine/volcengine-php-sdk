@@ -3106,6 +3106,130 @@ class BILLINGApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function listSavingPlanUsageDetails($body = null)
+    {
+        list($response) = $this->listSavingPlanUsageDetailsWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listSavingPlanUsageDetailsWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Billing\Model\ListSavingPlanUsageDetailsResponse';
+        $request = $this->listSavingPlanUsageDetailsRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listSavingPlanUsageDetailsAsync($body = null)
+    {
+        return $this->listSavingPlanUsageDetailsAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listSavingPlanUsageDetailsAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Billing\Model\ListSavingPlanUsageDetailsResponse';
+        $request = $this->listSavingPlanUsageDetailsRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listSavingPlanUsageDetailsRequest($body)
+    {
+        $resourcePath = '/ListSavingPlanUsageDetails/2022-01-01/billing/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listSavingPlans($body = null)
+    {
+        list($response) = $this->listSavingPlansWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listSavingPlansWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Billing\Model\ListSavingPlansResponse';
+        $request = $this->listSavingPlansRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listSavingPlansAsync($body = null)
+    {
+        return $this->listSavingPlansAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listSavingPlansAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Billing\Model\ListSavingPlansResponse';
+        $request = $this->listSavingPlansRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listSavingPlansRequest($body)
+    {
+        $resourcePath = '/ListSavingPlans/2022-01-01/billing/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function listSplitBillDetail($body = null)
     {
         list($response) = $this->listSplitBillDetailWithHttpInfo($body);
