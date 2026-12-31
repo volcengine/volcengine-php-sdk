@@ -1060,6 +1060,130 @@ class DBWApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function disableInstanceManagement($body = null)
+    {
+        list($response) = $this->disableInstanceManagementWithHttpInfo($body);
+        return $response;
+    }
+
+    public function disableInstanceManagementWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\DisableInstanceManagementResponse';
+        $request = $this->disableInstanceManagementRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function disableInstanceManagementAsync($body = null)
+    {
+        return $this->disableInstanceManagementAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function disableInstanceManagementAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\DisableInstanceManagementResponse';
+        $request = $this->disableInstanceManagementRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function disableInstanceManagementRequest($body)
+    {
+        $resourcePath = '/DisableInstanceManagement/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function enableInstanceManagement($body = null)
+    {
+        list($response) = $this->enableInstanceManagementWithHttpInfo($body);
+        return $response;
+    }
+
+    public function enableInstanceManagementWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\EnableInstanceManagementResponse';
+        $request = $this->enableInstanceManagementRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function enableInstanceManagementAsync($body = null)
+    {
+        return $this->enableInstanceManagementAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function enableInstanceManagementAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\EnableInstanceManagementResponse';
+        $request = $this->enableInstanceManagementRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function enableInstanceManagementRequest($body)
+    {
+        $resourcePath = '/EnableInstanceManagement/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function executeSQL($body = null)
     {
         list($response) = $this->executeSQLWithHttpInfo($body);
@@ -1714,6 +1838,68 @@ class DBWApi
     protected function slowQueryAdviceTaskHistoryApiRequest($body)
     {
         $resourcePath = '/SlowQueryAdviceTaskHistoryApi/2018-01-01/dbw/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateInstanceManagementConfig($body = null)
+    {
+        list($response) = $this->updateInstanceManagementConfigWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateInstanceManagementConfigWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\UpdateInstanceManagementConfigResponse';
+        $request = $this->updateInstanceManagementConfigRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateInstanceManagementConfigAsync($body = null)
+    {
+        return $this->updateInstanceManagementConfigAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateInstanceManagementConfigAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Dbw\Model\UpdateInstanceManagementConfigResponse';
+        $request = $this->updateInstanceManagementConfigRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateInstanceManagementConfigRequest($body)
+    {
+        $resourcePath = '/UpdateInstanceManagementConfig/2018-01-01/dbw/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 

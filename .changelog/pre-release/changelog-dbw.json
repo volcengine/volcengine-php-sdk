@@ -1,0 +1,11 @@
+{
+  "actions": [
+    "EnableInstanceManagement",
+    "UpdateInstanceManagementConfig",
+    "DisableInstanceManagement",
+    "DescribeInstances"
+  ],
+  "description": "DBW: 新增 EnableInstanceManagement, UpdateInstanceManagementConfig, DisableInstanceManagement；修改 DescribeInstances",
+  "modules": "service/dbw",
+  "type": "feature"
+}
