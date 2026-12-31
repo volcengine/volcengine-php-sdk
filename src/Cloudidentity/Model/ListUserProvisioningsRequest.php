@@ -30,7 +30,9 @@ class ListUserProvisioningsRequest implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'account_id' => 'string',
         'page_number' => 'int',
-        'page_size' => 'int'
+        'page_size' => 'int',
+        'principal_id' => 'string',
+        'principal_type' => 'string'
     ];
 
     /**
@@ -41,7 +43,9 @@ class ListUserProvisioningsRequest implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'account_id' => null,
         'page_number' => 'int32',
-        'page_size' => 'int32'
+        'page_size' => 'int32',
+        'principal_id' => null,
+        'principal_type' => null
     ];
 
     /**
@@ -73,7 +77,9 @@ class ListUserProvisioningsRequest implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'account_id' => 'AccountId',
         'page_number' => 'PageNumber',
-        'page_size' => 'PageSize'
+        'page_size' => 'PageSize',
+        'principal_id' => 'PrincipalId',
+        'principal_type' => 'PrincipalType'
     ];
 
     /**
@@ -84,7 +90,9 @@ class ListUserProvisioningsRequest implements ModelInterface, ArrayAccess
     protected static $setters = [
         'account_id' => 'setAccountId',
         'page_number' => 'setPageNumber',
-        'page_size' => 'setPageSize'
+        'page_size' => 'setPageSize',
+        'principal_id' => 'setPrincipalId',
+        'principal_type' => 'setPrincipalType'
     ];
 
     /**
@@ -95,7 +103,9 @@ class ListUserProvisioningsRequest implements ModelInterface, ArrayAccess
     protected static $getters = [
         'account_id' => 'getAccountId',
         'page_number' => 'getPageNumber',
-        'page_size' => 'getPageSize'
+        'page_size' => 'getPageSize',
+        'principal_id' => 'getPrincipalId',
+        'principal_type' => 'getPrincipalType'
     ];
 
     /**
@@ -151,6 +161,8 @@ class ListUserProvisioningsRequest implements ModelInterface, ArrayAccess
         $this->container['account_id'] = isset($data['account_id']) ? $data['account_id'] : null;
         $this->container['page_number'] = isset($data['page_number']) ? $data['page_number'] : null;
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
+        $this->container['principal_id'] = isset($data['principal_id']) ? $data['principal_id'] : null;
+        $this->container['principal_type'] = isset($data['principal_type']) ? $data['principal_type'] : null;
     }
 
     /**
@@ -245,6 +257,54 @@ class ListUserProvisioningsRequest implements ModelInterface, ArrayAccess
     public function setPageSize($page_size)
     {
         $this->container['page_size'] = $page_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets principal_id
+     *
+     * @return string
+     */
+    public function getPrincipalId()
+    {
+        return $this->container['principal_id'];
+    }
+
+    /**
+     * Sets principal_id
+     *
+     * @param string $principal_id principal_id
+     *
+     * @return $this
+     */
+    public function setPrincipalId($principal_id)
+    {
+        $this->container['principal_id'] = $principal_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets principal_type
+     *
+     * @return string
+     */
+    public function getPrincipalType()
+    {
+        return $this->container['principal_type'];
+    }
+
+    /**
+     * Sets principal_type
+     *
+     * @param string $principal_type principal_type
+     *
+     * @return $this
+     */
+    public function setPrincipalType($principal_type)
+    {
+        $this->container['principal_type'] = $principal_type;
 
         return $this;
     }

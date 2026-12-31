@@ -31,6 +31,7 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
         'created_time' => 'string',
         'instance_id' => 'string',
         'instance_name' => 'string',
+        'instance_type' => 'string',
         'region' => 'string',
         'status' => 'string'
     ];
@@ -44,6 +45,7 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
         'created_time' => null,
         'instance_id' => null,
         'instance_name' => null,
+        'instance_type' => null,
         'region' => null,
         'status' => null
     ];
@@ -78,6 +80,7 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
         'created_time' => 'CreatedTime',
         'instance_id' => 'InstanceId',
         'instance_name' => 'InstanceName',
+        'instance_type' => 'InstanceType',
         'region' => 'Region',
         'status' => 'Status'
     ];
@@ -91,6 +94,7 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
         'created_time' => 'setCreatedTime',
         'instance_id' => 'setInstanceId',
         'instance_name' => 'setInstanceName',
+        'instance_type' => 'setInstanceType',
         'region' => 'setRegion',
         'status' => 'setStatus'
     ];
@@ -104,6 +108,7 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
         'created_time' => 'getCreatedTime',
         'instance_id' => 'getInstanceId',
         'instance_name' => 'getInstanceName',
+        'instance_type' => 'getInstanceType',
         'region' => 'getRegion',
         'status' => 'getStatus'
     ];
@@ -176,6 +181,7 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
         $this->container['created_time'] = isset($data['created_time']) ? $data['created_time'] : null;
         $this->container['instance_id'] = isset($data['instance_id']) ? $data['instance_id'] : null;
         $this->container['instance_name'] = isset($data['instance_name']) ? $data['instance_name'] : null;
+        $this->container['instance_type'] = isset($data['instance_type']) ? $data['instance_type'] : null;
         $this->container['region'] = isset($data['region']) ? $data['region'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
     }
@@ -280,6 +286,30 @@ class InstanceForGetServiceStatusOutput implements ModelInterface, ArrayAccess
     public function setInstanceName($instance_name)
     {
         $this->container['instance_name'] = $instance_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets instance_type
+     *
+     * @return string
+     */
+    public function getInstanceType()
+    {
+        return $this->container['instance_type'];
+    }
+
+    /**
+     * Sets instance_type
+     *
+     * @param string $instance_type instance_type
+     *
+     * @return $this
+     */
+    public function setInstanceType($instance_type)
+    {
+        $this->container['instance_type'] = $instance_type;
 
         return $this;
     }
