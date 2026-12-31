@@ -29,6 +29,7 @@ class CreateExecutionPlanResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'execution_plan_id' => 'string',
+        'mode' => 'string',
         'stack_id' => 'string',
         'status' => 'string'
     ];
@@ -40,6 +41,7 @@ class CreateExecutionPlanResponse implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'execution_plan_id' => null,
+        'mode' => null,
         'stack_id' => null,
         'status' => null
     ];
@@ -72,6 +74,7 @@ class CreateExecutionPlanResponse implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'execution_plan_id' => 'ExecutionPlanID',
+        'mode' => 'Mode',
         'stack_id' => 'StackID',
         'status' => 'Status'
     ];
@@ -83,6 +86,7 @@ class CreateExecutionPlanResponse implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'execution_plan_id' => 'setExecutionPlanId',
+        'mode' => 'setMode',
         'stack_id' => 'setStackId',
         'status' => 'setStatus'
     ];
@@ -94,6 +98,7 @@ class CreateExecutionPlanResponse implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'execution_plan_id' => 'getExecutionPlanId',
+        'mode' => 'getMode',
         'stack_id' => 'getStackId',
         'status' => 'getStatus'
     ];
@@ -149,6 +154,7 @@ class CreateExecutionPlanResponse implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['execution_plan_id'] = isset($data['execution_plan_id']) ? $data['execution_plan_id'] : null;
+        $this->container['mode'] = isset($data['mode']) ? $data['mode'] : null;
         $this->container['stack_id'] = isset($data['stack_id']) ? $data['stack_id'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
     }
@@ -197,6 +203,30 @@ class CreateExecutionPlanResponse implements ModelInterface, ArrayAccess
     public function setExecutionPlanId($execution_plan_id)
     {
         $this->container['execution_plan_id'] = $execution_plan_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string $mode mode
+     *
+     * @return $this
+     */
+    public function setMode($mode)
+    {
+        $this->container['mode'] = $mode;
 
         return $this;
     }

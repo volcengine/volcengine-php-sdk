@@ -31,6 +31,7 @@ class GetExecutionPlanResponse implements ModelInterface, ArrayAccess
         'changes' => '\Volcengine\Inframanager\Model\ChangeForGetExecutionPlanOutput[]',
         'execution_plan' => '\Volcengine\Inframanager\Model\ExecutionPlanForGetExecutionPlanOutput',
         'next_token' => 'string',
+        'refresh_changes' => '\Volcengine\Inframanager\Model\RefreshChangeForGetExecutionPlanOutput[]',
         'total_count' => 'int'
     ];
 
@@ -43,6 +44,7 @@ class GetExecutionPlanResponse implements ModelInterface, ArrayAccess
         'changes' => null,
         'execution_plan' => null,
         'next_token' => null,
+        'refresh_changes' => null,
         'total_count' => 'int32'
     ];
 
@@ -76,6 +78,7 @@ class GetExecutionPlanResponse implements ModelInterface, ArrayAccess
         'changes' => 'Changes',
         'execution_plan' => 'ExecutionPlan',
         'next_token' => 'NextToken',
+        'refresh_changes' => 'RefreshChanges',
         'total_count' => 'TotalCount'
     ];
 
@@ -88,6 +91,7 @@ class GetExecutionPlanResponse implements ModelInterface, ArrayAccess
         'changes' => 'setChanges',
         'execution_plan' => 'setExecutionPlan',
         'next_token' => 'setNextToken',
+        'refresh_changes' => 'setRefreshChanges',
         'total_count' => 'setTotalCount'
     ];
 
@@ -100,6 +104,7 @@ class GetExecutionPlanResponse implements ModelInterface, ArrayAccess
         'changes' => 'getChanges',
         'execution_plan' => 'getExecutionPlan',
         'next_token' => 'getNextToken',
+        'refresh_changes' => 'getRefreshChanges',
         'total_count' => 'getTotalCount'
     ];
 
@@ -156,6 +161,7 @@ class GetExecutionPlanResponse implements ModelInterface, ArrayAccess
         $this->container['changes'] = isset($data['changes']) ? $data['changes'] : null;
         $this->container['execution_plan'] = isset($data['execution_plan']) ? $data['execution_plan'] : null;
         $this->container['next_token'] = isset($data['next_token']) ? $data['next_token'] : null;
+        $this->container['refresh_changes'] = isset($data['refresh_changes']) ? $data['refresh_changes'] : null;
         $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
     }
 
@@ -251,6 +257,30 @@ class GetExecutionPlanResponse implements ModelInterface, ArrayAccess
     public function setNextToken($next_token)
     {
         $this->container['next_token'] = $next_token;
+
+        return $this;
+    }
+
+    /**
+     * Gets refresh_changes
+     *
+     * @return \Volcengine\Inframanager\Model\RefreshChangeForGetExecutionPlanOutput[]
+     */
+    public function getRefreshChanges()
+    {
+        return $this->container['refresh_changes'];
+    }
+
+    /**
+     * Sets refresh_changes
+     *
+     * @param \Volcengine\Inframanager\Model\RefreshChangeForGetExecutionPlanOutput[] $refresh_changes refresh_changes
+     *
+     * @return $this
+     */
+    public function setRefreshChanges($refresh_changes)
+    {
+        $this->container['refresh_changes'] = $refresh_changes;
 
         return $this;
     }

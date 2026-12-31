@@ -42,6 +42,7 @@ class UpdateStackRequest implements ModelInterface, ArrayAccess
         'template_url' => 'string',
         'template_version' => 'int',
         'timeout_in_minutes' => 'int',
+        'use_previous_variables' => 'bool',
         'variables' => '\Volcengine\Inframanager\Model\VariableForUpdateStackInput[]'
     ];
 
@@ -65,6 +66,7 @@ class UpdateStackRequest implements ModelInterface, ArrayAccess
         'template_url' => null,
         'template_version' => 'int64',
         'timeout_in_minutes' => 'int32',
+        'use_previous_variables' => null,
         'variables' => null
     ];
 
@@ -109,6 +111,7 @@ class UpdateStackRequest implements ModelInterface, ArrayAccess
         'template_url' => 'TemplateURL',
         'template_version' => 'TemplateVersion',
         'timeout_in_minutes' => 'TimeoutInMinutes',
+        'use_previous_variables' => 'UsePreviousVariables',
         'variables' => 'Variables'
     ];
 
@@ -132,6 +135,7 @@ class UpdateStackRequest implements ModelInterface, ArrayAccess
         'template_url' => 'setTemplateUrl',
         'template_version' => 'setTemplateVersion',
         'timeout_in_minutes' => 'setTimeoutInMinutes',
+        'use_previous_variables' => 'setUsePreviousVariables',
         'variables' => 'setVariables'
     ];
 
@@ -155,6 +159,7 @@ class UpdateStackRequest implements ModelInterface, ArrayAccess
         'template_url' => 'getTemplateUrl',
         'template_version' => 'getTemplateVersion',
         'timeout_in_minutes' => 'getTimeoutInMinutes',
+        'use_previous_variables' => 'getUsePreviousVariables',
         'variables' => 'getVariables'
     ];
 
@@ -247,6 +252,7 @@ class UpdateStackRequest implements ModelInterface, ArrayAccess
         $this->container['template_url'] = isset($data['template_url']) ? $data['template_url'] : null;
         $this->container['template_version'] = isset($data['template_version']) ? $data['template_version'] : null;
         $this->container['timeout_in_minutes'] = isset($data['timeout_in_minutes']) ? $data['timeout_in_minutes'] : null;
+        $this->container['use_previous_variables'] = isset($data['use_previous_variables']) ? $data['use_previous_variables'] : null;
         $this->container['variables'] = isset($data['variables']) ? $data['variables'] : null;
     }
 
@@ -626,6 +632,30 @@ class UpdateStackRequest implements ModelInterface, ArrayAccess
     public function setTimeoutInMinutes($timeout_in_minutes)
     {
         $this->container['timeout_in_minutes'] = $timeout_in_minutes;
+
+        return $this;
+    }
+
+    /**
+     * Gets use_previous_variables
+     *
+     * @return bool
+     */
+    public function getUsePreviousVariables()
+    {
+        return $this->container['use_previous_variables'];
+    }
+
+    /**
+     * Sets use_previous_variables
+     *
+     * @param bool $use_previous_variables use_previous_variables
+     *
+     * @return $this
+     */
+    public function setUsePreviousVariables($use_previous_variables)
+    {
+        $this->container['use_previous_variables'] = $use_previous_variables;
 
         return $this;
     }

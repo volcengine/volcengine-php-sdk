@@ -31,6 +31,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'description' => 'string',
         'engine_version' => 'string',
         'execution_plan_name' => 'string',
+        'mode' => 'string',
         'module_id' => 'string',
         'module_version' => 'int',
         'stack_id' => 'string',
@@ -38,6 +39,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'template_path' => 'string',
         'template_url' => 'string',
         'template_version' => 'int',
+        'use_previous_variables' => 'bool',
         'variables' => '\Volcengine\Inframanager\Model\VariableForCreateExecutionPlanInput[]'
     ];
 
@@ -50,6 +52,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'description' => null,
         'engine_version' => null,
         'execution_plan_name' => null,
+        'mode' => null,
         'module_id' => null,
         'module_version' => 'int64',
         'stack_id' => null,
@@ -57,6 +60,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'template_path' => null,
         'template_url' => null,
         'template_version' => 'int64',
+        'use_previous_variables' => null,
         'variables' => null
     ];
 
@@ -90,6 +94,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'description' => 'Description',
         'engine_version' => 'EngineVersion',
         'execution_plan_name' => 'ExecutionPlanName',
+        'mode' => 'Mode',
         'module_id' => 'ModuleID',
         'module_version' => 'ModuleVersion',
         'stack_id' => 'StackID',
@@ -97,6 +102,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'template_path' => 'TemplatePath',
         'template_url' => 'TemplateURL',
         'template_version' => 'TemplateVersion',
+        'use_previous_variables' => 'UsePreviousVariables',
         'variables' => 'Variables'
     ];
 
@@ -109,6 +115,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'description' => 'setDescription',
         'engine_version' => 'setEngineVersion',
         'execution_plan_name' => 'setExecutionPlanName',
+        'mode' => 'setMode',
         'module_id' => 'setModuleId',
         'module_version' => 'setModuleVersion',
         'stack_id' => 'setStackId',
@@ -116,6 +123,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'template_path' => 'setTemplatePath',
         'template_url' => 'setTemplateUrl',
         'template_version' => 'setTemplateVersion',
+        'use_previous_variables' => 'setUsePreviousVariables',
         'variables' => 'setVariables'
     ];
 
@@ -128,6 +136,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'description' => 'getDescription',
         'engine_version' => 'getEngineVersion',
         'execution_plan_name' => 'getExecutionPlanName',
+        'mode' => 'getMode',
         'module_id' => 'getModuleId',
         'module_version' => 'getModuleVersion',
         'stack_id' => 'getStackId',
@@ -135,6 +144,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         'template_path' => 'getTemplatePath',
         'template_url' => 'getTemplateUrl',
         'template_version' => 'getTemplateVersion',
+        'use_previous_variables' => 'getUsePreviousVariables',
         'variables' => 'getVariables'
     ];
 
@@ -176,6 +186,8 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
     const ENGINE_VERSION_TOFU_194 = 'tofu-1.9.4';
     const ENGINE_VERSION_TOFU_11010 = 'tofu-1.10.10';
     const ENGINE_VERSION_TOFU_1118 = 'tofu-1.11.8';
+    const MODE_NORMAL = 'Normal';
+    const MODE_REFRESH_ONLY = 'RefreshOnly';
     
 
     
@@ -194,6 +206,19 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
             self::ENGINE_VERSION_TOFU_194,
             self::ENGINE_VERSION_TOFU_11010,
             self::ENGINE_VERSION_TOFU_1118,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getModeAllowableValues()
+    {
+        return [
+            self::MODE_NORMAL,
+            self::MODE_REFRESH_ONLY,
         ];
     }
     
@@ -216,6 +241,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['engine_version'] = isset($data['engine_version']) ? $data['engine_version'] : null;
         $this->container['execution_plan_name'] = isset($data['execution_plan_name']) ? $data['execution_plan_name'] : null;
+        $this->container['mode'] = isset($data['mode']) ? $data['mode'] : null;
         $this->container['module_id'] = isset($data['module_id']) ? $data['module_id'] : null;
         $this->container['module_version'] = isset($data['module_version']) ? $data['module_version'] : null;
         $this->container['stack_id'] = isset($data['stack_id']) ? $data['stack_id'] : null;
@@ -223,6 +249,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         $this->container['template_path'] = isset($data['template_path']) ? $data['template_path'] : null;
         $this->container['template_url'] = isset($data['template_url']) ? $data['template_url'] : null;
         $this->container['template_version'] = isset($data['template_version']) ? $data['template_version'] : null;
+        $this->container['use_previous_variables'] = isset($data['use_previous_variables']) ? $data['use_previous_variables'] : null;
         $this->container['variables'] = isset($data['variables']) ? $data['variables'] : null;
     }
 
@@ -235,9 +262,6 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['engine_version'] === null) {
-            $invalidProperties[] = "'engine_version' can't be null";
-        }
         $allowedValues = $this->getEngineVersionAllowableValues();
         if (!is_null($this->container['engine_version']) && !in_array($this->container['engine_version'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -249,6 +273,14 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
         if ($this->container['execution_plan_name'] === null) {
             $invalidProperties[] = "'execution_plan_name' can't be null";
         }
+        $allowedValues = $this->getModeAllowableValues();
+        if (!is_null($this->container['mode']) && !in_array($this->container['mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'mode', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['stack_id'] === null) {
             $invalidProperties[] = "'stack_id' can't be null";
         }
@@ -311,7 +343,7 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
     public function setEngineVersion($engine_version)
     {
         $allowedValues = $this->getEngineVersionAllowableValues();
-        if (!in_array($engine_version, $allowedValues, true)) {
+        if (!is_null($engine_version) && !in_array($engine_version, $allowedValues, true)) {
             throw new \InvalidArgumentException(
                 sprintf(
                     "Invalid value for 'engine_version', must be one of '%s'",
@@ -344,6 +376,39 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
     public function setExecutionPlanName($execution_plan_name)
     {
         $this->container['execution_plan_name'] = $execution_plan_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string $mode mode
+     *
+     * @return $this
+     */
+    public function setMode($mode)
+    {
+        $allowedValues = $this->getModeAllowableValues();
+        if (!is_null($mode) && !in_array($mode, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'mode', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['mode'] = $mode;
 
         return $this;
     }
@@ -512,6 +577,30 @@ class CreateExecutionPlanRequest implements ModelInterface, ArrayAccess
     public function setTemplateVersion($template_version)
     {
         $this->container['template_version'] = $template_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets use_previous_variables
+     *
+     * @return bool
+     */
+    public function getUsePreviousVariables()
+    {
+        return $this->container['use_previous_variables'];
+    }
+
+    /**
+     * Sets use_previous_variables
+     *
+     * @param bool $use_previous_variables use_previous_variables
+     *
+     * @return $this
+     */
+    public function setUsePreviousVariables($use_previous_variables)
+    {
+        $this->container['use_previous_variables'] = $use_previous_variables;
 
         return $this;
     }

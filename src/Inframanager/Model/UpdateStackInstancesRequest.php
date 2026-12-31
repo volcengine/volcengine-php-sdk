@@ -35,6 +35,7 @@ class UpdateStackInstancesRequest implements ModelInterface, ArrayAccess
         'regions' => 'string[]',
         'stack_set_id' => 'string',
         'timeout_in_minutes' => 'int',
+        'use_previous_variables' => 'bool',
         'variable_overrides' => '\Volcengine\Inframanager\Model\VariableOverrideForUpdateStackInstancesInput[]'
     ];
 
@@ -51,6 +52,7 @@ class UpdateStackInstancesRequest implements ModelInterface, ArrayAccess
         'regions' => null,
         'stack_set_id' => null,
         'timeout_in_minutes' => 'int32',
+        'use_previous_variables' => null,
         'variable_overrides' => null
     ];
 
@@ -88,6 +90,7 @@ class UpdateStackInstancesRequest implements ModelInterface, ArrayAccess
         'regions' => 'Regions',
         'stack_set_id' => 'StackSetID',
         'timeout_in_minutes' => 'TimeoutInMinutes',
+        'use_previous_variables' => 'UsePreviousVariables',
         'variable_overrides' => 'VariableOverrides'
     ];
 
@@ -104,6 +107,7 @@ class UpdateStackInstancesRequest implements ModelInterface, ArrayAccess
         'regions' => 'setRegions',
         'stack_set_id' => 'setStackSetId',
         'timeout_in_minutes' => 'setTimeoutInMinutes',
+        'use_previous_variables' => 'setUsePreviousVariables',
         'variable_overrides' => 'setVariableOverrides'
     ];
 
@@ -120,6 +124,7 @@ class UpdateStackInstancesRequest implements ModelInterface, ArrayAccess
         'regions' => 'getRegions',
         'stack_set_id' => 'getStackSetId',
         'timeout_in_minutes' => 'getTimeoutInMinutes',
+        'use_previous_variables' => 'getUsePreviousVariables',
         'variable_overrides' => 'getVariableOverrides'
     ];
 
@@ -180,6 +185,7 @@ class UpdateStackInstancesRequest implements ModelInterface, ArrayAccess
         $this->container['regions'] = isset($data['regions']) ? $data['regions'] : null;
         $this->container['stack_set_id'] = isset($data['stack_set_id']) ? $data['stack_set_id'] : null;
         $this->container['timeout_in_minutes'] = isset($data['timeout_in_minutes']) ? $data['timeout_in_minutes'] : null;
+        $this->container['use_previous_variables'] = isset($data['use_previous_variables']) ? $data['use_previous_variables'] : null;
         $this->container['variable_overrides'] = isset($data['variable_overrides']) ? $data['variable_overrides'] : null;
     }
 
@@ -374,6 +380,30 @@ class UpdateStackInstancesRequest implements ModelInterface, ArrayAccess
     public function setTimeoutInMinutes($timeout_in_minutes)
     {
         $this->container['timeout_in_minutes'] = $timeout_in_minutes;
+
+        return $this;
+    }
+
+    /**
+     * Gets use_previous_variables
+     *
+     * @return bool
+     */
+    public function getUsePreviousVariables()
+    {
+        return $this->container['use_previous_variables'];
+    }
+
+    /**
+     * Sets use_previous_variables
+     *
+     * @param bool $use_previous_variables use_previous_variables
+     *
+     * @return $this
+     */
+    public function setUsePreviousVariables($use_previous_variables)
+    {
+        $this->container['use_previous_variables'] = $use_previous_variables;
 
         return $this;
     }
