@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
+class DeleteCustomResponsePageRequest implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'PageInfoForListAclRuleOutput';
+    protected static $swaggerModelName = 'DeleteCustomResponsePageRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,10 +28,8 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'count' => 'int',
-        'current_page' => 'int',
-        'page_size' => 'int',
-        'total_count' => 'int'
+        'id' => 'int',
+        'project_name' => 'string'
     ];
 
     /**
@@ -40,10 +38,8 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'count' => 'int32',
-        'current_page' => 'int32',
-        'page_size' => 'int32',
-        'total_count' => 'int32'
+        'id' => 'int32',
+        'project_name' => null
     ];
 
     /**
@@ -73,10 +69,8 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'count' => 'Count',
-        'current_page' => 'CurrentPage',
-        'page_size' => 'PageSize',
-        'total_count' => 'TotalCount'
+        'id' => 'Id',
+        'project_name' => 'ProjectName'
     ];
 
     /**
@@ -85,10 +79,8 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'count' => 'setCount',
-        'current_page' => 'setCurrentPage',
-        'page_size' => 'setPageSize',
-        'total_count' => 'setTotalCount'
+        'id' => 'setId',
+        'project_name' => 'setProjectName'
     ];
 
     /**
@@ -97,10 +89,8 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'count' => 'getCount',
-        'current_page' => 'getCurrentPage',
-        'page_size' => 'getPageSize',
-        'total_count' => 'getTotalCount'
+        'id' => 'getId',
+        'project_name' => 'getProjectName'
     ];
 
     /**
@@ -153,10 +143,8 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
-        $this->container['count'] = isset($data['count']) ? $data['count'] : null;
-        $this->container['current_page'] = isset($data['current_page']) ? $data['current_page'] : null;
-        $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
-        $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
+        $this->container['id'] = isset($data['id']) ? $data['id'] : null;
+        $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
     }
 
     /**
@@ -168,6 +156,9 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -184,97 +175,49 @@ class PageInfoForListAclRuleOutput implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets count
+     * Gets id
      *
      * @return int
      */
-    public function getCount()
+    public function getId()
     {
-        return $this->container['count'];
+        return $this->container['id'];
     }
 
     /**
-     * Sets count
+     * Sets id
      *
-     * @param int $count count
+     * @param int $id id
      *
      * @return $this
      */
-    public function setCount($count)
+    public function setId($id)
     {
-        $this->container['count'] = $count;
+        $this->container['id'] = $id;
 
         return $this;
     }
 
     /**
-     * Gets current_page
+     * Gets project_name
      *
-     * @return int
+     * @return string
      */
-    public function getCurrentPage()
+    public function getProjectName()
     {
-        return $this->container['current_page'];
+        return $this->container['project_name'];
     }
 
     /**
-     * Sets current_page
+     * Sets project_name
      *
-     * @param int $current_page current_page
+     * @param string $project_name project_name
      *
      * @return $this
      */
-    public function setCurrentPage($current_page)
+    public function setProjectName($project_name)
     {
-        $this->container['current_page'] = $current_page;
-
-        return $this;
-    }
-
-    /**
-     * Gets page_size
-     *
-     * @return int
-     */
-    public function getPageSize()
-    {
-        return $this->container['page_size'];
-    }
-
-    /**
-     * Sets page_size
-     *
-     * @param int $page_size page_size
-     *
-     * @return $this
-     */
-    public function setPageSize($page_size)
-    {
-        $this->container['page_size'] = $page_size;
-
-        return $this;
-    }
-
-    /**
-     * Gets total_count
-     *
-     * @return int
-     */
-    public function getTotalCount()
-    {
-        return $this->container['total_count'];
-    }
-
-    /**
-     * Sets total_count
-     *
-     * @param int $total_count total_count
-     *
-     * @return $this
-     */
-    public function setTotalCount($total_count)
-    {
-        $this->container['total_count'] = $total_count;
+        $this->container['project_name'] = $project_name;
 
         return $this;
     }

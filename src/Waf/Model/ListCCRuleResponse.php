@@ -28,15 +28,14 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'can_create_rule_count' => 'int',
         'count' => 'int',
+        'current_domain_rule_count' => 'int',
         'current_page' => 'int',
         'data' => '\Volcengine\Waf\Model\DataForListCCRuleOutput[]',
-        'enable_count' => 'int',
-        'insert_time' => 'string',
         'page_size' => 'int',
-        'rule_group' => '\Volcengine\Waf\Model\ConvertRuleGroupForListCCRuleOutput[]',
-        'total_count' => 'int',
-        'url' => 'string'
+        'priority_rules' => '\Volcengine\Waf\Model\PriorityRuleForListCCRuleOutput[]',
+        'total_count' => 'int'
     ];
 
     /**
@@ -45,15 +44,14 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'can_create_rule_count' => 'int32',
         'count' => 'int32',
+        'current_domain_rule_count' => 'int32',
         'current_page' => 'int32',
         'data' => null,
-        'enable_count' => 'int32',
-        'insert_time' => null,
         'page_size' => 'int32',
-        'rule_group' => null,
-        'total_count' => 'int32',
-        'url' => null
+        'priority_rules' => null,
+        'total_count' => 'int32'
     ];
 
     /**
@@ -83,15 +81,14 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'can_create_rule_count' => 'CanCreateRuleCount',
         'count' => 'Count',
+        'current_domain_rule_count' => 'CurrentDomainRuleCount',
         'current_page' => 'CurrentPage',
         'data' => 'Data',
-        'enable_count' => 'EnableCount',
-        'insert_time' => 'InsertTime',
         'page_size' => 'PageSize',
-        'rule_group' => 'RuleGroup',
-        'total_count' => 'TotalCount',
-        'url' => 'Url'
+        'priority_rules' => 'PriorityRules',
+        'total_count' => 'TotalCount'
     ];
 
     /**
@@ -100,15 +97,14 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'can_create_rule_count' => 'setCanCreateRuleCount',
         'count' => 'setCount',
+        'current_domain_rule_count' => 'setCurrentDomainRuleCount',
         'current_page' => 'setCurrentPage',
         'data' => 'setData',
-        'enable_count' => 'setEnableCount',
-        'insert_time' => 'setInsertTime',
         'page_size' => 'setPageSize',
-        'rule_group' => 'setRuleGroup',
-        'total_count' => 'setTotalCount',
-        'url' => 'setUrl'
+        'priority_rules' => 'setPriorityRules',
+        'total_count' => 'setTotalCount'
     ];
 
     /**
@@ -117,15 +113,14 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'can_create_rule_count' => 'getCanCreateRuleCount',
         'count' => 'getCount',
+        'current_domain_rule_count' => 'getCurrentDomainRuleCount',
         'current_page' => 'getCurrentPage',
         'data' => 'getData',
-        'enable_count' => 'getEnableCount',
-        'insert_time' => 'getInsertTime',
         'page_size' => 'getPageSize',
-        'rule_group' => 'getRuleGroup',
-        'total_count' => 'getTotalCount',
-        'url' => 'getUrl'
+        'priority_rules' => 'getPriorityRules',
+        'total_count' => 'getTotalCount'
     ];
 
     /**
@@ -178,15 +173,14 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['can_create_rule_count'] = isset($data['can_create_rule_count']) ? $data['can_create_rule_count'] : null;
         $this->container['count'] = isset($data['count']) ? $data['count'] : null;
+        $this->container['current_domain_rule_count'] = isset($data['current_domain_rule_count']) ? $data['current_domain_rule_count'] : null;
         $this->container['current_page'] = isset($data['current_page']) ? $data['current_page'] : null;
         $this->container['data'] = isset($data['data']) ? $data['data'] : null;
-        $this->container['enable_count'] = isset($data['enable_count']) ? $data['enable_count'] : null;
-        $this->container['insert_time'] = isset($data['insert_time']) ? $data['insert_time'] : null;
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
-        $this->container['rule_group'] = isset($data['rule_group']) ? $data['rule_group'] : null;
+        $this->container['priority_rules'] = isset($data['priority_rules']) ? $data['priority_rules'] : null;
         $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
-        $this->container['url'] = isset($data['url']) ? $data['url'] : null;
     }
 
     /**
@@ -214,6 +208,30 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
 
 
     /**
+     * Gets can_create_rule_count
+     *
+     * @return int
+     */
+    public function getCanCreateRuleCount()
+    {
+        return $this->container['can_create_rule_count'];
+    }
+
+    /**
+     * Sets can_create_rule_count
+     *
+     * @param int $can_create_rule_count can_create_rule_count
+     *
+     * @return $this
+     */
+    public function setCanCreateRuleCount($can_create_rule_count)
+    {
+        $this->container['can_create_rule_count'] = $can_create_rule_count;
+
+        return $this;
+    }
+
+    /**
      * Gets count
      *
      * @return int
@@ -233,6 +251,30 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
     public function setCount($count)
     {
         $this->container['count'] = $count;
+
+        return $this;
+    }
+
+    /**
+     * Gets current_domain_rule_count
+     *
+     * @return int
+     */
+    public function getCurrentDomainRuleCount()
+    {
+        return $this->container['current_domain_rule_count'];
+    }
+
+    /**
+     * Sets current_domain_rule_count
+     *
+     * @param int $current_domain_rule_count current_domain_rule_count
+     *
+     * @return $this
+     */
+    public function setCurrentDomainRuleCount($current_domain_rule_count)
+    {
+        $this->container['current_domain_rule_count'] = $current_domain_rule_count;
 
         return $this;
     }
@@ -286,54 +328,6 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets enable_count
-     *
-     * @return int
-     */
-    public function getEnableCount()
-    {
-        return $this->container['enable_count'];
-    }
-
-    /**
-     * Sets enable_count
-     *
-     * @param int $enable_count enable_count
-     *
-     * @return $this
-     */
-    public function setEnableCount($enable_count)
-    {
-        $this->container['enable_count'] = $enable_count;
-
-        return $this;
-    }
-
-    /**
-     * Gets insert_time
-     *
-     * @return string
-     */
-    public function getInsertTime()
-    {
-        return $this->container['insert_time'];
-    }
-
-    /**
-     * Sets insert_time
-     *
-     * @param string $insert_time insert_time
-     *
-     * @return $this
-     */
-    public function setInsertTime($insert_time)
-    {
-        $this->container['insert_time'] = $insert_time;
-
-        return $this;
-    }
-
-    /**
      * Gets page_size
      *
      * @return int
@@ -358,25 +352,25 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets rule_group
+     * Gets priority_rules
      *
-     * @return \Volcengine\Waf\Model\ConvertRuleGroupForListCCRuleOutput[]
+     * @return \Volcengine\Waf\Model\PriorityRuleForListCCRuleOutput[]
      */
-    public function getRuleGroup()
+    public function getPriorityRules()
     {
-        return $this->container['rule_group'];
+        return $this->container['priority_rules'];
     }
 
     /**
-     * Sets rule_group
+     * Sets priority_rules
      *
-     * @param \Volcengine\Waf\Model\ConvertRuleGroupForListCCRuleOutput[] $rule_group rule_group
+     * @param \Volcengine\Waf\Model\PriorityRuleForListCCRuleOutput[] $priority_rules priority_rules
      *
      * @return $this
      */
-    public function setRuleGroup($rule_group)
+    public function setPriorityRules($priority_rules)
     {
-        $this->container['rule_group'] = $rule_group;
+        $this->container['priority_rules'] = $priority_rules;
 
         return $this;
     }
@@ -401,30 +395,6 @@ class ListCCRuleResponse implements ModelInterface, ArrayAccess
     public function setTotalCount($total_count)
     {
         $this->container['total_count'] = $total_count;
-
-        return $this;
-    }
-
-    /**
-     * Gets url
-     *
-     * @return string
-     */
-    public function getUrl()
-    {
-        return $this->container['url'];
-    }
-
-    /**
-     * Sets url
-     *
-     * @param string $url url
-     *
-     * @return $this
-     */
-    public function setUrl($url)
-    {
-        $this->container['url'] = $url;
 
         return $this;
     }

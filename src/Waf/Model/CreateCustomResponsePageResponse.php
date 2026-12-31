@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ErrorForDeleteCustomPageOutput implements ModelInterface, ArrayAccess
+class CreateCustomResponsePageResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ErrorForDeleteCustomPageOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ErrorForDeleteCustomPageOutput';
+    protected static $swaggerModelName = 'CreateCustomResponsePageResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization

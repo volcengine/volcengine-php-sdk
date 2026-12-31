@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAccess
+class GetSystemPageResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ResponseMetadataForDeleteAclRuleOutput';
+    protected static $swaggerModelName = 'GetSystemPageResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,12 +28,7 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'action' => 'string',
-        'error' => '\Volcengine\Waf\Model\ErrorForDeleteAclRuleOutput',
-        'region' => 'string',
-        'request_id' => 'string',
-        'service' => 'string',
-        'version' => 'string'
+        
     ];
 
     /**
@@ -42,12 +37,7 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'action' => null,
-        'error' => null,
-        'region' => null,
-        'request_id' => null,
-        'service' => null,
-        'version' => null
+        
     ];
 
     /**
@@ -77,12 +67,7 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $attributeMap = [
-        'action' => 'Action',
-        'error' => 'Error',
-        'region' => 'Region',
-        'request_id' => 'RequestId',
-        'service' => 'Service',
-        'version' => 'Version'
+        
     ];
 
     /**
@@ -91,12 +76,7 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $setters = [
-        'action' => 'setAction',
-        'error' => 'setError',
-        'region' => 'setRegion',
-        'request_id' => 'setRequestId',
-        'service' => 'setService',
-        'version' => 'setVersion'
+        
     ];
 
     /**
@@ -105,12 +85,7 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
      * @var string[]
      */
     protected static $getters = [
-        'action' => 'getAction',
-        'error' => 'getError',
-        'region' => 'getRegion',
-        'request_id' => 'getRequestId',
-        'service' => 'getService',
-        'version' => 'getVersion'
+        
     ];
 
     /**
@@ -163,12 +138,6 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
      */
     public function __construct($data = null)
     {
-        $this->container['action'] = isset($data['action']) ? $data['action'] : null;
-        $this->container['error'] = isset($data['error']) ? $data['error'] : null;
-        $this->container['region'] = isset($data['region']) ? $data['region'] : null;
-        $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
-        $this->container['service'] = isset($data['service']) ? $data['service'] : null;
-        $this->container['version'] = isset($data['version']) ? $data['version'] : null;
     }
 
     /**
@@ -194,150 +163,6 @@ class ResponseMetadataForDeleteAclRuleOutput implements ModelInterface, ArrayAcc
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets action
-     *
-     * @return string
-     */
-    public function getAction()
-    {
-        return $this->container['action'];
-    }
-
-    /**
-     * Sets action
-     *
-     * @param string $action action
-     *
-     * @return $this
-     */
-    public function setAction($action)
-    {
-        $this->container['action'] = $action;
-
-        return $this;
-    }
-
-    /**
-     * Gets error
-     *
-     * @return \Volcengine\Waf\Model\ErrorForDeleteAclRuleOutput
-     */
-    public function getError()
-    {
-        return $this->container['error'];
-    }
-
-    /**
-     * Sets error
-     *
-     * @param \Volcengine\Waf\Model\ErrorForDeleteAclRuleOutput $error error
-     *
-     * @return $this
-     */
-    public function setError($error)
-    {
-        $this->container['error'] = $error;
-
-        return $this;
-    }
-
-    /**
-     * Gets region
-     *
-     * @return string
-     */
-    public function getRegion()
-    {
-        return $this->container['region'];
-    }
-
-    /**
-     * Sets region
-     *
-     * @param string $region region
-     *
-     * @return $this
-     */
-    public function setRegion($region)
-    {
-        $this->container['region'] = $region;
-
-        return $this;
-    }
-
-    /**
-     * Gets request_id
-     *
-     * @return string
-     */
-    public function getRequestId()
-    {
-        return $this->container['request_id'];
-    }
-
-    /**
-     * Sets request_id
-     *
-     * @param string $request_id request_id
-     *
-     * @return $this
-     */
-    public function setRequestId($request_id)
-    {
-        $this->container['request_id'] = $request_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets service
-     *
-     * @return string
-     */
-    public function getService()
-    {
-        return $this->container['service'];
-    }
-
-    /**
-     * Sets service
-     *
-     * @param string $service service
-     *
-     * @return $this
-     */
-    public function setService($service)
-    {
-        $this->container['service'] = $service;
-
-        return $this;
-    }
-
-    /**
-     * Gets version
-     *
-     * @return string
-     */
-    public function getVersion()
-    {
-        return $this->container['version'];
-    }
-
-    /**
-     * Sets version
-     *
-     * @param string $version version
-     *
-     * @return $this
-     */
-    public function setVersion($version)
-    {
-        $this->container['version'] = $version;
-
-        return $this;
-    }
     /**
      * Returns true if offset exists. False otherwise.
      *

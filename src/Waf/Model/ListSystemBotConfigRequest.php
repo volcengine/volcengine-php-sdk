@@ -32,8 +32,6 @@ class ListSystemBotConfigRequest implements ModelInterface, ArrayAccess
         'host' => 'string',
         'ip_match' => 'bool',
         'name' => 'string',
-        'page' => 'int',
-        'page_size' => 'int',
         'project_name' => 'string',
         'rule_tag' => 'string',
         'waf_instance_id' => 'string'
@@ -49,8 +47,6 @@ class ListSystemBotConfigRequest implements ModelInterface, ArrayAccess
         'host' => null,
         'ip_match' => null,
         'name' => null,
-        'page' => 'int32',
-        'page_size' => 'int32',
         'project_name' => null,
         'rule_tag' => null,
         'waf_instance_id' => null
@@ -87,8 +83,6 @@ class ListSystemBotConfigRequest implements ModelInterface, ArrayAccess
         'host' => 'Host',
         'ip_match' => 'IPMatch',
         'name' => 'Name',
-        'page' => 'Page',
-        'page_size' => 'PageSize',
         'project_name' => 'ProjectName',
         'rule_tag' => 'RuleTag',
         'waf_instance_id' => 'WAFInstanceID'
@@ -104,8 +98,6 @@ class ListSystemBotConfigRequest implements ModelInterface, ArrayAccess
         'host' => 'setHost',
         'ip_match' => 'setIpMatch',
         'name' => 'setName',
-        'page' => 'setPage',
-        'page_size' => 'setPageSize',
         'project_name' => 'setProjectName',
         'rule_tag' => 'setRuleTag',
         'waf_instance_id' => 'setWafInstanceId'
@@ -121,8 +113,6 @@ class ListSystemBotConfigRequest implements ModelInterface, ArrayAccess
         'host' => 'getHost',
         'ip_match' => 'getIpMatch',
         'name' => 'getName',
-        'page' => 'getPage',
-        'page_size' => 'getPageSize',
         'project_name' => 'getProjectName',
         'rule_tag' => 'getRuleTag',
         'waf_instance_id' => 'getWafInstanceId'
@@ -182,8 +172,6 @@ class ListSystemBotConfigRequest implements ModelInterface, ArrayAccess
         $this->container['host'] = isset($data['host']) ? $data['host'] : null;
         $this->container['ip_match'] = isset($data['ip_match']) ? $data['ip_match'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
-        $this->container['page'] = isset($data['page']) ? $data['page'] : null;
-        $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
@@ -305,54 +293,6 @@ class ListSystemBotConfigRequest implements ModelInterface, ArrayAccess
     public function setName($name)
     {
         $this->container['name'] = $name;
-
-        return $this;
-    }
-
-    /**
-     * Gets page
-     *
-     * @return int
-     */
-    public function getPage()
-    {
-        return $this->container['page'];
-    }
-
-    /**
-     * Sets page
-     *
-     * @param int $page page
-     *
-     * @return $this
-     */
-    public function setPage($page)
-    {
-        $this->container['page'] = $page;
-
-        return $this;
-    }
-
-    /**
-     * Gets page_size
-     *
-     * @return int
-     */
-    public function getPageSize()
-    {
-        return $this->container['page_size'];
-    }
-
-    /**
-     * Sets page_size
-     *
-     * @param int $page_size page_size
-     *
-     * @return $this
-     */
-    public function setPageSize($page_size)
-    {
-        $this->container['page_size'] = $page_size;
 
         return $this;
     }

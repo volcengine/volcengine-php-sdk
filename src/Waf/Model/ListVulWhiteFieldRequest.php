@@ -34,6 +34,7 @@ class ListVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'page' => 'int',
         'page_size' => 'int',
         'project_name' => 'string',
+        'rule_id_list' => 'string[]',
         'rule_tag' => 'string',
         'waf_instance_id' => 'string'
     ];
@@ -50,6 +51,7 @@ class ListVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'page' => 'int32',
         'page_size' => 'int32',
         'project_name' => null,
+        'rule_id_list' => null,
         'rule_tag' => null,
         'waf_instance_id' => null
     ];
@@ -87,6 +89,7 @@ class ListVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'page' => 'Page',
         'page_size' => 'PageSize',
         'project_name' => 'ProjectName',
+        'rule_id_list' => 'RuleIDList',
         'rule_tag' => 'RuleTag',
         'waf_instance_id' => 'WAFInstanceID'
     ];
@@ -103,6 +106,7 @@ class ListVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'page' => 'setPage',
         'page_size' => 'setPageSize',
         'project_name' => 'setProjectName',
+        'rule_id_list' => 'setRuleIdList',
         'rule_tag' => 'setRuleTag',
         'waf_instance_id' => 'setWafInstanceId'
     ];
@@ -119,6 +123,7 @@ class ListVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         'page' => 'getPage',
         'page_size' => 'getPageSize',
         'project_name' => 'getProjectName',
+        'rule_id_list' => 'getRuleIdList',
         'rule_tag' => 'getRuleTag',
         'waf_instance_id' => 'getWafInstanceId'
     ];
@@ -179,6 +184,7 @@ class ListVulWhiteFieldRequest implements ModelInterface, ArrayAccess
         $this->container['page'] = isset($data['page']) ? $data['page'] : null;
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
+        $this->container['rule_id_list'] = isset($data['rule_id_list']) ? $data['rule_id_list'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
     }
@@ -347,6 +353,30 @@ class ListVulWhiteFieldRequest implements ModelInterface, ArrayAccess
     public function setProjectName($project_name)
     {
         $this->container['project_name'] = $project_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets rule_id_list
+     *
+     * @return string[]
+     */
+    public function getRuleIdList()
+    {
+        return $this->container['rule_id_list'];
+    }
+
+    /**
+     * Sets rule_id_list
+     *
+     * @param string[] $rule_id_list rule_id_list
+     *
+     * @return $this
+     */
+    public function setRuleIdList($rule_id_list)
+    {
+        $this->container['rule_id_list'] = $rule_id_list;
 
         return $this;
     }

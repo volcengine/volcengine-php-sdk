@@ -41,7 +41,7 @@ class RuleForListBotAnalyseProtectRuleOutput implements ModelInterface, ArrayAcc
         'host' => 'string',
         'id' => 'int',
         'name' => 'string',
-        'pass_ratio' => 'double',
+        'pass_ratio' => 'float',
         'path' => 'string',
         'path_threshold' => 'int',
         'rule_priority' => 'int',
@@ -72,7 +72,7 @@ class RuleForListBotAnalyseProtectRuleOutput implements ModelInterface, ArrayAcc
         'host' => null,
         'id' => 'int32',
         'name' => null,
-        'pass_ratio' => 'double',
+        'pass_ratio' => 'float',
         'path' => null,
         'path_threshold' => 'int32',
         'rule_priority' => 'int32',
@@ -612,7 +612,7 @@ class RuleForListBotAnalyseProtectRuleOutput implements ModelInterface, ArrayAcc
     /**
      * Gets pass_ratio
      *
-     * @return double
+     * @return float
      */
     public function getPassRatio()
     {
@@ -622,7 +622,7 @@ class RuleForListBotAnalyseProtectRuleOutput implements ModelInterface, ArrayAcc
     /**
      * Sets pass_ratio
      *
-     * @param double $pass_ratio pass_ratio
+     * @param float $pass_ratio pass_ratio
      *
      * @return $this
      */

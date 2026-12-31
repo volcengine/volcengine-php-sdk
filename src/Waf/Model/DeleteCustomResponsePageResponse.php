@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ErrorForUpdateAclRuleOutput implements ModelInterface, ArrayAccess
+class DeleteCustomResponsePageResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ErrorForUpdateAclRuleOutput implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ErrorForUpdateAclRuleOutput';
+    protected static $swaggerModelName = 'DeleteCustomResponsePageResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization

@@ -36,6 +36,7 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
         'host_list' => 'string[]',
         'id' => 'int',
         'name' => 'string',
+        'rule_id_list' => 'string[]',
         'rule_tag' => 'string',
         'update_time' => 'string'
     ];
@@ -54,6 +55,7 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
         'host_list' => null,
         'id' => 'int32',
         'name' => null,
+        'rule_id_list' => null,
         'rule_tag' => null,
         'update_time' => null
     ];
@@ -93,6 +95,7 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
         'host_list' => 'HostList',
         'id' => 'ID',
         'name' => 'Name',
+        'rule_id_list' => 'RuleIDList',
         'rule_tag' => 'RuleTag',
         'update_time' => 'UpdateTime'
     ];
@@ -111,6 +114,7 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
         'host_list' => 'setHostList',
         'id' => 'setId',
         'name' => 'setName',
+        'rule_id_list' => 'setRuleIdList',
         'rule_tag' => 'setRuleTag',
         'update_time' => 'setUpdateTime'
     ];
@@ -129,6 +133,7 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
         'host_list' => 'getHostList',
         'id' => 'getId',
         'name' => 'getName',
+        'rule_id_list' => 'getRuleIdList',
         'rule_tag' => 'getRuleTag',
         'update_time' => 'getUpdateTime'
     ];
@@ -164,8 +169,37 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
+    const FIELD_AREA_URL = 'url';
+    const FIELD_AREA_ARGS = 'args';
+    const FIELD_AREA_HEADERS = 'headers';
+    const FIELD_AREA_COOKIES = 'cookies';
+    const FIELD_AREA_BODYDETAIL = 'bodydetail';
+    const FIELD_AREA_BODYPARAM = 'bodyparam';
+    const FIELD_AREA_BODY = 'body';
+    const FIELD_AREA_BODYJSON = 'bodyjson';
+    const FIELD_AREA_BODYXML = 'bodyxml';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFieldAreaAllowableValues()
+    {
+        return [
+            self::FIELD_AREA_URL,
+            self::FIELD_AREA_ARGS,
+            self::FIELD_AREA_HEADERS,
+            self::FIELD_AREA_COOKIES,
+            self::FIELD_AREA_BODYDETAIL,
+            self::FIELD_AREA_BODYPARAM,
+            self::FIELD_AREA_BODY,
+            self::FIELD_AREA_BODYJSON,
+            self::FIELD_AREA_BODYXML,
+        ];
+    }
     
 
     /**
@@ -191,6 +225,7 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
         $this->container['host_list'] = isset($data['host_list']) ? $data['host_list'] : null;
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
+        $this->container['rule_id_list'] = isset($data['rule_id_list']) ? $data['rule_id_list'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
         $this->container['update_time'] = isset($data['update_time']) ? $data['update_time'] : null;
     }
@@ -203,6 +238,14 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getFieldAreaAllowableValues();
+        if (!is_null($this->container['field_area']) && !in_array($this->container['field_area'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'field_area', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -262,6 +305,15 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
      */
     public function setFieldArea($field_area)
     {
+        $allowedValues = $this->getFieldAreaAllowableValues();
+        if (!is_null($field_area) && !in_array($field_area, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'field_area', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['field_area'] = $field_area;
 
         return $this;
@@ -407,6 +459,30 @@ class DataForListVulWhiteFieldOutput implements ModelInterface, ArrayAccess
     public function setName($name)
     {
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets rule_id_list
+     *
+     * @return string[]
+     */
+    public function getRuleIdList()
+    {
+        return $this->container['rule_id_list'];
+    }
+
+    /**
+     * Sets rule_id_list
+     *
+     * @param string[] $rule_id_list rule_id_list
+     *
+     * @return $this
+     */
+    public function setRuleIdList($rule_id_list)
+    {
+        $this->container['rule_id_list'] = $rule_id_list;
 
         return $this;
     }

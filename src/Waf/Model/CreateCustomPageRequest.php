@@ -40,9 +40,9 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
         'name' => 'string',
         'page_mode' => 'int',
         'policy' => 'int',
-        'prefix_switch' => 'int',
         'project_name' => 'string',
         'redirect_url' => 'string',
+        'render' => 'int',
         'url' => 'string',
         'waf_instance_id' => 'string'
     ];
@@ -65,9 +65,9 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
         'name' => null,
         'page_mode' => 'int32',
         'policy' => 'int32',
-        'prefix_switch' => 'int32',
         'project_name' => null,
         'redirect_url' => null,
+        'render' => 'int32',
         'url' => null,
         'waf_instance_id' => null
     ];
@@ -111,9 +111,9 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
         'name' => 'Name',
         'page_mode' => 'PageMode',
         'policy' => 'Policy',
-        'prefix_switch' => 'PrefixSwitch',
         'project_name' => 'ProjectName',
         'redirect_url' => 'RedirectUrl',
+        'render' => 'Render',
         'url' => 'Url',
         'waf_instance_id' => 'WAFInstanceID'
     ];
@@ -136,9 +136,9 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
         'name' => 'setName',
         'page_mode' => 'setPageMode',
         'policy' => 'setPolicy',
-        'prefix_switch' => 'setPrefixSwitch',
         'project_name' => 'setProjectName',
         'redirect_url' => 'setRedirectUrl',
+        'render' => 'setRender',
         'url' => 'setUrl',
         'waf_instance_id' => 'setWafInstanceId'
     ];
@@ -161,9 +161,9 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
         'name' => 'getName',
         'page_mode' => 'getPageMode',
         'policy' => 'getPolicy',
-        'prefix_switch' => 'getPrefixSwitch',
         'project_name' => 'getProjectName',
         'redirect_url' => 'getRedirectUrl',
+        'render' => 'getRender',
         'url' => 'getUrl',
         'waf_instance_id' => 'getWafInstanceId'
     ];
@@ -230,9 +230,9 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['page_mode'] = isset($data['page_mode']) ? $data['page_mode'] : null;
         $this->container['policy'] = isset($data['policy']) ? $data['policy'] : null;
-        $this->container['prefix_switch'] = isset($data['prefix_switch']) ? $data['prefix_switch'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['redirect_url'] = isset($data['redirect_url']) ? $data['redirect_url'] : null;
+        $this->container['render'] = isset($data['render']) ? $data['render'] : null;
         $this->container['url'] = isset($data['url']) ? $data['url'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
     }
@@ -571,30 +571,6 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets prefix_switch
-     *
-     * @return int
-     */
-    public function getPrefixSwitch()
-    {
-        return $this->container['prefix_switch'];
-    }
-
-    /**
-     * Sets prefix_switch
-     *
-     * @param int $prefix_switch prefix_switch
-     *
-     * @return $this
-     */
-    public function setPrefixSwitch($prefix_switch)
-    {
-        $this->container['prefix_switch'] = $prefix_switch;
-
-        return $this;
-    }
-
-    /**
      * Gets project_name
      *
      * @return string
@@ -638,6 +614,30 @@ class CreateCustomPageRequest implements ModelInterface, ArrayAccess
     public function setRedirectUrl($redirect_url)
     {
         $this->container['redirect_url'] = $redirect_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets render
+     *
+     * @return int
+     */
+    public function getRender()
+    {
+        return $this->container['render'];
+    }
+
+    /**
+     * Sets render
+     *
+     * @param int $render render
+     *
+     * @return $this
+     */
+    public function setRender($render)
+    {
+        $this->container['render'] = $render;
 
         return $this;
     }

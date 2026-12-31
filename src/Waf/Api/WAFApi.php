@@ -1060,6 +1060,68 @@ class WAFApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function createCustomResponsePage($body = null)
+    {
+        list($response) = $this->createCustomResponsePageWithHttpInfo($body);
+        return $response;
+    }
+
+    public function createCustomResponsePageWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\CreateCustomResponsePageResponse';
+        $request = $this->createCustomResponsePageRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function createCustomResponsePageAsync($body = null)
+    {
+        return $this->createCustomResponsePageAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function createCustomResponsePageAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\CreateCustomResponsePageResponse';
+        $request = $this->createCustomResponsePageRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function createCustomResponsePageRequest($body)
+    {
+        $resourcePath = '/CreateCustomResponsePage/2023-12-25/waf/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function createDomain($body = null)
     {
         list($response) = $this->createDomainWithHttpInfo($body);
@@ -1742,6 +1804,68 @@ class WAFApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function deleteCustomResponsePage($body = null)
+    {
+        list($response) = $this->deleteCustomResponsePageWithHttpInfo($body);
+        return $response;
+    }
+
+    public function deleteCustomResponsePageWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\DeleteCustomResponsePageResponse';
+        $request = $this->deleteCustomResponsePageRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function deleteCustomResponsePageAsync($body = null)
+    {
+        return $this->deleteCustomResponsePageAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function deleteCustomResponsePageAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\DeleteCustomResponsePageResponse';
+        $request = $this->deleteCustomResponsePageRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function deleteCustomResponsePageRequest($body)
+    {
+        $resourcePath = '/DeleteCustomResponsePage/2023-12-25/waf/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function deleteDomain($body = null)
     {
         list($response) = $this->deleteDomainWithHttpInfo($body);
@@ -2300,6 +2424,68 @@ class WAFApi
         return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
     }
 
+    public function getCustomResponsePage($body = null)
+    {
+        list($response) = $this->getCustomResponsePageWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getCustomResponsePageWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\GetCustomResponsePageResponse';
+        $request = $this->getCustomResponsePageRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getCustomResponsePageAsync($body = null)
+    {
+        return $this->getCustomResponsePageAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getCustomResponsePageAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\GetCustomResponsePageResponse';
+        $request = $this->getCustomResponsePageRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getCustomResponsePageRequest($body)
+    {
+        $resourcePath = '/GetCustomResponsePage/2023-12-25/waf/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
     public function getDomainInfo($body = null)
     {
         list($response) = $this->getDomainInfoWithHttpInfo($body);
@@ -2458,6 +2644,68 @@ class WAFApi
     protected function getReqQPSAnalysisRequest($body)
     {
         $resourcePath = '/GetReqQPSAnalysis/2023-12-25/waf/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function getSystemPage($body = null)
+    {
+        list($response) = $this->getSystemPageWithHttpInfo($body);
+        return $response;
+    }
+
+    public function getSystemPageWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\GetSystemPageResponse';
+        $request = $this->getSystemPageRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function getSystemPageAsync($body = null)
+    {
+        return $this->getSystemPageAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function getSystemPageAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\GetSystemPageResponse';
+        $request = $this->getSystemPageRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function getSystemPageRequest($body)
+    {
+        $resourcePath = '/GetSystemPage/2023-12-25/waf/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -3264,6 +3512,68 @@ class WAFApi
     protected function listCustomPageRequest($body)
     {
         $resourcePath = '/ListCustomPage/2023-12-25/waf/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function listCustomResponsePages($body = null)
+    {
+        list($response) = $this->listCustomResponsePagesWithHttpInfo($body);
+        return $response;
+    }
+
+    public function listCustomResponsePagesWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\ListCustomResponsePagesResponse';
+        $request = $this->listCustomResponsePagesRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function listCustomResponsePagesAsync($body = null)
+    {
+        return $this->listCustomResponsePagesAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function listCustomResponsePagesAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\ListCustomResponsePagesResponse';
+        $request = $this->listCustomResponsePagesRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function listCustomResponsePagesRequest($body)
+    {
+        $resourcePath = '/ListCustomResponsePages/2023-12-25/waf/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 
@@ -5124,6 +5434,68 @@ class WAFApi
     protected function updateCustomPageRequest($body)
     {
         $resourcePath = '/UpdateCustomPage/2023-12-25/waf/post/application_json/';
+        $queryParams = [];
+        $httpBody = $body;
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        if ($this->config->getHost()) {
+            $defaultHeaders['Host'] = $this->config->getHost();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headers
+        );
+
+        $paths = explode("/", $resourcePath);
+        $service = $paths[3];
+        $method = strtoupper($paths[4]);
+
+        return ['resourcePath' => $resourcePath, 'headers' => $headers, 'method' => $method];
+    }
+
+    public function updateCustomResponsePage($body = null)
+    {
+        list($response) = $this->updateCustomResponsePageWithHttpInfo($body);
+        return $response;
+    }
+
+    public function updateCustomResponsePageWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\UpdateCustomResponsePageResponse';
+        $request = $this->updateCustomResponsePageRequest($body);
+
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType);
+    }
+
+    public function updateCustomResponsePageAsync($body = null)
+    {
+        return $this->updateCustomResponsePageAsyncWithHttpInfo($body)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    public function updateCustomResponsePageAsyncWithHttpInfo($body)
+    {
+        $returnType = '\Volcengine\Waf\Model\UpdateCustomResponsePageResponse';
+        $request = $this->updateCustomResponsePageRequest($body);
+        return $this->apiClient->callApi($body, $request['resourcePath'], $request['method'], $request['headers'], $returnType, true);
+    }
+
+    protected function updateCustomResponsePageRequest($body)
+    {
+        $resourcePath = '/UpdateCustomResponsePage/2023-12-25/waf/post/application_json/';
         $queryParams = [];
         $httpBody = $body;
 

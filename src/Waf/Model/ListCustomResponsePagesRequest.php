@@ -11,7 +11,7 @@ use ArrayAccess;
 use Volcengine\Common\ObjectSerializer;
 use Volcengine\Common\ModelInterface;
 
-class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, ArrayAccess
+class ListCustomResponsePagesRequest implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -20,7 +20,7 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
       *
       * @var string
       */
-    protected static $swaggerModelName = 'ResponseMetadataForUpdateCustomPageOutput';
+    protected static $swaggerModelName = 'ListCustomResponsePagesRequest';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -28,12 +28,10 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'action' => 'string',
-        'error' => '\Volcengine\Waf\Model\ErrorForUpdateCustomPageOutput',
-        'region' => 'string',
-        'request_id' => 'string',
-        'service' => 'string',
-        'version' => 'string'
+        'name' => 'string',
+        'page' => 'int',
+        'page_size' => 'int',
+        'project_name' => 'string'
     ];
 
     /**
@@ -42,12 +40,10 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'action' => null,
-        'error' => null,
-        'region' => null,
-        'request_id' => null,
-        'service' => null,
-        'version' => null
+        'name' => null,
+        'page' => 'int32',
+        'page_size' => 'int32',
+        'project_name' => null
     ];
 
     /**
@@ -77,12 +73,10 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
      * @var string[]
      */
     protected static $attributeMap = [
-        'action' => 'Action',
-        'error' => 'Error',
-        'region' => 'Region',
-        'request_id' => 'RequestId',
-        'service' => 'Service',
-        'version' => 'Version'
+        'name' => 'Name',
+        'page' => 'Page',
+        'page_size' => 'PageSize',
+        'project_name' => 'ProjectName'
     ];
 
     /**
@@ -91,12 +85,10 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
      * @var string[]
      */
     protected static $setters = [
-        'action' => 'setAction',
-        'error' => 'setError',
-        'region' => 'setRegion',
-        'request_id' => 'setRequestId',
-        'service' => 'setService',
-        'version' => 'setVersion'
+        'name' => 'setName',
+        'page' => 'setPage',
+        'page_size' => 'setPageSize',
+        'project_name' => 'setProjectName'
     ];
 
     /**
@@ -105,12 +97,10 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
      * @var string[]
      */
     protected static $getters = [
-        'action' => 'getAction',
-        'error' => 'getError',
-        'region' => 'getRegion',
-        'request_id' => 'getRequestId',
-        'service' => 'getService',
-        'version' => 'getVersion'
+        'name' => 'getName',
+        'page' => 'getPage',
+        'page_size' => 'getPageSize',
+        'project_name' => 'getProjectName'
     ];
 
     /**
@@ -163,12 +153,10 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
      */
     public function __construct($data = null)
     {
-        $this->container['action'] = isset($data['action']) ? $data['action'] : null;
-        $this->container['error'] = isset($data['error']) ? $data['error'] : null;
-        $this->container['region'] = isset($data['region']) ? $data['region'] : null;
-        $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
-        $this->container['service'] = isset($data['service']) ? $data['service'] : null;
-        $this->container['version'] = isset($data['version']) ? $data['version'] : null;
+        $this->container['name'] = isset($data['name']) ? $data['name'] : null;
+        $this->container['page'] = isset($data['page']) ? $data['page'] : null;
+        $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
+        $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
     }
 
     /**
@@ -196,145 +184,97 @@ class ResponseMetadataForUpdateCustomPageOutput implements ModelInterface, Array
 
 
     /**
-     * Gets action
+     * Gets name
      *
      * @return string
      */
-    public function getAction()
+    public function getName()
     {
-        return $this->container['action'];
+        return $this->container['name'];
     }
 
     /**
-     * Sets action
+     * Sets name
      *
-     * @param string $action action
+     * @param string $name name
      *
      * @return $this
      */
-    public function setAction($action)
+    public function setName($name)
     {
-        $this->container['action'] = $action;
+        $this->container['name'] = $name;
 
         return $this;
     }
 
     /**
-     * Gets error
+     * Gets page
      *
-     * @return \Volcengine\Waf\Model\ErrorForUpdateCustomPageOutput
+     * @return int
      */
-    public function getError()
+    public function getPage()
     {
-        return $this->container['error'];
+        return $this->container['page'];
     }
 
     /**
-     * Sets error
+     * Sets page
      *
-     * @param \Volcengine\Waf\Model\ErrorForUpdateCustomPageOutput $error error
+     * @param int $page page
      *
      * @return $this
      */
-    public function setError($error)
+    public function setPage($page)
     {
-        $this->container['error'] = $error;
+        $this->container['page'] = $page;
 
         return $this;
     }
 
     /**
-     * Gets region
+     * Gets page_size
      *
-     * @return string
+     * @return int
      */
-    public function getRegion()
+    public function getPageSize()
     {
-        return $this->container['region'];
+        return $this->container['page_size'];
     }
 
     /**
-     * Sets region
+     * Sets page_size
      *
-     * @param string $region region
+     * @param int $page_size page_size
      *
      * @return $this
      */
-    public function setRegion($region)
+    public function setPageSize($page_size)
     {
-        $this->container['region'] = $region;
+        $this->container['page_size'] = $page_size;
 
         return $this;
     }
 
     /**
-     * Gets request_id
+     * Gets project_name
      *
      * @return string
      */
-    public function getRequestId()
+    public function getProjectName()
     {
-        return $this->container['request_id'];
+        return $this->container['project_name'];
     }
 
     /**
-     * Sets request_id
+     * Sets project_name
      *
-     * @param string $request_id request_id
+     * @param string $project_name project_name
      *
      * @return $this
      */
-    public function setRequestId($request_id)
+    public function setProjectName($project_name)
     {
-        $this->container['request_id'] = $request_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets service
-     *
-     * @return string
-     */
-    public function getService()
-    {
-        return $this->container['service'];
-    }
-
-    /**
-     * Sets service
-     *
-     * @param string $service service
-     *
-     * @return $this
-     */
-    public function setService($service)
-    {
-        $this->container['service'] = $service;
-
-        return $this;
-    }
-
-    /**
-     * Gets version
-     *
-     * @return string
-     */
-    public function getVersion()
-    {
-        return $this->container['version'];
-    }
-
-    /**
-     * Sets version
-     *
-     * @param string $version version
-     *
-     * @return $this
-     */
-    public function setVersion($version)
-    {
-        $this->container['version'] = $version;
+        $this->container['project_name'] = $project_name;
 
         return $this;
     }

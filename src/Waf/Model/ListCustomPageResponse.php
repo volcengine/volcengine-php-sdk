@@ -28,13 +28,11 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'count' => 'int',
         'current_page' => 'int',
         'data' => '\Volcengine\Waf\Model\DataForListCustomPageOutput[]',
-        'page_info' => '\Volcengine\Waf\Model\PageInfoForListCustomPageOutput',
-        'page_number' => 'int',
         'page_size' => 'int',
-        'response_metadata' => '\Volcengine\Waf\Model\ResponseMetadataForListCustomPageOutput',
-        'result' => '\Volcengine\Waf\Model\ResultForListCustomPageOutput[]'
+        'total_count' => 'int'
     ];
 
     /**
@@ -43,13 +41,11 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'count' => 'int32',
         'current_page' => 'int32',
         'data' => null,
-        'page_info' => null,
-        'page_number' => 'int32',
         'page_size' => 'int32',
-        'response_metadata' => null,
-        'result' => null
+        'total_count' => 'int32'
     ];
 
     /**
@@ -79,13 +75,11 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
+        'count' => 'Count',
         'current_page' => 'CurrentPage',
         'data' => 'Data',
-        'page_info' => 'PageInfo',
-        'page_number' => 'PageNumber',
         'page_size' => 'PageSize',
-        'response_metadata' => 'ResponseMetadata',
-        'result' => 'Result'
+        'total_count' => 'TotalCount'
     ];
 
     /**
@@ -94,13 +88,11 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
+        'count' => 'setCount',
         'current_page' => 'setCurrentPage',
         'data' => 'setData',
-        'page_info' => 'setPageInfo',
-        'page_number' => 'setPageNumber',
         'page_size' => 'setPageSize',
-        'response_metadata' => 'setResponseMetadata',
-        'result' => 'setResult'
+        'total_count' => 'setTotalCount'
     ];
 
     /**
@@ -109,13 +101,11 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
+        'count' => 'getCount',
         'current_page' => 'getCurrentPage',
         'data' => 'getData',
-        'page_info' => 'getPageInfo',
-        'page_number' => 'getPageNumber',
         'page_size' => 'getPageSize',
-        'response_metadata' => 'getResponseMetadata',
-        'result' => 'getResult'
+        'total_count' => 'getTotalCount'
     ];
 
     /**
@@ -168,13 +158,11 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
      */
     public function __construct($data = null)
     {
+        $this->container['count'] = isset($data['count']) ? $data['count'] : null;
         $this->container['current_page'] = isset($data['current_page']) ? $data['current_page'] : null;
         $this->container['data'] = isset($data['data']) ? $data['data'] : null;
-        $this->container['page_info'] = isset($data['page_info']) ? $data['page_info'] : null;
-        $this->container['page_number'] = isset($data['page_number']) ? $data['page_number'] : null;
         $this->container['page_size'] = isset($data['page_size']) ? $data['page_size'] : null;
-        $this->container['response_metadata'] = isset($data['response_metadata']) ? $data['response_metadata'] : null;
-        $this->container['result'] = isset($data['result']) ? $data['result'] : null;
+        $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
     }
 
     /**
@@ -200,6 +188,30 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets count
+     *
+     * @return int
+     */
+    public function getCount()
+    {
+        return $this->container['count'];
+    }
+
+    /**
+     * Sets count
+     *
+     * @param int $count count
+     *
+     * @return $this
+     */
+    public function setCount($count)
+    {
+        $this->container['count'] = $count;
+
+        return $this;
+    }
 
     /**
      * Gets current_page
@@ -250,54 +262,6 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets page_info
-     *
-     * @return \Volcengine\Waf\Model\PageInfoForListCustomPageOutput
-     */
-    public function getPageInfo()
-    {
-        return $this->container['page_info'];
-    }
-
-    /**
-     * Sets page_info
-     *
-     * @param \Volcengine\Waf\Model\PageInfoForListCustomPageOutput $page_info page_info
-     *
-     * @return $this
-     */
-    public function setPageInfo($page_info)
-    {
-        $this->container['page_info'] = $page_info;
-
-        return $this;
-    }
-
-    /**
-     * Gets page_number
-     *
-     * @return int
-     */
-    public function getPageNumber()
-    {
-        return $this->container['page_number'];
-    }
-
-    /**
-     * Sets page_number
-     *
-     * @param int $page_number page_number
-     *
-     * @return $this
-     */
-    public function setPageNumber($page_number)
-    {
-        $this->container['page_number'] = $page_number;
-
-        return $this;
-    }
-
-    /**
      * Gets page_size
      *
      * @return int
@@ -322,49 +286,25 @@ class ListCustomPageResponse implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets response_metadata
+     * Gets total_count
      *
-     * @return \Volcengine\Waf\Model\ResponseMetadataForListCustomPageOutput
+     * @return int
      */
-    public function getResponseMetadata()
+    public function getTotalCount()
     {
-        return $this->container['response_metadata'];
+        return $this->container['total_count'];
     }
 
     /**
-     * Sets response_metadata
+     * Sets total_count
      *
-     * @param \Volcengine\Waf\Model\ResponseMetadataForListCustomPageOutput $response_metadata response_metadata
+     * @param int $total_count total_count
      *
      * @return $this
      */
-    public function setResponseMetadata($response_metadata)
+    public function setTotalCount($total_count)
     {
-        $this->container['response_metadata'] = $response_metadata;
-
-        return $this;
-    }
-
-    /**
-     * Gets result
-     *
-     * @return \Volcengine\Waf\Model\ResultForListCustomPageOutput[]
-     */
-    public function getResult()
-    {
-        return $this->container['result'];
-    }
-
-    /**
-     * Sets result
-     *
-     * @param \Volcengine\Waf\Model\ResultForListCustomPageOutput[] $result result
-     *
-     * @return $this
-     */
-    public function setResult($result)
-    {
-        $this->container['result'] = $result;
+        $this->container['total_count'] = $total_count;
 
         return $this;
     }

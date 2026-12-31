@@ -45,6 +45,7 @@ class DataForListCustomPageOutput implements ModelInterface, ArrayAccess
         'page_mode' => 'int',
         'policy' => 'int',
         'redirect_url' => 'string',
+        'render' => 'int',
         'rule_tag' => 'string',
         'update_time' => 'string',
         'url' => 'string'
@@ -73,6 +74,7 @@ class DataForListCustomPageOutput implements ModelInterface, ArrayAccess
         'page_mode' => 'int32',
         'policy' => 'int32',
         'redirect_url' => null,
+        'render' => 'int32',
         'rule_tag' => null,
         'update_time' => null,
         'url' => null
@@ -122,6 +124,7 @@ class DataForListCustomPageOutput implements ModelInterface, ArrayAccess
         'page_mode' => 'PageMode',
         'policy' => 'Policy',
         'redirect_url' => 'RedirectUrl',
+        'render' => 'Render',
         'rule_tag' => 'RuleTag',
         'update_time' => 'UpdateTime',
         'url' => 'Url'
@@ -150,6 +153,7 @@ class DataForListCustomPageOutput implements ModelInterface, ArrayAccess
         'page_mode' => 'setPageMode',
         'policy' => 'setPolicy',
         'redirect_url' => 'setRedirectUrl',
+        'render' => 'setRender',
         'rule_tag' => 'setRuleTag',
         'update_time' => 'setUpdateTime',
         'url' => 'setUrl'
@@ -178,6 +182,7 @@ class DataForListCustomPageOutput implements ModelInterface, ArrayAccess
         'page_mode' => 'getPageMode',
         'policy' => 'getPolicy',
         'redirect_url' => 'getRedirectUrl',
+        'render' => 'getRender',
         'rule_tag' => 'getRuleTag',
         'update_time' => 'getUpdateTime',
         'url' => 'getUrl'
@@ -250,6 +255,7 @@ class DataForListCustomPageOutput implements ModelInterface, ArrayAccess
         $this->container['page_mode'] = isset($data['page_mode']) ? $data['page_mode'] : null;
         $this->container['policy'] = isset($data['policy']) ? $data['policy'] : null;
         $this->container['redirect_url'] = isset($data['redirect_url']) ? $data['redirect_url'] : null;
+        $this->container['render'] = isset($data['render']) ? $data['render'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
         $this->container['update_time'] = isset($data['update_time']) ? $data['update_time'] : null;
         $this->container['url'] = isset($data['url']) ? $data['url'] : null;
@@ -683,6 +689,30 @@ class DataForListCustomPageOutput implements ModelInterface, ArrayAccess
     public function setRedirectUrl($redirect_url)
     {
         $this->container['redirect_url'] = $redirect_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets render
+     *
+     * @return int
+     */
+    public function getRender()
+    {
+        return $this->container['render'];
+    }
+
+    /**
+     * Sets render
+     *
+     * @param int $render render
+     *
+     * @return $this
+     */
+    public function setRender($render)
+    {
+        $this->container['render'] = $render;
 
         return $this;
     }

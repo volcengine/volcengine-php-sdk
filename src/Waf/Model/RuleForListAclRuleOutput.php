@@ -30,12 +30,11 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     protected static $swaggerTypes = [
         'accurate_group' => '\Volcengine\Waf\Model\AccurateGroupForListAclRuleOutput',
         'action' => 'string',
-        'add_src' => 'int',
         'advanced' => 'int',
         'client_ip' => 'string',
+        'custom_response_page_id' => 'string',
         'description' => 'string',
         'enable' => 'int',
-        'host' => 'string',
         'host_add_type' => 'int',
         'host_group_id' => 'int[]',
         'host_groups' => '\Volcengine\Waf\Model\HostGroupForListAclRuleOutput[]',
@@ -49,7 +48,7 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'string[]',
         'name' => 'string',
         'permit_feature' => 'string[]',
-        'prefix_switch' => 'int',
+        'priority' => 'int',
         'rule_tag' => 'string',
         'update_time' => 'string',
         'url' => 'string'
@@ -63,12 +62,11 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     protected static $swaggerFormats = [
         'accurate_group' => null,
         'action' => null,
-        'add_src' => 'int32',
         'advanced' => 'int32',
         'client_ip' => null,
+        'custom_response_page_id' => null,
         'description' => null,
         'enable' => 'int32',
-        'host' => null,
         'host_add_type' => 'int32',
         'host_group_id' => 'int32',
         'host_groups' => null,
@@ -82,7 +80,7 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         'ip_location_subregion' => null,
         'name' => null,
         'permit_feature' => null,
-        'prefix_switch' => 'int32',
+        'priority' => 'int32',
         'rule_tag' => null,
         'update_time' => null,
         'url' => null
@@ -117,12 +115,11 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'accurate_group' => 'AccurateGroup',
         'action' => 'Action',
-        'add_src' => 'AddSrc',
         'advanced' => 'Advanced',
         'client_ip' => 'ClientIp',
+        'custom_response_page_id' => 'CustomResponsePageID',
         'description' => 'Description',
         'enable' => 'Enable',
-        'host' => 'Host',
         'host_add_type' => 'HostAddType',
         'host_group_id' => 'HostGroupId',
         'host_groups' => 'HostGroups',
@@ -136,7 +133,7 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'IpLocationSubregion',
         'name' => 'Name',
         'permit_feature' => 'PermitFeature',
-        'prefix_switch' => 'PrefixSwitch',
+        'priority' => 'Priority',
         'rule_tag' => 'RuleTag',
         'update_time' => 'UpdateTime',
         'url' => 'Url'
@@ -150,12 +147,11 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     protected static $setters = [
         'accurate_group' => 'setAccurateGroup',
         'action' => 'setAction',
-        'add_src' => 'setAddSrc',
         'advanced' => 'setAdvanced',
         'client_ip' => 'setClientIp',
+        'custom_response_page_id' => 'setCustomResponsePageId',
         'description' => 'setDescription',
         'enable' => 'setEnable',
-        'host' => 'setHost',
         'host_add_type' => 'setHostAddType',
         'host_group_id' => 'setHostGroupId',
         'host_groups' => 'setHostGroups',
@@ -169,7 +165,7 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'setIpLocationSubregion',
         'name' => 'setName',
         'permit_feature' => 'setPermitFeature',
-        'prefix_switch' => 'setPrefixSwitch',
+        'priority' => 'setPriority',
         'rule_tag' => 'setRuleTag',
         'update_time' => 'setUpdateTime',
         'url' => 'setUrl'
@@ -183,12 +179,11 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     protected static $getters = [
         'accurate_group' => 'getAccurateGroup',
         'action' => 'getAction',
-        'add_src' => 'getAddSrc',
         'advanced' => 'getAdvanced',
         'client_ip' => 'getClientIp',
+        'custom_response_page_id' => 'getCustomResponsePageId',
         'description' => 'getDescription',
         'enable' => 'getEnable',
-        'host' => 'getHost',
         'host_add_type' => 'getHostAddType',
         'host_group_id' => 'getHostGroupId',
         'host_groups' => 'getHostGroups',
@@ -202,7 +197,7 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'getIpLocationSubregion',
         'name' => 'getName',
         'permit_feature' => 'getPermitFeature',
-        'prefix_switch' => 'getPrefixSwitch',
+        'priority' => 'getPriority',
         'rule_tag' => 'getRuleTag',
         'update_time' => 'getUpdateTime',
         'url' => 'getUrl'
@@ -239,8 +234,6 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         return self::$getters;
     }
 
-    const ACTION_BLOCK = 'block';
-    const ACTION_OBSERVE = 'observe';
     const PERMIT_FEATURE_ALLOWLIST = 'allowlist';
     const PERMIT_FEATURE_BLOCKLIST = 'blocklist';
     const PERMIT_FEATURE_GEO_BLACK = 'geo_black';
@@ -260,19 +253,6 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     const PERMIT_FEATURE_BOT_SESSION_PROTECTION = 'bot_session_protection';
     
 
-    
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getActionAllowableValues()
-    {
-        return [
-            self::ACTION_BLOCK,
-            self::ACTION_OBSERVE,
-        ];
-    }
     
     /**
      * Gets allowable values of the enum
@@ -320,12 +300,11 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     {
         $this->container['accurate_group'] = isset($data['accurate_group']) ? $data['accurate_group'] : null;
         $this->container['action'] = isset($data['action']) ? $data['action'] : null;
-        $this->container['add_src'] = isset($data['add_src']) ? $data['add_src'] : null;
         $this->container['advanced'] = isset($data['advanced']) ? $data['advanced'] : null;
         $this->container['client_ip'] = isset($data['client_ip']) ? $data['client_ip'] : null;
+        $this->container['custom_response_page_id'] = isset($data['custom_response_page_id']) ? $data['custom_response_page_id'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['enable'] = isset($data['enable']) ? $data['enable'] : null;
-        $this->container['host'] = isset($data['host']) ? $data['host'] : null;
         $this->container['host_add_type'] = isset($data['host_add_type']) ? $data['host_add_type'] : null;
         $this->container['host_group_id'] = isset($data['host_group_id']) ? $data['host_group_id'] : null;
         $this->container['host_groups'] = isset($data['host_groups']) ? $data['host_groups'] : null;
@@ -339,7 +318,7 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
         $this->container['ip_location_subregion'] = isset($data['ip_location_subregion']) ? $data['ip_location_subregion'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['permit_feature'] = isset($data['permit_feature']) ? $data['permit_feature'] : null;
-        $this->container['prefix_switch'] = isset($data['prefix_switch']) ? $data['prefix_switch'] : null;
+        $this->container['priority'] = isset($data['priority']) ? $data['priority'] : null;
         $this->container['rule_tag'] = isset($data['rule_tag']) ? $data['rule_tag'] : null;
         $this->container['update_time'] = isset($data['update_time']) ? $data['update_time'] : null;
         $this->container['url'] = isset($data['url']) ? $data['url'] : null;
@@ -353,14 +332,6 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     public function listInvalidProperties()
     {
         $invalidProperties = [];
-
-        $allowedValues = $this->getActionAllowableValues();
-        if (!is_null($this->container['action']) && !in_array($this->container['action'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value for 'action', must be one of '%s'",
-                implode("', '", $allowedValues)
-            );
-        }
 
         return $invalidProperties;
     }
@@ -420,40 +391,7 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
      */
     public function setAction($action)
     {
-        $allowedValues = $this->getActionAllowableValues();
-        if (!is_null($action) && !in_array($action, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'action', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
         $this->container['action'] = $action;
-
-        return $this;
-    }
-
-    /**
-     * Gets add_src
-     *
-     * @return int
-     */
-    public function getAddSrc()
-    {
-        return $this->container['add_src'];
-    }
-
-    /**
-     * Sets add_src
-     *
-     * @param int $add_src add_src
-     *
-     * @return $this
-     */
-    public function setAddSrc($add_src)
-    {
-        $this->container['add_src'] = $add_src;
 
         return $this;
     }
@@ -507,6 +445,30 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets custom_response_page_id
+     *
+     * @return string
+     */
+    public function getCustomResponsePageId()
+    {
+        return $this->container['custom_response_page_id'];
+    }
+
+    /**
+     * Sets custom_response_page_id
+     *
+     * @param string $custom_response_page_id custom_response_page_id
+     *
+     * @return $this
+     */
+    public function setCustomResponsePageId($custom_response_page_id)
+    {
+        $this->container['custom_response_page_id'] = $custom_response_page_id;
+
+        return $this;
+    }
+
+    /**
      * Gets description
      *
      * @return string
@@ -550,30 +512,6 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     public function setEnable($enable)
     {
         $this->container['enable'] = $enable;
-
-        return $this;
-    }
-
-    /**
-     * Gets host
-     *
-     * @return string
-     */
-    public function getHost()
-    {
-        return $this->container['host'];
-    }
-
-    /**
-     * Sets host
-     *
-     * @param string $host host
-     *
-     * @return $this
-     */
-    public function setHost($host)
-    {
-        $this->container['host'] = $host;
 
         return $this;
     }
@@ -900,25 +838,25 @@ class RuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets prefix_switch
+     * Gets priority
      *
      * @return int
      */
-    public function getPrefixSwitch()
+    public function getPriority()
     {
-        return $this->container['prefix_switch'];
+        return $this->container['priority'];
     }
 
     /**
-     * Sets prefix_switch
+     * Sets priority
      *
-     * @param int $prefix_switch prefix_switch
+     * @param int $priority priority
      *
      * @return $this
      */
-    public function setPrefixSwitch($prefix_switch)
+    public function setPriority($priority)
     {
-        $this->container['prefix_switch'] = $prefix_switch;
+        $this->container['priority'] = $priority;
 
         return $this;
     }

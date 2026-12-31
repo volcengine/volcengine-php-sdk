@@ -32,6 +32,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'acl_type' => 'string',
         'action' => 'string',
         'advanced' => 'int',
+        'custom_response_page_id' => 'string',
         'description' => 'string',
         'enable' => 'int',
         'host_add_type' => 'int',
@@ -44,6 +45,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'string[]',
         'name' => 'string',
         'permit_feature' => 'string[]',
+        'priority' => 'int',
         'project_name' => 'string',
         'url' => 'string',
         'waf_instance_id' => 'string'
@@ -59,6 +61,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'acl_type' => null,
         'action' => null,
         'advanced' => 'int32',
+        'custom_response_page_id' => null,
         'description' => null,
         'enable' => 'int32',
         'host_add_type' => 'int32',
@@ -71,6 +74,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'ip_location_subregion' => null,
         'name' => null,
         'permit_feature' => null,
+        'priority' => 'int32',
         'project_name' => null,
         'url' => null,
         'waf_instance_id' => null
@@ -107,6 +111,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'acl_type' => 'AclType',
         'action' => 'Action',
         'advanced' => 'Advanced',
+        'custom_response_page_id' => 'CustomResponsePageID',
         'description' => 'Description',
         'enable' => 'Enable',
         'host_add_type' => 'HostAddType',
@@ -119,6 +124,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'IpLocationSubregion',
         'name' => 'Name',
         'permit_feature' => 'PermitFeature',
+        'priority' => 'Priority',
         'project_name' => 'ProjectName',
         'url' => 'Url',
         'waf_instance_id' => 'WAFInstanceID'
@@ -134,6 +140,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'acl_type' => 'setAclType',
         'action' => 'setAction',
         'advanced' => 'setAdvanced',
+        'custom_response_page_id' => 'setCustomResponsePageId',
         'description' => 'setDescription',
         'enable' => 'setEnable',
         'host_add_type' => 'setHostAddType',
@@ -146,6 +153,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'setIpLocationSubregion',
         'name' => 'setName',
         'permit_feature' => 'setPermitFeature',
+        'priority' => 'setPriority',
         'project_name' => 'setProjectName',
         'url' => 'setUrl',
         'waf_instance_id' => 'setWafInstanceId'
@@ -161,6 +169,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'acl_type' => 'getAclType',
         'action' => 'getAction',
         'advanced' => 'getAdvanced',
+        'custom_response_page_id' => 'getCustomResponsePageId',
         'description' => 'getDescription',
         'enable' => 'getEnable',
         'host_add_type' => 'getHostAddType',
@@ -173,6 +182,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         'ip_location_subregion' => 'getIpLocationSubregion',
         'name' => 'getName',
         'permit_feature' => 'getPermitFeature',
+        'priority' => 'getPriority',
         'project_name' => 'getProjectName',
         'url' => 'getUrl',
         'waf_instance_id' => 'getWafInstanceId'
@@ -307,6 +317,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         $this->container['acl_type'] = isset($data['acl_type']) ? $data['acl_type'] : null;
         $this->container['action'] = isset($data['action']) ? $data['action'] : null;
         $this->container['advanced'] = isset($data['advanced']) ? $data['advanced'] : null;
+        $this->container['custom_response_page_id'] = isset($data['custom_response_page_id']) ? $data['custom_response_page_id'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['enable'] = isset($data['enable']) ? $data['enable'] : null;
         $this->container['host_add_type'] = isset($data['host_add_type']) ? $data['host_add_type'] : null;
@@ -319,6 +330,7 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
         $this->container['ip_location_subregion'] = isset($data['ip_location_subregion']) ? $data['ip_location_subregion'] : null;
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['permit_feature'] = isset($data['permit_feature']) ? $data['permit_feature'] : null;
+        $this->container['priority'] = isset($data['priority']) ? $data['priority'] : null;
         $this->container['project_name'] = isset($data['project_name']) ? $data['project_name'] : null;
         $this->container['url'] = isset($data['url']) ? $data['url'] : null;
         $this->container['waf_instance_id'] = isset($data['waf_instance_id']) ? $data['waf_instance_id'] : null;
@@ -492,6 +504,30 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
     public function setAdvanced($advanced)
     {
         $this->container['advanced'] = $advanced;
+
+        return $this;
+    }
+
+    /**
+     * Gets custom_response_page_id
+     *
+     * @return string
+     */
+    public function getCustomResponsePageId()
+    {
+        return $this->container['custom_response_page_id'];
+    }
+
+    /**
+     * Sets custom_response_page_id
+     *
+     * @param string $custom_response_page_id custom_response_page_id
+     *
+     * @return $this
+     */
+    public function setCustomResponsePageId($custom_response_page_id)
+    {
+        $this->container['custom_response_page_id'] = $custom_response_page_id;
 
         return $this;
     }
@@ -789,6 +825,30 @@ class CreateAclRuleRequest implements ModelInterface, ArrayAccess
             );
         }
         $this->container['permit_feature'] = $permit_feature;
+
+        return $this;
+    }
+
+    /**
+     * Gets priority
+     *
+     * @return int
+     */
+    public function getPriority()
+    {
+        return $this->container['priority'];
+    }
+
+    /**
+     * Sets priority
+     *
+     * @param int $priority priority
+     *
+     * @return $this
+     */
+    public function setPriority($priority)
+    {
+        $this->container['priority'] = $priority;
 
         return $this;
     }

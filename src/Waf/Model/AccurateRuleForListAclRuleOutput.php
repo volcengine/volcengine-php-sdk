@@ -29,6 +29,7 @@ class AccurateRuleForListAclRuleOutput implements ModelInterface, ArrayAccess
       */
     protected static $swaggerTypes = [
         'http_obj' => 'string',
+        'id' => 'int',
         'obj_type' => 'int',
         'opretar' => 'int',
         'property' => 'int',
@@ -42,6 +43,7 @@ class AccurateRuleForListAclRuleOutput implements ModelInterface, ArrayAccess
       */
     protected static $swaggerFormats = [
         'http_obj' => null,
+        'id' => 'int32',
         'obj_type' => 'int32',
         'opretar' => 'int32',
         'property' => 'int32',
@@ -76,6 +78,7 @@ class AccurateRuleForListAclRuleOutput implements ModelInterface, ArrayAccess
      */
     protected static $attributeMap = [
         'http_obj' => 'HttpObj',
+        'id' => 'Id',
         'obj_type' => 'ObjType',
         'opretar' => 'Opretar',
         'property' => 'Property',
@@ -89,6 +92,7 @@ class AccurateRuleForListAclRuleOutput implements ModelInterface, ArrayAccess
      */
     protected static $setters = [
         'http_obj' => 'setHttpObj',
+        'id' => 'setId',
         'obj_type' => 'setObjType',
         'opretar' => 'setOpretar',
         'property' => 'setProperty',
@@ -102,6 +106,7 @@ class AccurateRuleForListAclRuleOutput implements ModelInterface, ArrayAccess
      */
     protected static $getters = [
         'http_obj' => 'getHttpObj',
+        'id' => 'getId',
         'obj_type' => 'getObjType',
         'opretar' => 'getOpretar',
         'property' => 'getProperty',
@@ -159,6 +164,7 @@ class AccurateRuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     public function __construct($data = null)
     {
         $this->container['http_obj'] = isset($data['http_obj']) ? $data['http_obj'] : null;
+        $this->container['id'] = isset($data['id']) ? $data['id'] : null;
         $this->container['obj_type'] = isset($data['obj_type']) ? $data['obj_type'] : null;
         $this->container['opretar'] = isset($data['opretar']) ? $data['opretar'] : null;
         $this->container['property'] = isset($data['property']) ? $data['property'] : null;
@@ -209,6 +215,30 @@ class AccurateRuleForListAclRuleOutput implements ModelInterface, ArrayAccess
     public function setHttpObj($http_obj)
     {
         $this->container['http_obj'] = $http_obj;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return int
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param int $id id
+     *
+     * @return $this
+     */
+    public function setId($id)
+    {
+        $this->container['id'] = $id;
 
         return $this;
     }
